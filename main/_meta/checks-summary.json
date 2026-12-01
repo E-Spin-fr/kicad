@@ -2,7 +2,7 @@
   "kicad_version": "10.0.8",
   "erc": {
     "errors": 8,
-    "warnings": 265,
+    "warnings": 264,
     "exclusions": 0,
     "error_types": {
       "pin_not_connected": 3,
@@ -10,7 +10,7 @@
       "power_pin_not_driven": 4
     },
     "warning_types": {
-      "lib_symbol_issues": 123,
+      "lib_symbol_issues": 122,
       "footprint_link_issues": 44,
       "pin_to_pin": 94,
       "four_way_junction": 2,
@@ -18,25 +18,21 @@
     }
   },
   "drc": {
-    "errors": 49,
-    "warnings": 264,
+    "errors": 22,
+    "warnings": 270,
     "exclusions": 0,
     "breakdown": {
-      "rules_errors": 47,
-      "rules_warnings": 258,
-      "unconnected_errors": 2,
+      "rules_errors": 22,
+      "rules_warnings": 268,
+      "unconnected_errors": 0,
       "unconnected_warnings": 0,
       "parity_errors": 0,
-      "parity_warnings": 6
+      "parity_warnings": 2
     },
     "error_types": {
       "annular_width": 8,
-      "clearance": 4,
-      "hole_clearance": 6,
-      "courtyards_overlap": 9,
-      "copper_edge_clearance": 2,
-      "starved_thermal": 18,
-      "unconnected_items": 2
+      "clearance": 5,
+      "courtyards_overlap": 9
     },
     "warning_types": {
       "silk_edge_clearance": 20,
@@ -45,10 +41,9 @@
       "lib_footprint_mismatch": 6,
       "text_thickness": 31,
       "text_height": 32,
-      "silk_overlap": 60,
-      "silk_over_copper": 57,
-      "footprint_symbol_field_mismatch": 2,
-      "net_conflict": 4
+      "silk_overlap": 64,
+      "silk_over_copper": 63,
+      "net_conflict": 2
     }
   }
 }
