@@ -1,7 +1,7 @@
 {
   "version": "main",
   "version_id": "main",
-  "commit_sha": "ef2eea7",
+  "commit_sha": "1bbd521",
   "copied_3d": [
     [
       "top",
@@ -45,7 +45,7 @@
     [
       "JLCPCB Gerbers + Drills (ZIP)",
       "files/e-spin-main-jlcpcb-gerbers.zip",
-      "191 KB"
+      "192 KB"
     ],
     [
       "JLCPCB BOM (CSV)",
@@ -70,12 +70,12 @@
     [
       "3D Mechanical Model (STEP)",
       "files/e-spin-main-3d.step",
-      "13,259 KB"
+      "14,022 KB"
     ],
     [
       "PCB Renders Pack (ZIP)",
       "files/e-spin-main-renders.zip",
-      "762 KB"
+      "761 KB"
     ]
   ]
 }

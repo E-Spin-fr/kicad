@@ -1,7 +1,7 @@
 ## KiCad 10 ERC & DRC Report — `handspinner_pcb`
 
 > [!CAUTION]
-> **🚨 30 KiCad ERROR(S) DETECTED (8 ERC, 22 DRC)** — The pipeline continued without blocking so artifacts remain available. **Do not manufacture before reviewing!**
+> **🚨 26 KiCad ERROR(S) DETECTED (8 ERC, 18 DRC)** — The pipeline continued without blocking so artifacts remain available. **Do not manufacture before reviewing!**
 
 - **KiCad Version:** `10.0.8`
 - **Gate Policy:** Non-blocking — errors are highlighted via alerts & GitHub annotations without stopping the build.
@@ -9,8 +9,8 @@
 | Check | Status | Errors | Warnings | Exclusions |
 | :--- | :---: | :---: | :---: | :---: |
 | **ERC** (`handspinner_pcb.kicad_sch`) | 🚨 **8 ERROR(S)** | **8** | 264 | 0 |
-| **DRC** (`handspinner_pcb.kicad_pcb`) | 🚨 **22 ERROR(S)** | **22** | 270 | 0 |
-| ↳ PCB Rules | — | 22 | 268 | — |
+| **DRC** (`handspinner_pcb.kicad_pcb`) | 🚨 **18 ERROR(S)** | **18** | 265 | 0 |
+| ↳ PCB Rules | — | 18 | 263 | — |
 | ↳ Unconnected Items | — | 0 | 0 | — |
 | ↳ Schematic Parity | — | 0 | 2 | — |
 
@@ -62,31 +62,27 @@ _...and 249 more (see full JSON report artifact)._
 <details><summary>❌ DRC Errors by Category</summary>
 
 - `courtyards_overlap`: **9**
-- `annular_width`: **8**
-- `clearance`: **5**
+- `hole_clearance`: **7**
+- `clearance`: **2**
 
-1. **`annular_width`**: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0000 mm) (PTH pad [<no net>] of SW2 @ (83.85, 117.10 mm))
-2. **`annular_width`**: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0000 mm) (PTH pad [<no net>] of SW2 @ (83.85, 118.90 mm))
-3. **`annular_width`**: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0000 mm) (PTH pad [<no net>] of SW3 @ (127.00, 117.24 mm))
-4. **`annular_width`**: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0000 mm) (PTH pad [<no net>] of SW3 @ (130.00, 117.24 mm))
-5. **`annular_width`**: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0000 mm) (PTH pad [<no net>] of U1 @ (155.97, 107.87 mm))
-6. **`annular_width`**: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0000 mm) (PTH pad [<no net>] of U1 @ (155.97, 102.08 mm))
-7. **`annular_width`**: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0000 mm) (PTH pad [<no net>] of SW1 @ (83.85, 92.85 mm))
-8. **`annular_width`**: Annular width (board setup constraints min annular width 0.1000 mm; actual 0.0000 mm) (PTH pad [<no net>] of SW1 @ (83.85, 91.05 mm))
-9. **`clearance`**: Clearance violation ( clearance 0.2000 mm; actual 0.1740 mm) (Pad B8 [unconnected-(U1-SBU2-PadB8)] of U1 on F.Cu @ (154.85, 106.72 mm) — Track [VBUS] on F.Cu, length 0.2489 mm @ (154.85, 107.37 mm))
-10. **`clearance`**: Clearance violation ( clearance 0.2000 mm; actual 0.1965 mm) (Pad 1 [GND] of C4 on F.Cu @ (86.53, 94.00 mm) — Via [Boot_Button] on F.Cu - B.Cu @ (85.58, 94.23 mm))
-11. **`clearance`**: Clearance violation ( clearance 0.2000 mm; actual 0.1740 mm) (Pad B8 [unconnected-(U1-SBU2-PadB8)] of U1 on F.Cu @ (154.85, 106.72 mm) — Track [VBUS] on F.Cu, length 0.7450 mm @ (155.03, 107.19 mm))
-12. **`clearance`**: Clearance violation ( clearance 0.2000 mm; actual 0.1751 mm) (PTH pad [<no net>] of U1 @ (155.97, 102.08 mm) — Pad B1A12 [GND] of U1 on F.Cu @ (154.85, 101.77 mm))
-13. **`clearance`**: Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm) (Pad A1B12 [GND] of U1 on F.Cu @ (154.85, 108.17 mm) — PTH pad [<no net>] of U1 @ (155.97, 107.87 mm))
-14. **`courtyards_overlap`**: Courtyards overlap (Footprint C13 @ (128.10, 109.90 mm) — Footprint R9 @ (128.00, 111.30 mm))
-15. **`courtyards_overlap`**: Courtyards overlap (Footprint R11 @ (133.00, 95.15 mm) — Footprint R10 @ (133.00, 92.20 mm))
-16. **`courtyards_overlap`**: Courtyards overlap (Footprint Q1 @ (124.58, 93.70 mm) — Footprint L1 @ (127.70, 93.70 mm))
-17. **`courtyards_overlap`**: Courtyards overlap (Footprint Q1 @ (124.58, 93.70 mm) — Footprint R6 @ (124.40, 91.50 mm))
-18. **`courtyards_overlap`**: Courtyards overlap (Footprint L1 @ (127.70, 93.70 mm) — Footprint C15 @ (127.80, 91.20 mm))
-19. **`courtyards_overlap`**: Courtyards overlap (Footprint R15 @ (159.50, 92.50 mm) — Footprint D4 @ (160.50, 95.50 mm))
-20. **`courtyards_overlap`**: Courtyards overlap (Footprint C22 @ (99.35, 106.45 mm) — Footprint C21 @ (99.35, 103.50 mm))
-
-_...and 2 more (see full JSON report artifact)._
+1. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2297 mm) (Track [VBUS] on F.Cu, length 0.0707 mm @ (155.77, 107.19 mm) — NPTH pad of U1 @ (155.97, 107.87 mm))
+2. **`clearance`**: Clearance violation ( clearance 0.2000 mm; actual 0.1740 mm) (Pad B8 [unconnected-(U1-SBU2-PadB8)] of U1 on F.Cu @ (154.85, 106.72 mm) — Track [VBUS] on F.Cu, length 0.2489 mm @ (154.85, 107.37 mm))
+3. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2036 mm) (Track [VBUS] on F.Cu, length 0.2913 mm @ (155.53, 102.60 mm) — NPTH pad of U1 @ (155.97, 102.08 mm))
+4. **`clearance`**: Clearance violation ( clearance 0.2000 mm; actual 0.1740 mm) (Track [VBUS] on F.Cu, length 0.7450 mm @ (155.03, 107.19 mm) — Pad B8 [unconnected-(U1-SBU2-PadB8)] of U1 on F.Cu @ (154.85, 106.72 mm))
+5. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2036 mm) (Track [VBUS] on F.Cu, length 0.6540 mm @ (154.88, 102.60 mm) — NPTH pad of U1 @ (155.97, 102.08 mm))
+6. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2135 mm) (Pad A4B9 [VBUS] of U1 on F.Cu @ (154.85, 107.37 mm) — NPTH pad of U1 @ (155.97, 107.87 mm))
+7. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1751 mm) (Pad B1A12 [GND] of U1 on F.Cu @ (154.85, 101.77 mm) — NPTH pad of U1 @ (155.97, 102.08 mm))
+8. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2099 mm) (Pad B4A9 [VBUS] of U1 on F.Cu @ (154.85, 102.57 mm) — NPTH pad of U1 @ (155.97, 102.08 mm))
+9. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1750 mm) (Pad A1B12 [GND] of U1 on F.Cu @ (154.85, 108.17 mm) — NPTH pad of U1 @ (155.97, 107.87 mm))
+10. **`courtyards_overlap`**: Courtyards overlap (Footprint C13 @ (128.10, 109.90 mm) — Footprint R9 @ (128.00, 111.30 mm))
+11. **`courtyards_overlap`**: Courtyards overlap (Footprint R11 @ (133.00, 95.15 mm) — Footprint R10 @ (133.00, 92.20 mm))
+12. **`courtyards_overlap`**: Courtyards overlap (Footprint Q1 @ (124.58, 93.70 mm) — Footprint L1 @ (127.70, 93.70 mm))
+13. **`courtyards_overlap`**: Courtyards overlap (Footprint Q1 @ (124.58, 93.70 mm) — Footprint R6 @ (124.40, 91.50 mm))
+14. **`courtyards_overlap`**: Courtyards overlap (Footprint L1 @ (127.70, 93.70 mm) — Footprint C15 @ (127.80, 91.20 mm))
+15. **`courtyards_overlap`**: Courtyards overlap (Footprint R15 @ (159.50, 92.50 mm) — Footprint D4 @ (160.50, 95.50 mm))
+16. **`courtyards_overlap`**: Courtyards overlap (Footprint C22 @ (99.35, 106.45 mm) — Footprint C21 @ (99.35, 103.50 mm))
+17. **`courtyards_overlap`**: Courtyards overlap (Footprint U6 @ (155.90, 116.10 mm) — Footprint R12 @ (159.60, 114.90 mm))
+18. **`courtyards_overlap`**: Courtyards overlap (Footprint D2 @ (154.25, 94.25 mm) — Footprint C26 @ (156.75, 97.25 mm))
 
 </details>
 
@@ -98,9 +94,8 @@ _...and 2 more (see full JSON report artifact)._
 - `text_height`: **32**
 - `text_thickness`: **31**
 - `silk_edge_clearance`: **20**
-- `padstack`: **8**
-- `lib_footprint_mismatch`: **6**
-- `net_conflict`: **2**
+- `lib_footprint_mismatch`: **9**
+- `footprint_symbol_mismatch`: **2**
 
 1. **`silk_edge_clearance`**: Silkscreen clipped by board edge (Segment on Edge.Cuts @ (74.66, 119.98 mm) — Segment of SW2 on F.Silkscreen @ (82.97, 119.50 mm))
 2. **`silk_edge_clearance`**: Silkscreen clipped by board edge (Segment on Edge.Cuts @ (74.66, 119.98 mm) — Segment of SW2 on F.Silkscreen @ (84.73, 120.12 mm))
@@ -118,6 +113,6 @@ _...and 2 more (see full JSON report artifact)._
 14. **`silk_edge_clearance`**: Silkscreen clipped by board edge (Segment on Edge.Cuts @ (157.16, 89.98 mm) — Segment of J1 on F.Silkscreen @ (105.23, 90.00 mm))
 15. **`silk_edge_clearance`**: Silkscreen clipped by board edge (Segment on Edge.Cuts @ (162.16, 114.98 mm) — Segment of U1 on F.Silkscreen @ (162.28, 100.47 mm))
 
-_...and 255 more (see full JSON report artifact)._
+_...and 250 more (see full JSON report artifact)._
 
 </details>

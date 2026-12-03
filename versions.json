@@ -5,15 +5,15 @@
       "id": "latest",
       "label": "main (latest)",
       "type": "latest",
-      "sha": "b317486",
-      "updated_at": "2026-12-03 10:43 UTC"
+      "sha": "1bbd521",
+      "updated_at": "2026-12-03 11:05 UTC"
     },
     {
       "id": "main",
       "label": "main",
       "type": "branch",
-      "sha": "b317486",
-      "updated_at": "2026-12-03 10:43 UTC"
+      "sha": "1bbd521",
+      "updated_at": "2026-12-03 11:05 UTC"
     }
   ]
 }
