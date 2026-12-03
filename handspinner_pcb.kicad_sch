@@ -11864,7 +11864,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "10n"
 			(at 264.414 49.022 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17538,7 +17538,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "100n"
 			(at 105.41 52.0762 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18607,7 +18607,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "1u"
 			(at 105.41 30.4862 0)
 			(show_name no)
 			(do_not_autoplace no)
