@@ -47,3 +47,10 @@ __pycache__/
 # Track CI rotation tables despite *.csv rule above
 !ci/jlcpcb-rotations.csv
 !ci/jlcpcb-rotations-base.csv
+
+_restore*
+.history
+production
+PulseView
+*.step
+*.pcb3d

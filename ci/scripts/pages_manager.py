@@ -24,8 +24,17 @@ from typing import Any, Dict, List
 
 
 def _semver_key(tag: str):
-    parts = re.findall(r"\d+|[a-zA-Z]+", tag.lstrip("v"))
-    return [int(p) if p.isdigit() else p for p in parts]
+    clean = tag.lstrip("vV")
+    core_str, _, pre_str = clean.partition("-")
+    core_nums = [int(p) for p in re.findall(r"\d+", core_str)]
+    while len(core_nums) < 3:
+        core_nums.append(0)
+    is_final = 0 if pre_str else 1
+    pre_parts = [
+        (0, int(p), "") if p.isdigit() else (1, 0, p.lower())
+        for p in re.findall(r"\d+|[a-zA-Z]+", pre_str)
+    ]
+    return (tuple(core_nums), is_final, tuple(pre_parts))
 
 
 def _load_versions(pages_root: Path) -> List[Dict[str, Any]]:

@@ -120,7 +120,8 @@ docs:
 
 ### Step 4 — Configure GitHub Repository Settings (One-Time)
 1. **GitHub Pages**: Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-2. **Workflow Permissions**: Go to **Settings → Actions → General → Workflow permissions** and confirm **Read and write permissions** is allowed (needed so `release.yml` and `docs-fast.yml` can push to the `gh-pages` branch and create Releases).
+2. **GitHub Pages Environment Rules**: Go to **Settings → Environments → `github-pages` → Deployment branches and tags** and add a **Tag** rule matching `v*` (so tag pushes can deploy versioned docs). If you also want manual `workflow_dispatch` previews from feature branches, add a **Branch** rule `*` (or select **No restriction**).
+3. **Workflow Permissions**: Go to **Settings → Actions → General → Workflow permissions** and confirm **Read and write permissions** is allowed (needed so `release.yml` and `docs-fast.yml` can push to the `gh-pages` branch and create Releases).
 
 ### Step 5 — Seed & Run
 1. Push your commit to `main` → **KiCad CI** runs automatically.

@@ -340,6 +340,7 @@ jobs:
       - name: Create or Update GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           TAG: ${{ needs.build.outputs.version }}
           DISPLAY: ${{ needs.build.outputs.display_name }}
           TOTAL_ERRORS: ${{ needs.build.outputs.total_errors }}
@@ -354,6 +355,7 @@ jobs:
           else
             gh release create "$TAG" \
               release-bundle/release-assets/* \
+              --target "${{ github.sha }}" \
               --title "$TITLE" \
               --notes-file release-bundle/release-notes.md
           fi
