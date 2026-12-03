@@ -2,74 +2,74 @@
   "project": "e-spin",
   "display_name": "E-Spin PCB",
   "board": "handspinner_pcb",
-  "version": "main",
-  "fetched_at": "2026-12-03 11:04 UTC",
+  "version": "v4-alpha.1",
+  "fetched_at": "2026-12-03 18:37 UTC",
   "extended_part_fee_usd": 3.0,
   "total_components": 65,
-  "unique_parts": 36,
+  "unique_parts": 35,
   "missing_lcsc_groups": 0,
   "summaries": {
     "1": {
       "boards": 1,
-      "parts_total_usd": 8.8988,
-      "parts_per_board_usd": 8.8988,
+      "parts_total_usd": 8.8952,
+      "parts_per_board_usd": 8.8952,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 59.8988,
-      "grand_per_board_usd": 59.8988,
-      "in_stock_lines": 36,
+      "grand_total_usd": 59.8952,
+      "grand_per_board_usd": 59.8952,
+      "in_stock_lines": 35,
       "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
       "unpriced_lines": 0
     },
     "5": {
       "boards": 5,
-      "parts_total_usd": 44.494,
-      "parts_per_board_usd": 8.8988,
+      "parts_total_usd": 44.476,
+      "parts_per_board_usd": 8.8952,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 95.494,
-      "grand_per_board_usd": 19.0988,
-      "in_stock_lines": 36,
+      "grand_total_usd": 95.476,
+      "grand_per_board_usd": 19.0952,
+      "in_stock_lines": 35,
       "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
       "unpriced_lines": 0
     },
     "10": {
       "boards": 10,
-      "parts_total_usd": 79.61,
-      "parts_per_board_usd": 7.961,
+      "parts_total_usd": 79.574,
+      "parts_per_board_usd": 7.9574,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 130.61,
-      "grand_per_board_usd": 13.061,
-      "in_stock_lines": 36,
+      "grand_total_usd": 130.574,
+      "grand_per_board_usd": 13.0574,
+      "in_stock_lines": 35,
       "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
       "unpriced_lines": 0
     },
     "50": {
       "boards": 50,
-      "parts_total_usd": 350.32,
-      "parts_per_board_usd": 7.0064,
+      "parts_total_usd": 350.14,
+      "parts_per_board_usd": 7.0028,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 401.32,
-      "grand_per_board_usd": 8.0264,
-      "in_stock_lines": 36,
+      "grand_total_usd": 401.14,
+      "grand_per_board_usd": 8.0228,
+      "in_stock_lines": 35,
       "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
       "unpriced_lines": 0
     },
     "100": {
       "boards": 100,
-      "parts_total_usd": 629.11,
-      "parts_per_board_usd": 6.2911,
+      "parts_total_usd": 628.75,
+      "parts_per_board_usd": 6.2875,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 680.11,
-      "grand_per_board_usd": 6.8011,
-      "in_stock_lines": 36,
+      "grand_total_usd": 679.75,
+      "grand_per_board_usd": 6.7975,
+      "in_stock_lines": 35,
       "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
       "unpriced_lines": 0
@@ -80,6 +80,7 @@
       "comment": "100n",
       "designators": [
         "C1",
+        "C4",
         "C5",
         "C7",
         "C9",
@@ -87,10 +88,10 @@
         "C21",
         "C22"
       ],
-      "designator_str": "C1,C5,C7,C9,C11,C21,C22",
+      "designator_str": "C1,C4,C5,C7,C9,C11,C21,C22",
       "footprint": "C_0603_1608Metric",
       "footprint_full": "Capacitor_SMD:C_0603_1608Metric",
-      "quantity": 7,
+      "quantity": 8,
       "lcsc": "C14663",
       "datasheet": "",
       "layers": [
@@ -103,9 +104,9 @@
       "brand": "YAGEO",
       "description": "100nF 50V X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 34196032,
-      "lcsc_stock": 871100,
-      "stock": 34196032,
+      "jlc_stock": 33998876,
+      "lcsc_stock": 4000,
+      "stock": 33998876,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -213,9 +214,9 @@
       "brand": "Samsung Electro-Mechanics",
       "description": "10V 10uF X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 10469627,
-      "lcsc_stock": 890720,
-      "stock": 10469627,
+      "jlc_stock": 10651787,
+      "lcsc_stock": 890100,
+      "stock": 10651787,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -321,116 +322,9 @@
       "brand": "Samsung Electro-Mechanics",
       "description": "1uF 50V X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 14710477,
-      "lcsc_stock": 1473300,
-      "stock": 14710477,
-      "jlc_price_tiers": [
-        {
-          "min_qty": 1,
-          "unit_price": 0.0087
-        },
-        {
-          "min_qty": 500,
-          "unit_price": 0.0067
-        },
-        {
-          "min_qty": 1500,
-          "unit_price": 0.0058
-        },
-        {
-          "min_qty": 4000,
-          "unit_price": 0.0051
-        },
-        {
-          "min_qty": 24000,
-          "unit_price": 0.0048
-        },
-        {
-          "min_qty": 48000,
-          "unit_price": 0.0046
-        }
-      ],
-      "lcsc_price_tiers": [
-        {
-          "min_qty": 50,
-          "unit_price": 0.0088
-        },
-        {
-          "min_qty": 500,
-          "unit_price": 0.0068
-        },
-        {
-          "min_qty": 1500,
-          "unit_price": 0.0058
-        },
-        {
-          "min_qty": 4000,
-          "unit_price": 0.0052
-        },
-        {
-          "min_qty": 24000,
-          "unit_price": 0.0049
-        },
-        {
-          "min_qty": 48000,
-          "unit_price": 0.0047
-        }
-      ],
-      "price_tiers": [
-        {
-          "min_qty": 1,
-          "unit_price": 0.0087
-        },
-        {
-          "min_qty": 500,
-          "unit_price": 0.0067
-        },
-        {
-          "min_qty": 1500,
-          "unit_price": 0.0058
-        },
-        {
-          "min_qty": 4000,
-          "unit_price": 0.0051
-        },
-        {
-          "min_qty": 24000,
-          "unit_price": 0.0048
-        },
-        {
-          "min_qty": 48000,
-          "unit_price": 0.0046
-        }
-      ],
-      "product_image": "part-images/C15849.jpg",
-      "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL10A105KB8NNNC_C15849.pdf",
-      "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL10A105KB8NNNC_C15849.pdf",
-      "lcsc_url": "https://www.lcsc.com/product-detail/C15849.html",
-      "jlc_url": "https://jlcpcb.com/partdetail/C15849"
-    },
-    {
-      "comment": "100n",
-      "designators": [
-        "C4"
-      ],
-      "designator_str": "C4",
-      "footprint": "C_0603_1608Metric",
-      "footprint_full": "Capacitor_SMD:C_0603_1608Metric",
-      "quantity": 1,
-      "lcsc": "C15849",
-      "datasheet": "",
-      "layers": [
-        "F.Cu"
-      ],
-      "found": true,
-      "stale": false,
-      "mfr": "CL10A105KB8NNNC",
-      "brand": "Samsung Electro-Mechanics",
-      "description": "1uF 50V X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
-      "library_type": "Basic",
-      "jlc_stock": 14710477,
-      "lcsc_stock": 1473300,
-      "stock": 14710477,
+      "jlc_stock": 14681008,
+      "lcsc_stock": 1407700,
+      "stock": 14681008,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -620,9 +514,9 @@
       "brand": "Samsung Electro-Mechanics",
       "description": "16V 4.7uF X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 2731399,
-      "lcsc_stock": 166830,
-      "stock": 2731399,
+      "jlc_stock": 2739770,
+      "lcsc_stock": 121920,
+      "stock": 2739770,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -727,9 +621,9 @@
       "brand": "Samsung Electro-Mechanics",
       "description": "16V 2.2uF X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 2664513,
-      "lcsc_stock": 525750,
-      "stock": 2664513,
+      "jlc_stock": 2638866,
+      "lcsc_stock": 475650,
+      "stock": 2638866,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -834,9 +728,9 @@
       "brand": "Hubei KENTO Elec",
       "description": "-40\u2103~+85\u2103 1.6mm x 0.8mm square LED 100mW 120\u00b0 3.1V 430mcd 513nm~528nm 525nm 5mA Discrete Diode Emerald Green Water Clear 0603 LED Indication - Discrete ROHS",
       "library_type": "Extended",
-      "jlc_stock": 96346,
-      "lcsc_stock": 92100,
-      "stock": 96346,
+      "jlc_stock": 89044,
+      "lcsc_stock": 87500,
+      "stock": 89044,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -942,9 +836,9 @@
       "brand": "Jiangsu Changjing Electronics Technology Co., Ltd.",
       "description": "1A 40V 600mV@1A 9A Independent SOD-123 Schottky Diodes ROHS",
       "library_type": "Basic",
-      "jlc_stock": 1990485,
-      "lcsc_stock": 1357860,
-      "stock": 1990485,
+      "jlc_stock": 1985096,
+      "lcsc_stock": 1336300,
+      "stock": 1985096,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1049,9 +943,9 @@
       "brand": "Hubei KENTO Elec",
       "description": "-40\u2103~+85\u2103 1.6mm x 0.8mm square LED 1.8V~2.4V 120\u00b0 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS",
       "library_type": "Basic",
-      "jlc_stock": 7870565,
-      "lcsc_stock": 5283700,
-      "stock": 7870565,
+      "jlc_stock": 7845357,
+      "lcsc_stock": 5185300,
+      "stock": 7845357,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1264,9 +1158,9 @@
       "brand": "TDK",
       "description": "130m\u03a9 1A 4.7uH Multilayer inductor \u00b120% 1008 Inductors (SMD) ROHS",
       "library_type": "Extended",
-      "jlc_stock": 3828,
-      "lcsc_stock": 3795,
-      "stock": 3828,
+      "jlc_stock": 5867,
+      "lcsc_stock": 5870,
+      "stock": 5867,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1378,9 +1272,9 @@
       "brand": "Worldsemi",
       "description": "-40\u2103~+85\u2103 0.84mm 120us 160mcd 1uA 200mcd 2kHz 2mm 2mm 3.3V~5.3V 300ns 465nm~470nm 515nm~520nm 520mcd 620nm~625nm 800Kbit/s Built-in power-on reset circuit\u3001Built-in power-on reset circuit\u3001Integrated intelligent reverse connection protection function SMD2020-4P RGB LEDs(Built-in IC) ROHS",
       "library_type": "Extended",
-      "jlc_stock": 959739,
-      "lcsc_stock": 937635,
-      "stock": 959739,
+      "jlc_stock": 950416,
+      "lcsc_stock": 930720,
+      "stock": 950416,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1485,9 +1379,9 @@
       "brand": "Jiangsu Changjing Electronics Technology Co., Ltd.",
       "description": "1 N-channel 115mA 2.5V 225mW 25pF 50pF 5pF 5\u03a9@10V 60V N-Channel \u00b120V SOT-23 MOSFETs ROHS",
       "library_type": "Basic",
-      "jlc_stock": 5390595,
-      "lcsc_stock": 4759800,
-      "stock": 5390595,
+      "jlc_stock": 5374240,
+      "lcsc_stock": 4731200,
+      "stock": 5374240,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1592,9 +1486,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 220k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 751525,
-      "lcsc_stock": 383400,
-      "stock": 751525,
+      "jlc_stock": 748303,
+      "lcsc_stock": 376100,
+      "stock": 748303,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1696,9 +1590,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 5.1k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 15624314,
-      "lcsc_stock": 10348800,
-      "stock": 15624314,
+      "jlc_stock": 15655425,
+      "lcsc_stock": 10313500,
+      "stock": 15655425,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1801,9 +1695,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 10k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 52004996,
-      "lcsc_stock": 10420500,
-      "stock": 52004996,
+      "jlc_stock": 51939475,
+      "lcsc_stock": 10196600,
+      "stock": 51939475,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1904,9 +1798,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 330k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 619511,
-      "lcsc_stock": 292800,
-      "stock": 619511,
+      "jlc_stock": 618770,
+      "lcsc_stock": 280700,
+      "stock": 618770,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2009,9 +1903,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100k\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 15724049,
-      "lcsc_stock": 6527900,
-      "stock": 15724049,
+      "jlc_stock": 15713833,
+      "lcsc_stock": 6371500,
+      "stock": 15713833,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2112,9 +2006,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 470k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 1037284,
-      "lcsc_stock": 404400,
-      "stock": 1037284,
+      "jlc_stock": 1036098,
+      "lcsc_stock": 400000,
+      "stock": 1036098,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2215,9 +2109,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 1.5M\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Extended",
-      "jlc_stock": 132113,
-      "lcsc_stock": 55100,
-      "stock": 132113,
+      "jlc_stock": 131433,
+      "lcsc_stock": 56900,
+      "stock": 131433,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2318,9 +2212,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 100\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 14177604,
-      "lcsc_stock": 5342400,
-      "stock": 14177604,
+      "jlc_stock": 14157391,
+      "lcsc_stock": 5322100,
+      "stock": 14157391,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2422,9 +2316,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 4.7k\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 14131823,
-      "lcsc_stock": 5901800,
-      "stock": 14131823,
+      "jlc_stock": 14127592,
+      "lcsc_stock": 5790600,
+      "stock": 14127592,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2525,9 +2419,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 75V 8.2k\u03a9 Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 473726,
-      "lcsc_stock": 122000,
-      "stock": 473726,
+      "jlc_stock": 474671,
+      "lcsc_stock": 117800,
+      "stock": 474671,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2843,9 +2737,9 @@
       "brand": "Vishay Intertech",
       "description": "-55\u2103~+150\u2103 1 P-Channel 1.6W 10nC@4.5V 142m\u03a9@2.5V 1V 20V 3.1A 405pF 55pF 75pF P-Channel SOT-23 MOSFETs ROHS",
       "library_type": "Basic",
-      "jlc_stock": 232137,
-      "lcsc_stock": 156930,
-      "stock": 232137,
+      "jlc_stock": 231938,
+      "lcsc_stock": 152500,
+      "stock": 231938,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2950,9 +2844,9 @@
       "brand": "G-Switch",
       "description": "-40\u2103~+85\u2103 1 1.68mm 10,000 Cycles 16P 24V 3A 7.35mm Black Female Surface Mount, Right Angle Type-C USB 2.0 SMD USB Connectors ROHS",
       "library_type": "Extended",
-      "jlc_stock": 44887,
-      "lcsc_stock": 40995,
-      "stock": 44887,
+      "jlc_stock": 45042,
+      "lcsc_stock": 37585,
+      "stock": 45042,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -3057,9 +2951,9 @@
       "brand": "MEMSIC",
       "description": "-40\u2103~+85\u2103 1.62V~3.6V 20bit 750uA\u30011.3mA\u30012.4mA\u30013.4mA I2C \u00b13mT \u00b13mT WLP-4(0.8x0.8) 3D Magnetic Sensors ROHS",
       "library_type": "Extended",
-      "jlc_stock": 14855,
-      "lcsc_stock": 14915,
-      "stock": 14855,
+      "jlc_stock": 14850,
+      "lcsc_stock": 11385,
+      "stock": 14850,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -3378,9 +3272,9 @@
       "brand": "TPOWER",
       "description": "-40\u2103~+85\u2103 1 2.9V 3uA 4.2V 4V~6V 600mA Charging IC Lithium Battery SOT-23-5 Battery Management ROHS",
       "library_type": "Extended",
-      "jlc_stock": 4347,
-      "lcsc_stock": 4230,
-      "stock": 4347,
+      "jlc_stock": 4247,
+      "lcsc_stock": 4150,
+      "stock": 4247,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -3699,9 +3593,9 @@
       "brand": "QST",
       "description": "-40\u2103~+85\u2103 1.5KB 1.71V~3.6V 16bit IMU (accelerometer + gyroscope) SPI\u3001I2C\u3001I3C X,Y,Z X,Y,Z \u00b116g \u00b12048dps \u8fd0\u52a8\u4e8b\u4ef6\u68c0\u6d4b\u3001\u540c\u6b65\u4e0e\u65f6\u95f4\u6233 LGA-14 Accelerometers ROHS",
       "library_type": "Extended",
-      "jlc_stock": 9680,
-      "lcsc_stock": 9133,
-      "stock": 9680,
+      "jlc_stock": 9641,
+      "lcsc_stock": 8801,
+      "stock": 9641,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -3806,9 +3700,9 @@
       "brand": "Espressif Systems",
       "description": "-105dBm -40\u2103~+85\u2103 2.4GHz 20.5dBm 345mA 3V~3.6V 82mA Bluetooth5.0 ESP32-C3 Chip Integrated Bluetooth function\u3001Support USB interface On-board PCB Antenna UART\u3001SPI\u3001I2C\u3001I2S\u3001JTAG\u3001USB SMD,20x18mm WiFi Modules ROHS",
       "library_type": "Extended",
-      "jlc_stock": 4987,
-      "lcsc_stock": 4987,
-      "stock": 4987,
+      "jlc_stock": 4948,
+      "lcsc_stock": 4948,
+      "stock": 4948,
       "jlc_price_tiers": [
         {
           "min_qty": 1,

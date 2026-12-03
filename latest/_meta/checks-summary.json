@@ -18,29 +18,30 @@
     }
   },
   "drc": {
-    "errors": 18,
-    "warnings": 265,
+    "errors": 17,
+    "warnings": 271,
     "exclusions": 0,
     "breakdown": {
-      "rules_errors": 18,
-      "rules_warnings": 263,
+      "rules_errors": 17,
+      "rules_warnings": 269,
       "unconnected_errors": 0,
       "unconnected_warnings": 0,
       "parity_errors": 0,
       "parity_warnings": 2
     },
     "error_types": {
-      "hole_clearance": 7,
-      "clearance": 2,
-      "courtyards_overlap": 9
+      "clearance": 1,
+      "hole_clearance": 8,
+      "courtyards_overlap": 8
     },
     "warning_types": {
+      "missing_courtyard": 9,
       "silk_edge_clearance": 20,
       "lib_footprint_issues": 44,
       "lib_footprint_mismatch": 9,
       "text_thickness": 31,
       "text_height": 32,
-      "silk_overlap": 64,
+      "silk_overlap": 61,
       "silk_over_copper": 63,
       "footprint_symbol_mismatch": 2
     }
