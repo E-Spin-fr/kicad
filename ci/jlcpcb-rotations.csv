@@ -13,8 +13,12 @@ pattern,rotation,offset_x,offset_y,comment
 ^D_SOD-123,180,0,0,KiCad SOD-123 cathode vs JLCPCB orientation
 ^LED_0603_1608Metric,180,0,0,KiCad 0603 LED cathode vs JLCPCB orientation
 ^SOT-23($|_),180,0,0,Standard KiCad SOT-23 rotation
+^SOT95P240X111-3N,180,0,0,SnapEDA SOT-23 (Pin 1 Top-Left -> Bottom-Right)
+^SOT-23-5_L.*-BL,90,0,0,EasyEDA SOT-23-5 BL (Pin 1 Bottom-Left -> Bottom-Right)
+^SOT-23-5_L.*-BR,0,0,0,EasyEDA SOT-23-5 BR (Pin 1 already Bottom-Right)
 ^SOT-23-5,180,0,0,Standard KiCad SOT-23-5 rotation
 ^SOT-23-6,180,0,0,Standard KiCad SOT-23-6 rotation
+^SOT95P270X145-6N,180,0,0,SnapEDA SOT-23-6 (Pin 1 Top-Left -> Bottom-Right)
 ^SOIC-,270,0,0,Standard SOIC pin 1 orientation
 ^TSSOP-,270,0,0,Standard TSSOP pin 1 orientation
 ^QFN-,270,0,0,Standard QFN pin 1 orientation
