@@ -1,7 +1,7 @@
 ## KiCad 10 ERC & DRC Report — `handspinner_pcb`
 
 > [!CAUTION]
-> **🚨 25 KiCad ERROR(S) DETECTED (8 ERC, 17 DRC)** — The pipeline continued without blocking so artifacts remain available. **Do not manufacture before reviewing!**
+> **🚨 26 KiCad ERROR(S) DETECTED (8 ERC, 18 DRC)** — The pipeline continued without blocking so artifacts remain available. **Do not manufacture before reviewing!**
 
 - **KiCad Version:** `10.0.8`
 - **Gate Policy:** Non-blocking — errors are highlighted via alerts & GitHub annotations without stopping the build.
@@ -9,9 +9,9 @@
 | Check | Status | Errors | Warnings | Exclusions |
 | :--- | :---: | :---: | :---: | :---: |
 | **ERC** (`handspinner_pcb.kicad_sch`) | 🚨 **8 ERROR(S)** | **8** | 264 | 0 |
-| **DRC** (`handspinner_pcb.kicad_pcb`) | 🚨 **17 ERROR(S)** | **17** | 271 | 0 |
-| ↳ PCB Rules | — | 17 | 269 | — |
-| ↳ Unconnected Items | — | 0 | 0 | — |
+| **DRC** (`handspinner_pcb.kicad_pcb`) | 🚨 **18 ERROR(S)** | **18** | 269 | 0 |
+| ↳ PCB Rules | — | 17 | 267 | — |
+| ↳ Unconnected Items | — | 1 | 0 | — |
 | ↳ Schematic Parity | — | 0 | 2 | — |
 
 <details><summary>❌ ERC Errors by Category</summary>
@@ -64,10 +64,11 @@ _...and 249 more (see full JSON report artifact)._
 - `hole_clearance`: **8**
 - `courtyards_overlap`: **8**
 - `clearance`: **1**
+- `unconnected_items`: **1**
 
 1. **`clearance`**: Clearance violation ( clearance 0.2000 mm; actual 0.1740 mm) (Pad B8 [unconnected-(U1-SBU2-PadB8)] of U1 on F.Cu @ (154.85, 106.72 mm) — Track [VBUS] on F.Cu, length 0.2489 mm @ (154.85, 107.37 mm))
-2. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2036 mm) (Track [VBUS] on F.Cu, length 0.2913 mm @ (155.53, 102.60 mm) — NPTH pad of U1 @ (155.97, 102.08 mm))
-3. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2297 mm) (Track [VBUS] on F.Cu, length 0.7450 mm @ (155.03, 107.19 mm) — NPTH pad of U1 @ (155.97, 107.87 mm))
+2. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2297 mm) (Track [VBUS] on F.Cu, length 0.7450 mm @ (155.03, 107.19 mm) — NPTH pad of U1 @ (155.97, 107.87 mm))
+3. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2036 mm) (Track [VBUS] on F.Cu, length 0.2913 mm @ (155.53, 102.60 mm) — NPTH pad of U1 @ (155.97, 102.08 mm))
 4. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2297 mm) (Track [VBUS] on F.Cu, length 0.0707 mm @ (155.77, 107.19 mm) — NPTH pad of U1 @ (155.97, 107.87 mm))
 5. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2036 mm) (Track [VBUS] on F.Cu, length 0.6540 mm @ (154.88, 102.60 mm) — NPTH pad of U1 @ (155.97, 102.08 mm))
 6. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2135 mm) (Pad A4B9 [VBUS] of U1 on F.Cu @ (154.85, 107.37 mm) — NPTH pad of U1 @ (155.97, 107.87 mm))
@@ -82,20 +83,22 @@ _...and 249 more (see full JSON report artifact)._
 15. **`courtyards_overlap`**: Courtyards overlap (Footprint R15 @ (159.50, 92.50 mm) — Footprint D4 @ (160.50, 95.50 mm))
 16. **`courtyards_overlap`**: Courtyards overlap (Footprint U6 @ (155.90, 116.10 mm) — Footprint R12 @ (159.60, 114.90 mm))
 17. **`courtyards_overlap`**: Courtyards overlap (Footprint D2 @ (154.25, 94.25 mm) — Footprint C26 @ (156.75, 97.25 mm))
+18. **`unconnected_items`**: Missing connection between items (Pad 2 [+3.3V] of C23 on F.Cu @ (73.47, 118.50 mm) — Track [+3.3V] on F.Cu, length 3.7208 mm @ (74.17, 116.55 mm))
 
 </details>
 
 <details><summary>⚠️ DRC Warnings</summary>
 
-- `silk_over_copper`: **63**
-- `silk_overlap`: **61**
+- `silk_over_copper`: **62**
+- `silk_overlap`: **59**
 - `lib_footprint_issues`: **44**
 - `text_height`: **32**
 - `text_thickness`: **31**
-- `silk_edge_clearance`: **20**
+- `silk_edge_clearance`: **21**
 - `missing_courtyard`: **9**
 - `lib_footprint_mismatch`: **9**
-- `footprint_symbol_mismatch`: **2**
+- `footprint_symbol_field_mismatch`: **1**
+- `footprint_symbol_mismatch`: **1**
 
 1. **`missing_courtyard`**: Footprint has no courtyard defined (Footprint SW2 @ (83.85, 118.00 mm))
 2. **`missing_courtyard`**: Footprint has no courtyard defined (Footprint U16 @ (82.80, 104.71 mm))
@@ -113,6 +116,6 @@ _...and 249 more (see full JSON report artifact)._
 14. **`silk_edge_clearance`**: Silkscreen clipped by board edge (Segment on Edge.Cuts @ (69.66, 94.98 mm) — Segment of U16 on F.Silkscreen @ (76.14, 95.70 mm))
 15. **`silk_edge_clearance`**: Silkscreen clipped by board edge (Arc on Edge.Cuts @ (157.16, 94.98 mm) — Reference field of U5 @ (162.60, 95.00 mm))
 
-_...and 256 more (see full JSON report artifact)._
+_...and 254 more (see full JSON report artifact)._
 
 </details>

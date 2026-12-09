@@ -18,13 +18,13 @@
     }
   },
   "drc": {
-    "errors": 17,
-    "warnings": 271,
+    "errors": 18,
+    "warnings": 269,
     "exclusions": 0,
     "breakdown": {
       "rules_errors": 17,
-      "rules_warnings": 269,
-      "unconnected_errors": 0,
+      "rules_warnings": 267,
+      "unconnected_errors": 1,
       "unconnected_warnings": 0,
       "parity_errors": 0,
       "parity_warnings": 2
@@ -32,18 +32,20 @@
     "error_types": {
       "clearance": 1,
       "hole_clearance": 8,
-      "courtyards_overlap": 8
+      "courtyards_overlap": 8,
+      "unconnected_items": 1
     },
     "warning_types": {
       "missing_courtyard": 9,
-      "silk_edge_clearance": 20,
+      "silk_edge_clearance": 21,
       "lib_footprint_issues": 44,
       "lib_footprint_mismatch": 9,
       "text_thickness": 31,
       "text_height": 32,
-      "silk_overlap": 61,
-      "silk_over_copper": 63,
-      "footprint_symbol_mismatch": 2
+      "silk_overlap": 59,
+      "silk_over_copper": 62,
+      "footprint_symbol_field_mismatch": 1,
+      "footprint_symbol_mismatch": 1
     }
   }
 }

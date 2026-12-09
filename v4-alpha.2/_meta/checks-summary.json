@@ -1,0 +1,51 @@
+{
+  "kicad_version": "10.0.8",
+  "erc": {
+    "errors": 8,
+    "warnings": 264,
+    "exclusions": 0,
+    "error_types": {
+      "pin_not_connected": 3,
+      "duplicate_pins": 1,
+      "power_pin_not_driven": 4
+    },
+    "warning_types": {
+      "lib_symbol_issues": 122,
+      "footprint_link_issues": 44,
+      "pin_to_pin": 94,
+      "four_way_junction": 2,
+      "lib_symbol_mismatch": 2
+    }
+  },
+  "drc": {
+    "errors": 18,
+    "warnings": 269,
+    "exclusions": 0,
+    "breakdown": {
+      "rules_errors": 17,
+      "rules_warnings": 267,
+      "unconnected_errors": 1,
+      "unconnected_warnings": 0,
+      "parity_errors": 0,
+      "parity_warnings": 2
+    },
+    "error_types": {
+      "clearance": 1,
+      "hole_clearance": 8,
+      "courtyards_overlap": 8,
+      "unconnected_items": 1
+    },
+    "warning_types": {
+      "missing_courtyard": 9,
+      "silk_edge_clearance": 21,
+      "lib_footprint_issues": 44,
+      "lib_footprint_mismatch": 9,
+      "text_thickness": 31,
+      "text_height": 32,
+      "silk_overlap": 59,
+      "silk_over_copper": 62,
+      "footprint_symbol_field_mismatch": 1,
+      "footprint_symbol_mismatch": 1
+    }
+  }
+}
