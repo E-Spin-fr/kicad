@@ -209,7 +209,7 @@
       </a>
       <div class="ver-select-wrap">
         <select id="versionSwitcher" class="ver-select" aria-label="Select version or branch" data-current="main" data-root-rel=".." data-page="index.html">
-          <option value="main">main · 1bbd521</option>
+          <option value="main">main · a378cf0</option>
         </select>
         <span class="ver-caret">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
@@ -241,6 +241,12 @@
     <main class="layout-prose">
       <div class="alert-banner"><strong>CAUTION — 26 KiCad ERROR(S) DETECTED (8 ERC, 18 DRC)</strong><br>This build completed without blocking. Review the <a href="checks.html">ERC &amp; DRC Report</a> before manufacturing or ordering PCBs.</div>
 <h1 id="e-spin-pcb">E-Spin PCB</h1>
+<h2 id="hardware-manufacturing-notes">Hardware &amp; Manufacturing Notes</h2>
+<ul>
+<li><strong>Target Fabrication &amp; Assembly:</strong> JLCPCB <strong>Standard PCBA</strong> with <strong>ENIG</strong> surface finish (required for double-sided SMT and the <code>0.40 mm</code> pitch <code>MMC5603NJ</code> BGA magnetometer).</li>
+<li><strong>Main Power Switch (<code>SW3</code>):</strong> <code>K3-1296S-E1</code> (<code>C128955</code>, datasheet rated 300 mA / 4 V) has been bench-tested up to <strong>800 mA</strong> continuous load without failure.</li>
+<li><strong>Header Pinout Mapping (<code>J1</code>):</strong> On <code>v4-alpha.1</code>, <code>J1</code> pins labeled <code>GPIO1</code> and <code>GPIO2</code> on the silkscreen/schematic are wired to ESP32-C3 <strong><code>IO0</code></strong> (<code>U16.18</code>) and <strong><code>IO1</code></strong> (<code>U16.17</code>) respectively. This offset is patched in firmware using a <strong>custom PlatformIO board definition</strong>.</li>
+</ul>
 <!--
 Write your own project documentation here.
 This page becomes the homepage (index.html) of the GitHub Pages docs site.
