@@ -1,7 +1,7 @@
 {
   "version": "v4-alpha.2",
   "version_id": "v4-alpha.2",
-  "commit_sha": "a378cf0",
+  "commit_sha": "944817e",
   "copied_3d": [
     [
       "top",
@@ -75,7 +75,7 @@
     [
       "PCB Renders Pack (ZIP)",
       "files/e-spin-v4-alpha.2-renders.zip",
-      "750 KB"
+      "749 KB"
     ]
   ]
 }

@@ -5,15 +5,15 @@
       "id": "latest",
       "label": "v4-alpha.2 (latest)",
       "type": "latest",
-      "sha": "a378cf0",
-      "updated_at": "2026-12-09 18:40 UTC"
+      "sha": "944817e",
+      "updated_at": "2026-12-09 20:16 UTC"
     },
     {
       "id": "v4-alpha.2",
       "label": "v4-alpha.2",
       "type": "tag",
-      "sha": "a378cf0",
-      "updated_at": "2026-12-09 18:40 UTC"
+      "sha": "944817e",
+      "updated_at": "2026-12-09 20:16 UTC"
     },
     {
       "id": "v4-alpha.1",
