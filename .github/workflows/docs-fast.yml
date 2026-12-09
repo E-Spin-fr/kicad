@@ -22,6 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -31,9 +32,9 @@ jobs:
     name: Fast Docs-Only Rebuild (No KiCad)
     if: github.event_name != 'delete'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      should_deploy: ${{ steps.store.outputs.has_existing }}
+      artifact_name: ${{ steps.rebuild.outputs.artifact_name }}
 
     steps:
       - name: Checkout repo
@@ -102,6 +103,7 @@ jobs:
           fi
 
       - name: Recompile Manual Docs & HTML Shell (Reusing Hardware Artifacts)
+        id: rebuild
         if: steps.store.outputs.has_existing == 'true'
         run: |
           BOM_ARGS=""
@@ -133,25 +135,62 @@ jobs:
           fi
           cd ..
           rm -rf pages-store/.git
+          echo "artifact_name=github-pages-docs-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
 
       - name: Upload GitHub Pages Artifact
         if: steps.store.outputs.has_existing == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ steps.rebuild.outputs.artifact_name }}
           path: pages-store
+          include-hidden-files: true
+
+  deploy-docs-fast:
+    name: Deploy Fast Docs to GitHub Pages
+    needs: docs-fast
+    if: needs.docs-fast.outputs.should_deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for Pages artifact to be visible
+        uses: actions/github-script@v7
+        env:
+          ARTIFACT_NAME: ${{ needs.docs-fast.outputs.artifact_name }}
+        with:
+          script: |
+            const name = process.env.ARTIFACT_NAME;
+            for (let attempt = 1; attempt <= 12; attempt++) {
+              const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                run_id: context.runId,
+                name,
+              });
+              const active = data.artifacts.filter(a => !a.expired);
+              if (active.length === 1) {
+                core.info(`Artifact "${name}" (id=${active[0].id}) is ready.`);
+                return;
+              }
+              core.info(`Attempt ${attempt}/12: found ${active.length} artifact(s) named "${name}", waiting 5s...`);
+              await new Promise(r => setTimeout(r, 5000));
+            }
+            core.warning(`Artifact "${name}" did not become uniquely visible within 60s; proceeding to deploy-pages anyway.`);
 
       - name: Deploy to GitHub Pages
-        if: steps.store.outputs.has_existing == 'true'
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.docs-fast.outputs.artifact_name }}
 
   prune-deleted-branch:
     name: Prune Deleted Branch Docs Preview
     if: github.event_name == 'delete' && github.event.ref_type == 'branch'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      should_deploy: ${{ steps.prune.outputs.changed }}
+      artifact_name: ${{ steps.prune.outputs.artifact_name }}
     steps:
       - name: Checkout repo scripts
         uses: actions/checkout@v4
@@ -200,14 +239,51 @@ jobs:
           cd ..
           rm -rf pages-store/.git
           echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "artifact_name=github-pages-prune-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
 
       - name: Upload GitHub Pages Artifact
         if: steps.prune.outputs.changed == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ steps.prune.outputs.artifact_name }}
           path: pages-store
+          include-hidden-files: true
+
+  deploy-pruned-pages:
+    name: Deploy Pruned Pages to GitHub Pages
+    needs: prune-deleted-branch
+    if: needs.prune-deleted-branch.outputs.should_deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for Pages artifact to be visible
+        uses: actions/github-script@v7
+        env:
+          ARTIFACT_NAME: ${{ needs.prune-deleted-branch.outputs.artifact_name }}
+        with:
+          script: |
+            const name = process.env.ARTIFACT_NAME;
+            for (let attempt = 1; attempt <= 12; attempt++) {
+              const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                run_id: context.runId,
+                name,
+              });
+              const active = data.artifacts.filter(a => !a.expired);
+              if (active.length === 1) {
+                core.info(`Artifact "${name}" (id=${active[0].id}) is ready.`);
+                return;
+              }
+              core.info(`Attempt ${attempt}/12: found ${active.length} artifact(s) named "${name}", waiting 5s...`);
+              await new Promise(r => setTimeout(r, 5000));
+            }
+            core.warning(`Artifact "${name}" did not become uniquely visible within 60s; proceeding to deploy-pages anyway.`);
 
       - name: Deploy to GitHub Pages
-        if: steps.prune.outputs.changed == 'true'
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.prune-deleted-branch.outputs.artifact_name }}
