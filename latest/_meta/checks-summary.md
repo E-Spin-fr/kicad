@@ -66,10 +66,10 @@ _...and 249 more (see full JSON report artifact)._
 - `clearance`: **2**
 
 1. **`clearance`**: Clearance violation ( clearance 0.2000 mm; actual 0.1740 mm) (Pad B8 [unconnected-(U1-SBU2-PadB8)] of U1 on F.Cu @ (154.85, 106.72 mm) — Track [VBUS] on F.Cu, length 0.2489 mm @ (154.85, 107.37 mm))
-2. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2036 mm) (Track [VBUS] on F.Cu, length 0.2913 mm @ (155.53, 102.60 mm) — NPTH pad of U1 @ (155.97, 102.08 mm))
-3. **`clearance`**: Clearance violation ( clearance 0.2000 mm; actual 0.1740 mm) (Track [VBUS] on F.Cu, length 0.7450 mm @ (155.03, 107.19 mm) — Pad B8 [unconnected-(U1-SBU2-PadB8)] of U1 on F.Cu @ (154.85, 106.72 mm))
-4. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2036 mm) (Track [VBUS] on F.Cu, length 0.6540 mm @ (154.88, 102.60 mm) — NPTH pad of U1 @ (155.97, 102.08 mm))
-5. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2297 mm) (Track [VBUS] on F.Cu, length 0.0707 mm @ (155.77, 107.19 mm) — NPTH pad of U1 @ (155.97, 107.87 mm))
+2. **`clearance`**: Clearance violation ( clearance 0.2000 mm; actual 0.1740 mm) (Track [VBUS] on F.Cu, length 0.7450 mm @ (155.03, 107.19 mm) — Pad B8 [unconnected-(U1-SBU2-PadB8)] of U1 on F.Cu @ (154.85, 106.72 mm))
+3. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2036 mm) (Track [VBUS] on F.Cu, length 0.2913 mm @ (155.53, 102.60 mm) — NPTH pad of U1 @ (155.97, 102.08 mm))
+4. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2297 mm) (Track [VBUS] on F.Cu, length 0.0707 mm @ (155.77, 107.19 mm) — NPTH pad of U1 @ (155.97, 107.87 mm))
+5. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2036 mm) (Track [VBUS] on F.Cu, length 0.6540 mm @ (154.88, 102.60 mm) — NPTH pad of U1 @ (155.97, 102.08 mm))
 6. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2135 mm) (Pad A4B9 [VBUS] of U1 on F.Cu @ (154.85, 107.37 mm) — NPTH pad of U1 @ (155.97, 107.87 mm))
 7. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1751 mm) (Pad B1A12 [GND] of U1 on F.Cu @ (154.85, 101.77 mm) — NPTH pad of U1 @ (155.97, 102.08 mm))
 8. **`hole_clearance`**: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2099 mm) (Pad B4A9 [VBUS] of U1 on F.Cu @ (154.85, 102.57 mm) — NPTH pad of U1 @ (155.97, 102.08 mm))

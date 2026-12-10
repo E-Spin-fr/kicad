@@ -1,7 +1,7 @@
 {
-  "version": "v4-alpha.3",
-  "version_id": "v4-alpha.3",
-  "commit_sha": "77639fd",
+  "version": "v4-alpha.4",
+  "version_id": "v4-alpha.4",
+  "commit_sha": "0265245",
   "copied_3d": [
     [
       "top",
@@ -39,43 +39,43 @@
   "dl_entries": [
     [
       "JLCPCB Full PCBA Bundle (ZIP)",
-      "files/e-spin-v4-alpha.3-jlcpcb-production.zip",
+      "files/e-spin-v4-alpha.4-jlcpcb-production.zip",
       "188 KB"
     ],
     [
       "JLCPCB Gerbers + Drills (ZIP)",
-      "files/e-spin-v4-alpha.3-jlcpcb-gerbers.zip",
+      "files/e-spin-v4-alpha.4-jlcpcb-gerbers.zip",
       "187 KB"
     ],
     [
       "JLCPCB BOM (CSV)",
-      "files/e-spin-v4-alpha.3-jlcpcb-bom.csv",
+      "files/e-spin-v4-alpha.4-jlcpcb-bom.csv",
       "1 KB"
     ],
     [
       "JLCPCB Pick & Place CPL (CSV)",
-      "files/e-spin-v4-alpha.3-jlcpcb-cpl.csv",
+      "files/e-spin-v4-alpha.4-jlcpcb-cpl.csv",
       "2 KB"
     ],
     [
       "Priced BOM Snapshot (CSV)",
-      "files/e-spin-v4-alpha.3-bom-priced.csv",
+      "files/e-spin-v4-alpha.4-bom-priced.csv",
       "7 KB"
     ],
     [
       "Schematic PDF",
-      "files/e-spin-v4-alpha.3-schematic.pdf",
+      "files/e-spin-v4-alpha.4-schematic.pdf",
       "215 KB"
     ],
     [
       "3D Mechanical Model (STEP)",
-      "files/e-spin-v4-alpha.3-3d.step",
+      "files/e-spin-v4-alpha.4-3d.step",
       "14,022 KB"
     ],
     [
       "PCB Renders Pack (ZIP)",
-      "files/e-spin-v4-alpha.3-renders.zip",
-      "757 KB"
+      "files/e-spin-v4-alpha.4-renders.zip",
+      "755 KB"
     ]
   ]
 }
