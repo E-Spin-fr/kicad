@@ -3,10 +3,17 @@
   "versions": [
     {
       "id": "latest",
-      "label": "v4-alpha.2 (latest)",
+      "label": "v4-alpha.3 (latest)",
       "type": "latest",
-      "sha": "944817e",
-      "updated_at": "2026-12-09 20:16 UTC"
+      "sha": "77639fd",
+      "updated_at": "2026-12-10 19:11 UTC"
+    },
+    {
+      "id": "v4-alpha.3",
+      "label": "v4-alpha.3",
+      "type": "tag",
+      "sha": "77639fd",
+      "updated_at": "2026-12-10 19:11 UTC"
     },
     {
       "id": "v4-alpha.2",

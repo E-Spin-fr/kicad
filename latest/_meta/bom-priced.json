@@ -2,75 +2,75 @@
   "project": "e-spin",
   "display_name": "E-Spin PCB",
   "board": "handspinner_pcb",
-  "version": "v4-alpha.2",
-  "fetched_at": "2026-12-09 20:16 UTC",
+  "version": "v4-alpha.3",
+  "fetched_at": "2026-12-10 19:10 UTC",
   "extended_part_fee_usd": 3.0,
   "total_components": 65,
-  "unique_parts": 35,
+  "unique_parts": 36,
   "missing_lcsc_groups": 0,
   "summaries": {
     "1": {
       "boards": 1,
-      "parts_total_usd": 9.091,
-      "parts_per_board_usd": 9.091,
+      "parts_total_usd": 9.0824,
+      "parts_per_board_usd": 9.0824,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 60.091,
-      "grand_per_board_usd": 60.091,
-      "in_stock_lines": 35,
+      "grand_total_usd": 60.0824,
+      "grand_per_board_usd": 60.0824,
+      "in_stock_lines": 36,
       "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
       "unpriced_lines": 0
     },
     "5": {
       "boards": 5,
-      "parts_total_usd": 45.455,
-      "parts_per_board_usd": 9.091,
+      "parts_total_usd": 45.412,
+      "parts_per_board_usd": 9.0824,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 96.455,
-      "grand_per_board_usd": 19.291,
-      "in_stock_lines": 35,
+      "grand_total_usd": 96.412,
+      "grand_per_board_usd": 19.2824,
+      "in_stock_lines": 36,
       "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
       "unpriced_lines": 0
     },
     "10": {
       "boards": 10,
-      "parts_total_usd": 81.356,
-      "parts_per_board_usd": 8.1356,
+      "parts_total_usd": 81.273,
+      "parts_per_board_usd": 8.1273,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 132.356,
-      "grand_per_board_usd": 13.2356,
-      "in_stock_lines": 35,
+      "grand_total_usd": 132.273,
+      "grand_per_board_usd": 13.2273,
+      "in_stock_lines": 36,
       "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
       "unpriced_lines": 0
     },
     "50": {
       "boards": 50,
-      "parts_total_usd": 358.225,
-      "parts_per_board_usd": 7.1645,
+      "parts_total_usd": 357.895,
+      "parts_per_board_usd": 7.1579,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 409.225,
-      "grand_per_board_usd": 8.1845,
-      "in_stock_lines": 35,
+      "grand_total_usd": 408.895,
+      "grand_per_board_usd": 8.1779,
+      "in_stock_lines": 36,
       "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
       "unpriced_lines": 0
     },
     "100": {
       "boards": 100,
-      "parts_total_usd": 641.49,
-      "parts_per_board_usd": 6.4149,
+      "parts_total_usd": 640.89,
+      "parts_per_board_usd": 6.4089,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 692.49,
-      "grand_per_board_usd": 6.9249,
-      "in_stock_lines": 34,
-      "insufficient_lines": 1,
+      "grand_total_usd": 691.89,
+      "grand_per_board_usd": 6.9189,
+      "in_stock_lines": 36,
+      "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
       "unpriced_lines": 0
     }
@@ -104,9 +104,9 @@
       "brand": "YAGEO",
       "description": "100nF 50V X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 33920136,
-      "lcsc_stock": 4000,
-      "stock": 33920136,
+      "jlc_stock": 36235053,
+      "lcsc_stock": 4500,
+      "stock": 36235053,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -214,85 +214,85 @@
       "brand": "Samsung Electro-Mechanics",
       "description": "10V 10uF X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 9859701,
-      "lcsc_stock": 707180,
-      "stock": 9859701,
+      "jlc_stock": 12168571,
+      "lcsc_stock": 2998500,
+      "stock": 12168571,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.0113
+          "unit_price": 0.0102
         },
         {
           "min_qty": 200,
-          "unit_price": 0.0088
+          "unit_price": 0.008
         },
         {
           "min_qty": 600,
-          "unit_price": 0.0077
+          "unit_price": 0.007
         },
         {
           "min_qty": 4000,
-          "unit_price": 0.0069
+          "unit_price": 0.0062
         },
         {
           "min_qty": 8000,
-          "unit_price": 0.0066
+          "unit_price": 0.0059
         },
         {
           "min_qty": 20000,
-          "unit_price": 0.0063
+          "unit_price": 0.0057
         }
       ],
       "lcsc_price_tiers": [
         {
           "min_qty": 20,
-          "unit_price": 0.0114
+          "unit_price": 0.0103
         },
         {
           "min_qty": 200,
-          "unit_price": 0.0089
+          "unit_price": 0.0081
         },
         {
           "min_qty": 600,
-          "unit_price": 0.0078
+          "unit_price": 0.0071
         },
         {
           "min_qty": 4000,
-          "unit_price": 0.007
+          "unit_price": 0.0063
         },
         {
           "min_qty": 8000,
-          "unit_price": 0.0066
+          "unit_price": 0.006
         },
         {
           "min_qty": 20000,
-          "unit_price": 0.0064
+          "unit_price": 0.0058
         }
       ],
       "price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.0113
+          "unit_price": 0.0102
         },
         {
           "min_qty": 200,
-          "unit_price": 0.0088
+          "unit_price": 0.008
         },
         {
           "min_qty": 600,
-          "unit_price": 0.0077
+          "unit_price": 0.007
         },
         {
           "min_qty": 4000,
-          "unit_price": 0.0069
+          "unit_price": 0.0062
         },
         {
           "min_qty": 8000,
-          "unit_price": 0.0066
+          "unit_price": 0.0059
         },
         {
           "min_qty": 20000,
-          "unit_price": 0.0063
+          "unit_price": 0.0057
         }
       ],
       "product_image": "part-images/C19702.jpg",
@@ -322,9 +322,9 @@
       "brand": "Samsung Electro-Mechanics",
       "description": "1uF 50V X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 15974338,
-      "lcsc_stock": 3889400,
-      "stock": 15974338,
+      "jlc_stock": 15744274,
+      "lcsc_stock": 3671850,
+      "stock": 15744274,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -431,9 +431,9 @@
       "brand": "Sunway",
       "description": "10V 2.2uF X5R \u00b110% \u6d88\u8d39\u7ea7 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Extended",
-      "jlc_stock": 1207606,
+      "jlc_stock": 1207286,
       "lcsc_stock": null,
-      "stock": 1207606,
+      "stock": 1207286,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -453,7 +453,7 @@
         },
         {
           "min_qty": 50000,
-          "unit_price": 0.0028
+          "unit_price": 0.0027
         },
         {
           "min_qty": 100000,
@@ -480,7 +480,7 @@
         },
         {
           "min_qty": 50000,
-          "unit_price": 0.0028
+          "unit_price": 0.0027
         },
         {
           "min_qty": 100000,
@@ -514,69 +514,43 @@
       "brand": "Samsung Electro-Mechanics",
       "description": "16V 4.7uF X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 3081361,
-      "lcsc_stock": 147160,
-      "stock": 3081361,
+      "jlc_stock": 3997773,
+      "lcsc_stock": 1083040,
+      "stock": 3997773,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.0138
+          "unit_price": 0.0135
         },
         {
           "min_qty": 100,
-          "unit_price": 0.0104
+          "unit_price": 0.0102
         },
         {
           "min_qty": 300,
-          "unit_price": 0.0088
+          "unit_price": 0.0087
         },
         {
           "min_qty": 1000,
-          "unit_price": 0.0077
+          "unit_price": 0.0076
         },
         {
           "min_qty": 4000,
-          "unit_price": 0.0072
+          "unit_price": 0.0071
         },
         {
           "min_qty": 8000,
-          "unit_price": 0.0069
+          "unit_price": 0.0068
         }
       ],
       "lcsc_price_tiers": [
         {
           "min_qty": 10,
-          "unit_price": 0.0139
+          "unit_price": 0.0137
         },
         {
           "min_qty": 100,
-          "unit_price": 0.0105
-        },
-        {
-          "min_qty": 300,
-          "unit_price": 0.0089
-        },
-        {
-          "min_qty": 1000,
-          "unit_price": 0.0078
-        },
-        {
-          "min_qty": 4000,
-          "unit_price": 0.0073
-        },
-        {
-          "min_qty": 8000,
-          "unit_price": 0.007
-        }
-      ],
-      "price_tiers": [
-        {
-          "min_qty": 1,
-          "unit_price": 0.0138
-        },
-        {
-          "min_qty": 100,
-          "unit_price": 0.0104
+          "unit_price": 0.0103
         },
         {
           "min_qty": 300,
@@ -584,7 +558,7 @@
         },
         {
           "min_qty": 1000,
-          "unit_price": 0.0077
+          "unit_price": 0.0076
         },
         {
           "min_qty": 4000,
@@ -593,6 +567,32 @@
         {
           "min_qty": 8000,
           "unit_price": 0.0069
+        }
+      ],
+      "price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.0135
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.0102
+        },
+        {
+          "min_qty": 300,
+          "unit_price": 0.0087
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.0076
+        },
+        {
+          "min_qty": 4000,
+          "unit_price": 0.0071
+        },
+        {
+          "min_qty": 8000,
+          "unit_price": 0.0068
         }
       ],
       "product_image": "part-images/C19666.jpg",
@@ -621,85 +621,85 @@
       "brand": "FH (Guangdong Fenghua Advanced Tech)",
       "description": "10nF 50V X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 4255536,
-      "lcsc_stock": 1499500,
-      "stock": 4255536,
+      "jlc_stock": 4133977,
+      "lcsc_stock": 0,
+      "stock": 4133977,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.0041
+          "unit_price": 0.0043
         },
         {
           "min_qty": 1000,
-          "unit_price": 0.0032
+          "unit_price": 0.0033
         },
         {
           "min_qty": 4000,
-          "unit_price": 0.0028
+          "unit_price": 0.0029
         },
         {
           "min_qty": 8000,
-          "unit_price": 0.0025
+          "unit_price": 0.0026
         },
         {
           "min_qty": 48000,
-          "unit_price": 0.0024
+          "unit_price": 0.0025
         },
         {
           "min_qty": 100000,
-          "unit_price": 0.0023
+          "unit_price": 0.0024
         }
       ],
       "lcsc_price_tiers": [
         {
           "min_qty": 100,
-          "unit_price": 0.0042
+          "unit_price": 0.0043
         },
         {
           "min_qty": 1000,
-          "unit_price": 0.0032
+          "unit_price": 0.0034
         },
         {
           "min_qty": 4000,
-          "unit_price": 0.0028
+          "unit_price": 0.0029
         },
         {
           "min_qty": 8000,
-          "unit_price": 0.0025
+          "unit_price": 0.0026
         },
         {
           "min_qty": 48000,
-          "unit_price": 0.0024
+          "unit_price": 0.0025
         },
         {
           "min_qty": 100000,
-          "unit_price": 0.0023
+          "unit_price": 0.0024
         }
       ],
       "price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.0041
+          "unit_price": 0.0043
         },
         {
           "min_qty": 1000,
-          "unit_price": 0.0032
+          "unit_price": 0.0033
         },
         {
           "min_qty": 4000,
-          "unit_price": 0.0028
+          "unit_price": 0.0029
         },
         {
           "min_qty": 8000,
-          "unit_price": 0.0025
+          "unit_price": 0.0026
         },
         {
           "min_qty": 48000,
-          "unit_price": 0.0024
+          "unit_price": 0.0025
         },
         {
           "min_qty": 100000,
-          "unit_price": 0.0023
+          "unit_price": 0.0024
         }
       ],
       "product_image": "part-images/C57112.jpg",
@@ -709,7 +709,7 @@
       "jlc_url": "https://jlcpcb.com/partdetail/C57112"
     },
     {
-      "comment": "LED",
+      "comment": "LED G",
       "designators": [
         "D1"
       ],
@@ -728,9 +728,9 @@
       "brand": "Hubei KENTO Elec",
       "description": "-40\u2103~+85\u2103 1.6mm x 0.8mm square LED 100mW 120\u00b0 3.1V 430mcd 513nm~528nm 525nm 5mA Discrete Diode Emerald Green Water Clear 0603 LED Indication - Discrete ROHS",
       "library_type": "Extended",
-      "jlc_stock": 472832,
-      "lcsc_stock": 466850,
-      "stock": 472832,
+      "jlc_stock": 459826,
+      "lcsc_stock": 452950,
+      "stock": 459826,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -836,9 +836,9 @@
       "brand": "Jiangsu Changjing Electronics Technology Co., Ltd.",
       "description": "1A 40V 600mV@1A 9A Independent SOD-123 Schottky Diodes ROHS",
       "library_type": "Basic",
-      "jlc_stock": 1751314,
-      "lcsc_stock": 1136060,
-      "stock": 1751314,
+      "jlc_stock": 1738177,
+      "lcsc_stock": 1126820,
+      "stock": 1738177,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -924,7 +924,7 @@
       "jlc_url": "https://jlcpcb.com/partdetail/C8598"
     },
     {
-      "comment": "LED",
+      "comment": "LED R",
       "designators": [
         "D4"
       ],
@@ -943,9 +943,9 @@
       "brand": "Hubei KENTO Elec",
       "description": "-40\u2103~+85\u2103 1.6mm x 0.8mm square LED 1.8V~2.4V 120\u00b0 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS",
       "library_type": "Basic",
-      "jlc_stock": 9921665,
-      "lcsc_stock": 7376800,
-      "stock": 9921665,
+      "jlc_stock": 9823006,
+      "lcsc_stock": 7317900,
+      "stock": 9823006,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1051,25 +1051,25 @@
       "brand": "XKB Connection",
       "description": "-40\u2103~+105\u2103 1 1x6P 2.54mm 3A 6P 8.5mm Side Square Hole Surface Mount, Right Angle SMD,P=2.54mm,\u5367\u8d34 Female Headers ROHS",
       "library_type": "Extended",
-      "jlc_stock": 2589,
+      "jlc_stock": 2586,
       "lcsc_stock": 20,
-      "stock": 2589,
+      "stock": 2586,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.3704
+          "unit_price": 0.3703
         },
         {
           "min_qty": 50,
-          "unit_price": 0.2975
+          "unit_price": 0.2974
         },
         {
           "min_qty": 150,
-          "unit_price": 0.2662
+          "unit_price": 0.2661
         },
         {
           "min_qty": 1200,
-          "unit_price": 0.2044
+          "unit_price": 0.2043
         },
         {
           "min_qty": 2400,
@@ -1077,7 +1077,7 @@
         },
         {
           "min_qty": 4800,
-          "unit_price": 0.1767
+          "unit_price": 0.1766
         }
       ],
       "lcsc_price_tiers": [
@@ -1109,19 +1109,19 @@
       "price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.3704
+          "unit_price": 0.3703
         },
         {
           "min_qty": 50,
-          "unit_price": 0.2975
+          "unit_price": 0.2974
         },
         {
           "min_qty": 150,
-          "unit_price": 0.2662
+          "unit_price": 0.2661
         },
         {
           "min_qty": 1200,
-          "unit_price": 0.2044
+          "unit_price": 0.2043
         },
         {
           "min_qty": 2400,
@@ -1129,7 +1129,7 @@
         },
         {
           "min_qty": 4800,
-          "unit_price": 0.1767
+          "unit_price": 0.1766
         }
       ],
       "product_image": "part-images/C5142239.jpg",
@@ -1158,9 +1158,9 @@
       "brand": "TDK",
       "description": "130m\u03a9 1A 4.7uH Multilayer inductor \u00b120% 1008 Inductors (SMD) ROHS",
       "library_type": "Extended",
-      "jlc_stock": 1191,
-      "lcsc_stock": 1190,
-      "stock": 1191,
+      "jlc_stock": 1172,
+      "lcsc_stock": 1170,
+      "stock": 1172,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1168,7 +1168,7 @@
         },
         {
           "min_qty": 50,
-          "unit_price": 0.085
+          "unit_price": 0.0849
         },
         {
           "min_qty": 150,
@@ -1176,7 +1176,7 @@
         },
         {
           "min_qty": 500,
-          "unit_price": 0.067
+          "unit_price": 0.0669
         },
         {
           "min_qty": 3000,
@@ -1220,7 +1220,7 @@
         },
         {
           "min_qty": 50,
-          "unit_price": 0.085
+          "unit_price": 0.0849
         },
         {
           "min_qty": 150,
@@ -1228,7 +1228,7 @@
         },
         {
           "min_qty": 500,
-          "unit_price": 0.067
+          "unit_price": 0.0669
         },
         {
           "min_qty": 3000,
@@ -1272,9 +1272,9 @@
       "brand": "Worldsemi",
       "description": "-40\u2103~+85\u2103 0.84mm 120us 160mcd 1uA 200mcd 2kHz 2mm 2mm 3.3V~5.3V 300ns 465nm~470nm 515nm~520nm 520mcd 620nm~625nm 800Kbit/s Built-in power-on reset circuit\u3001Built-in power-on reset circuit\u3001Integrated intelligent reverse connection protection function SMD2020-4P RGB LEDs(Built-in IC) ROHS",
       "library_type": "Extended",
-      "jlc_stock": 855783,
-      "lcsc_stock": 855780,
-      "stock": 855783,
+      "jlc_stock": 1128731,
+      "lcsc_stock": 1128730,
+      "stock": 1128731,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1379,9 +1379,9 @@
       "brand": "Jiangsu Changjing Electronics Technology Co., Ltd.",
       "description": "1 N-channel 115mA 2.5V 225mW 25pF 50pF 5pF 5\u03a9@10V 60V N-Channel \u00b120V SOT-23 MOSFETs ROHS",
       "library_type": "Basic",
-      "jlc_stock": 5126492,
-      "lcsc_stock": 4557250,
-      "stock": 5126492,
+      "jlc_stock": 5031482,
+      "lcsc_stock": 4475050,
+      "stock": 5031482,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1486,9 +1486,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 220k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 697768,
-      "lcsc_stock": 350200,
-      "stock": 697768,
+      "jlc_stock": 687789,
+      "lcsc_stock": 335300,
+      "stock": 687789,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1590,9 +1590,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 5.1k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 14467492,
-      "lcsc_stock": 9361700,
-      "stock": 14467492,
+      "jlc_stock": 14340155,
+      "lcsc_stock": 9196700,
+      "stock": 14340155,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1677,13 +1677,12 @@
       "comment": "10k",
       "designators": [
         "R3",
-        "R7",
         "R16"
       ],
-      "designator_str": "R3,R7,R16",
+      "designator_str": "R3,R16",
       "footprint": "R_0603_1608Metric",
       "footprint_full": "Resistor_SMD:R_0603_1608Metric",
-      "quantity": 3,
+      "quantity": 2,
       "lcsc": "C25804",
       "datasheet": "",
       "layers": [
@@ -1695,9 +1694,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 10k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 48861731,
-      "lcsc_stock": 9604100,
-      "stock": 48861731,
+      "jlc_stock": 47414593,
+      "lcsc_stock": 8217800,
+      "stock": 47414593,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1798,9 +1797,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 330k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 569786,
-      "lcsc_stock": 239100,
-      "stock": 569786,
+      "jlc_stock": 661597,
+      "lcsc_stock": 334000,
+      "stock": 661597,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1834,11 +1833,11 @@
         },
         {
           "min_qty": 1000,
-          "unit_price": 0.0014
+          "unit_price": 0.0013
         },
         {
           "min_qty": 5000,
-          "unit_price": 0.0012
+          "unit_price": 0.0011
         },
         {
           "min_qty": 10000,
@@ -1903,9 +1902,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100k\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 18792650,
-      "lcsc_stock": 10134700,
-      "stock": 18792650,
+      "jlc_stock": 18608717,
+      "lcsc_stock": 9961900,
+      "stock": 18608717,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1987,6 +1986,109 @@
       "jlc_url": "https://jlcpcb.com/partdetail/C25803"
     },
     {
+      "comment": "1k",
+      "designators": [
+        "R7"
+      ],
+      "designator_str": "R7",
+      "footprint": "R_0603_1608Metric",
+      "footprint_full": "Resistor_SMD:R_0603_1608Metric",
+      "quantity": 1,
+      "lcsc": "C21190",
+      "datasheet": "",
+      "layers": [
+        "F.Cu"
+      ],
+      "found": true,
+      "stale": false,
+      "mfr": "0603WAF1001T5E",
+      "brand": "UNI-ROYAL(Uniroyal Elec)",
+      "description": "-55\u2103~+155\u2103 100mW 1k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+      "library_type": "Basic",
+      "jlc_stock": 36421430,
+      "lcsc_stock": 11989800,
+      "stock": 36421430,
+      "jlc_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.0015
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.0012
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.001
+        },
+        {
+          "min_qty": 10000,
+          "unit_price": 0.0008
+        },
+        {
+          "min_qty": 50000,
+          "unit_price": 0.0007
+        },
+        {
+          "min_qty": 50200,
+          "unit_price": 0.0007
+        }
+      ],
+      "lcsc_price_tiers": [
+        {
+          "min_qty": 100,
+          "unit_price": 0.0015
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.0012
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.001
+        },
+        {
+          "min_qty": 10000,
+          "unit_price": 0.0008
+        },
+        {
+          "min_qty": 50000,
+          "unit_price": 0.0007
+        }
+      ],
+      "price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.0015
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.0012
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.001
+        },
+        {
+          "min_qty": 10000,
+          "unit_price": 0.0008
+        },
+        {
+          "min_qty": 50000,
+          "unit_price": 0.0007
+        },
+        {
+          "min_qty": 50200,
+          "unit_price": 0.0007
+        }
+      ],
+      "product_image": "part-images/C21190.jpg",
+      "datasheet_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF1001T5E_C21190.pdf",
+      "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF1001T5E_C21190.pdf",
+      "lcsc_url": "https://www.lcsc.com/product-detail/C21190.html",
+      "jlc_url": "https://jlcpcb.com/partdetail/C21190"
+    },
+    {
       "comment": "470k",
       "designators": [
         "R10"
@@ -2006,9 +2108,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 470k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 874397,
-      "lcsc_stock": 303500,
-      "stock": 874397,
+      "jlc_stock": 855880,
+      "lcsc_stock": 285200,
+      "stock": 855880,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2109,9 +2211,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 1.5M\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Extended",
-      "jlc_stock": 127408,
+      "jlc_stock": 125062,
       "lcsc_stock": 54800,
-      "stock": 127408,
+      "stock": 125062,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2212,9 +2314,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 100\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 12430970,
-      "lcsc_stock": 3970700,
-      "stock": 12430970,
+      "jlc_stock": 12195493,
+      "lcsc_stock": 3758200,
+      "stock": 12195493,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2316,9 +2418,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 4.7k\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 12662805,
-      "lcsc_stock": 4612700,
-      "stock": 12662805,
+      "jlc_stock": 12482346,
+      "lcsc_stock": 4391400,
+      "stock": 12482346,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2419,17 +2521,17 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 15k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 2129631,
-      "lcsc_stock": 514700,
-      "stock": 2129631,
+      "jlc_stock": 2759900,
+      "lcsc_stock": 1215200,
+      "stock": 2759900,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.0033
+          "unit_price": 0.0029
         },
         {
           "min_qty": 1000,
-          "unit_price": 0.0025
+          "unit_price": 0.0023
         },
         {
           "min_qty": 5000,
@@ -2437,47 +2539,25 @@
         },
         {
           "min_qty": 10000,
-          "unit_price": 0.0019
+          "unit_price": 0.0018
         },
         {
           "min_qty": 50000,
-          "unit_price": 0.0016
+          "unit_price": 0.0017
         },
         {
           "min_qty": 50200,
-          "unit_price": 0.0016
+          "unit_price": 0.0017
         }
       ],
       "lcsc_price_tiers": [
         {
           "min_qty": 100,
-          "unit_price": 0.0033
+          "unit_price": 0.0029
         },
         {
           "min_qty": 1000,
-          "unit_price": 0.0025
-        },
-        {
-          "min_qty": 5000,
-          "unit_price": 0.0021
-        },
-        {
-          "min_qty": 10000,
-          "unit_price": 0.0019
-        },
-        {
-          "min_qty": 50000,
-          "unit_price": 0.0016
-        }
-      ],
-      "price_tiers": [
-        {
-          "min_qty": 1,
-          "unit_price": 0.0033
-        },
-        {
-          "min_qty": 1000,
-          "unit_price": 0.0025
+          "unit_price": 0.0023
         },
         {
           "min_qty": 5000,
@@ -2489,11 +2569,33 @@
         },
         {
           "min_qty": 50000,
-          "unit_price": 0.0016
+          "unit_price": 0.0017
+        }
+      ],
+      "price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.0029
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.0023
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.002
+        },
+        {
+          "min_qty": 10000,
+          "unit_price": 0.0018
+        },
+        {
+          "min_qty": 50000,
+          "unit_price": 0.0017
         },
         {
           "min_qty": 50200,
-          "unit_price": 0.0016
+          "unit_price": 0.0017
         }
       ],
       "product_image": "part-images/C22809.jpg",
@@ -2523,13 +2625,13 @@
       "brand": "ALPSALPINE",
       "description": "-30\u2103~+85\u2103 1.25mm 100,000 cycles 12V 2.24N 3.55mm 3.5mm 50mA Rectangular Button SMD(SMT) Tab SPST-NO Surface Mount, Right Angle SMD,3.6x3.5mm Tactile Switches ROHS",
       "library_type": "Extended",
-      "jlc_stock": 3366,
-      "lcsc_stock": 3365,
-      "stock": 3366,
+      "jlc_stock": 3356,
+      "lcsc_stock": 3355,
+      "stock": 3356,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.1352
+          "unit_price": 0.1351
         },
         {
           "min_qty": 50,
@@ -2541,7 +2643,7 @@
         },
         {
           "min_qty": 500,
-          "unit_price": 0.0804
+          "unit_price": 0.0803
         },
         {
           "min_qty": 2500,
@@ -2581,7 +2683,7 @@
       "price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.1352
+          "unit_price": 0.1351
         },
         {
           "min_qty": 50,
@@ -2593,7 +2695,7 @@
         },
         {
           "min_qty": 500,
-          "unit_price": 0.0804
+          "unit_price": 0.0803
         },
         {
           "min_qty": 2500,
@@ -2630,13 +2732,13 @@
       "brand": "Korean Hroparts Elec",
       "description": "-25\u2103~+80\u2103 1.4mm 10000 times 2.7mm 300mA 4V 6.6mm Black Rectangular Columnar SMD(SMT) Tab SPDT Surface Mount, Right Angle SMD,6.6x2.7mm Slide Switches ROHS",
       "library_type": "Extended",
-      "jlc_stock": 60,
-      "lcsc_stock": 60,
-      "stock": 60,
+      "jlc_stock": 6000,
+      "lcsc_stock": 6000,
+      "stock": 6000,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.0989
+          "unit_price": 0.0988
         },
         {
           "min_qty": 50,
@@ -2648,11 +2750,11 @@
         },
         {
           "min_qty": 500,
-          "unit_price": 0.0621
+          "unit_price": 0.062
         },
         {
           "min_qty": 3000,
-          "unit_price": 0.0562
+          "unit_price": 0.0561
         },
         {
           "min_qty": 6000,
@@ -2662,11 +2764,11 @@
       "lcsc_price_tiers": [
         {
           "min_qty": 5,
-          "unit_price": 0.0999
+          "unit_price": 0.0998
         },
         {
           "min_qty": 50,
-          "unit_price": 0.0801
+          "unit_price": 0.08
         },
         {
           "min_qty": 150,
@@ -2674,7 +2776,7 @@
         },
         {
           "min_qty": 500,
-          "unit_price": 0.0627
+          "unit_price": 0.0626
         },
         {
           "min_qty": 3000,
@@ -2682,13 +2784,13 @@
         },
         {
           "min_qty": 6000,
-          "unit_price": 0.0538
+          "unit_price": 0.0537
         }
       ],
       "price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.0989
+          "unit_price": 0.0988
         },
         {
           "min_qty": 50,
@@ -2700,11 +2802,11 @@
         },
         {
           "min_qty": 500,
-          "unit_price": 0.0621
+          "unit_price": 0.062
         },
         {
           "min_qty": 3000,
-          "unit_price": 0.0562
+          "unit_price": 0.0561
         },
         {
           "min_qty": 6000,
@@ -2737,13 +2839,13 @@
       "brand": "Vishay Intertech",
       "description": "-55\u2103~+150\u2103 1 P-Channel 1.6W 10nC@4.5V 142m\u03a9@2.5V 1V 20V 3.1A 405pF 55pF 75pF P-Channel SOT-23 MOSFETs ROHS",
       "library_type": "Basic",
-      "jlc_stock": 324357,
-      "lcsc_stock": 256140,
-      "stock": 324357,
+      "jlc_stock": 318868,
+      "lcsc_stock": 251200,
+      "stock": 318868,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.0868
+          "unit_price": 0.0867
         },
         {
           "min_qty": 100,
@@ -2755,7 +2857,7 @@
         },
         {
           "min_qty": 3000,
-          "unit_price": 0.0513
+          "unit_price": 0.0512
         },
         {
           "min_qty": 6000,
@@ -2795,7 +2897,7 @@
       "price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.0868
+          "unit_price": 0.0867
         },
         {
           "min_qty": 100,
@@ -2807,7 +2909,7 @@
         },
         {
           "min_qty": 3000,
-          "unit_price": 0.0513
+          "unit_price": 0.0512
         },
         {
           "min_qty": 6000,
@@ -2844,9 +2946,9 @@
       "brand": "G-Switch",
       "description": "-40\u2103~+85\u2103 1 1.68mm 10,000 Cycles 16P 24V 3A 7.35mm Black Female Surface Mount, Right Angle Type-C USB 2.0 SMD USB Connectors ROHS",
       "library_type": "Extended",
-      "jlc_stock": 23042,
-      "lcsc_stock": 14870,
-      "stock": 23042,
+      "jlc_stock": 163875,
+      "lcsc_stock": 158420,
+      "stock": 163875,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2854,11 +2956,11 @@
         },
         {
           "min_qty": 50,
-          "unit_price": 0.067
+          "unit_price": 0.0669
         },
         {
           "min_qty": 150,
-          "unit_price": 0.0585
+          "unit_price": 0.0584
         },
         {
           "min_qty": 1000,
@@ -2906,11 +3008,11 @@
         },
         {
           "min_qty": 50,
-          "unit_price": 0.067
+          "unit_price": 0.0669
         },
         {
           "min_qty": 150,
-          "unit_price": 0.0585
+          "unit_price": 0.0584
         },
         {
           "min_qty": 1000,
@@ -2951,21 +3053,21 @@
       "brand": "MEMSIC",
       "description": "-40\u2103~+85\u2103 1.62V~3.6V 20bit 750uA\u30011.3mA\u30012.4mA\u30013.4mA I2C \u00b13mT \u00b13mT WLP-4(0.8x0.8) 3D Magnetic Sensors ROHS",
       "library_type": "Extended",
-      "jlc_stock": 12161,
-      "lcsc_stock": 11325,
-      "stock": 12161,
+      "jlc_stock": 12018,
+      "lcsc_stock": 12015,
+      "stock": 12018,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.2872
+          "unit_price": 0.2871
         },
         {
           "min_qty": 50,
-          "unit_price": 0.2286
+          "unit_price": 0.2285
         },
         {
           "min_qty": 150,
-          "unit_price": 0.2034
+          "unit_price": 0.2033
         },
         {
           "min_qty": 500,
@@ -2973,11 +3075,11 @@
         },
         {
           "min_qty": 2500,
-          "unit_price": 0.1537
+          "unit_price": 0.1536
         },
         {
           "min_qty": 5000,
-          "unit_price": 0.1452
+          "unit_price": 0.1451
         }
       ],
       "lcsc_price_tiers": [
@@ -3009,15 +3111,15 @@
       "price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.2872
+          "unit_price": 0.2871
         },
         {
           "min_qty": 50,
-          "unit_price": 0.2286
+          "unit_price": 0.2285
         },
         {
           "min_qty": 150,
-          "unit_price": 0.2034
+          "unit_price": 0.2033
         },
         {
           "min_qty": 500,
@@ -3025,11 +3127,11 @@
         },
         {
           "min_qty": 2500,
-          "unit_price": 0.1537
+          "unit_price": 0.1536
         },
         {
           "min_qty": 5000,
-          "unit_price": 0.1452
+          "unit_price": 0.1451
         }
       ],
       "product_image": "part-images/C404328.jpg",
@@ -3064,7 +3166,7 @@
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.103
+          "unit_price": 0.1029
         },
         {
           "min_qty": 50,
@@ -3076,11 +3178,11 @@
         },
         {
           "min_qty": 500,
-          "unit_price": 0.0647
+          "unit_price": 0.0646
         },
         {
           "min_qty": 3000,
-          "unit_price": 0.0562
+          "unit_price": 0.0561
         },
         {
           "min_qty": 6000,
@@ -3116,7 +3218,7 @@
       "price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.103
+          "unit_price": 0.1029
         },
         {
           "min_qty": 50,
@@ -3128,11 +3230,11 @@
         },
         {
           "min_qty": 500,
-          "unit_price": 0.0647
+          "unit_price": 0.0646
         },
         {
           "min_qty": 3000,
-          "unit_price": 0.0562
+          "unit_price": 0.0561
         },
         {
           "min_qty": 6000,
@@ -3165,9 +3267,9 @@
       "brand": "TECH PUBLIC",
       "description": "-40\u2103~+85\u2103@(Ta) 1 2uA 3.3V 320mV@(600mA) 5.5V 50uVrms 600mA 75dB@(1kHz) Fixed Over Temperature Protection\u3001Enable Positive SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
       "library_type": "Extended",
-      "jlc_stock": 32829,
-      "lcsc_stock": 32230,
-      "stock": 32829,
+      "jlc_stock": 29037,
+      "lcsc_stock": 29035,
+      "stock": 29037,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -3179,7 +3281,7 @@
         },
         {
           "min_qty": 150,
-          "unit_price": 0.0742
+          "unit_price": 0.0741
         },
         {
           "min_qty": 500,
@@ -3231,7 +3333,7 @@
         },
         {
           "min_qty": 150,
-          "unit_price": 0.0742
+          "unit_price": 0.0741
         },
         {
           "min_qty": 500,
@@ -3272,9 +3374,9 @@
       "brand": "TPOWER",
       "description": "-40\u2103~+85\u2103 1 2.9V 3uA 4.2V 4V~6V 600mA Charging IC Lithium Battery SOT-23-5 Battery Management ROHS",
       "library_type": "Extended",
-      "jlc_stock": 3080,
-      "lcsc_stock": 3080,
-      "stock": 3080,
+      "jlc_stock": 3020,
+      "lcsc_stock": 3020,
+      "stock": 3020,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -3379,13 +3481,13 @@
       "brand": "Hong Cheng",
       "description": "-25\u2103~+85\u2103 1 1.25mm 125V 1A 1x2P 2 2P 4.25mm 4.85mm 5.8mm Beige Copper GH LCP Surface Mount, Right Angle Tin SMD,P=1.25mm,\u5367\u8d34 Wire To Board Connector ROHS",
       "library_type": "Extended",
-      "jlc_stock": 6465,
-      "lcsc_stock": 6310,
-      "stock": 6465,
+      "jlc_stock": 6446,
+      "lcsc_stock": 6290,
+      "stock": 6446,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.0387
+          "unit_price": 0.0386
         },
         {
           "min_qty": 100,
@@ -3393,7 +3495,7 @@
         },
         {
           "min_qty": 300,
-          "unit_price": 0.0284
+          "unit_price": 0.0283
         },
         {
           "min_qty": 1500,
@@ -3437,7 +3539,7 @@
       "price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.0387
+          "unit_price": 0.0386
         },
         {
           "min_qty": 100,
@@ -3445,7 +3547,7 @@
         },
         {
           "min_qty": 300,
-          "unit_price": 0.0284
+          "unit_price": 0.0283
         },
         {
           "min_qty": 1500,
@@ -3486,33 +3588,33 @@
       "brand": "Microchip Tech",
       "description": "-40\u2103~+125\u2103 1 19uA 2V~5.5V 350mA 425kHz~575kHz Adjustable Boost Boost Built-in SOT-23-6 DC-DC Converters ROHS",
       "library_type": "Extended",
-      "jlc_stock": 356,
-      "lcsc_stock": 356,
-      "stock": 356,
+      "jlc_stock": 361,
+      "lcsc_stock": 361,
+      "stock": 361,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 1.0945
+          "unit_price": 1.0941
         },
         {
           "min_qty": 10,
-          "unit_price": 0.8965
+          "unit_price": 0.8962
         },
         {
           "min_qty": 30,
-          "unit_price": 0.7886
+          "unit_price": 0.7883
         },
         {
           "min_qty": 100,
-          "unit_price": 0.6642
+          "unit_price": 0.664
         },
         {
           "min_qty": 500,
-          "unit_price": 0.6103
+          "unit_price": 0.61
         },
         {
           "min_qty": 1000,
-          "unit_price": 0.5857
+          "unit_price": 0.5855
         }
       ],
       "lcsc_price_tiers": [
@@ -3544,27 +3646,27 @@
       "price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 1.0945
+          "unit_price": 1.0941
         },
         {
           "min_qty": 10,
-          "unit_price": 0.8965
+          "unit_price": 0.8962
         },
         {
           "min_qty": 30,
-          "unit_price": 0.7886
+          "unit_price": 0.7883
         },
         {
           "min_qty": 100,
-          "unit_price": 0.6642
+          "unit_price": 0.664
         },
         {
           "min_qty": 500,
-          "unit_price": 0.6103
+          "unit_price": 0.61
         },
         {
           "min_qty": 1000,
-          "unit_price": 0.5857
+          "unit_price": 0.5855
         }
       ],
       "product_image": "part-images/C44365.jpg",
@@ -3593,33 +3695,33 @@
       "brand": "QST",
       "description": "-40\u2103~+85\u2103 1.5KB 1.71V~3.6V 16bit IMU (accelerometer + gyroscope) SPI\u3001I2C\u3001I3C X,Y,Z X,Y,Z \u00b116g \u00b12048dps \u8fd0\u52a8\u4e8b\u4ef6\u68c0\u6d4b\u3001\u540c\u6b65\u4e0e\u65f6\u95f4\u6233 LGA-14 Accelerometers ROHS",
       "library_type": "Extended",
-      "jlc_stock": 2395,
-      "lcsc_stock": 2207,
-      "stock": 2395,
+      "jlc_stock": 3413,
+      "lcsc_stock": 3047,
+      "stock": 3413,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 1.9845
+          "unit_price": 1.9837
         },
         {
           "min_qty": 10,
-          "unit_price": 1.762
+          "unit_price": 1.7613
         },
         {
           "min_qty": 30,
-          "unit_price": 1.5509
+          "unit_price": 1.5503
         },
         {
           "min_qty": 100,
-          "unit_price": 1.3939
+          "unit_price": 1.3934
         },
         {
           "min_qty": 500,
-          "unit_price": 1.034
+          "unit_price": 1.0336
         },
         {
           "min_qty": 1000,
-          "unit_price": 1.0029
+          "unit_price": 1.0025
         }
       ],
       "lcsc_price_tiers": [
@@ -3651,27 +3753,27 @@
       "price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 1.9845
+          "unit_price": 1.9837
         },
         {
           "min_qty": 10,
-          "unit_price": 1.762
+          "unit_price": 1.7613
         },
         {
           "min_qty": 30,
-          "unit_price": 1.5509
+          "unit_price": 1.5503
         },
         {
           "min_qty": 100,
-          "unit_price": 1.3939
+          "unit_price": 1.3934
         },
         {
           "min_qty": 500,
-          "unit_price": 1.034
+          "unit_price": 1.0336
         },
         {
           "min_qty": 1000,
-          "unit_price": 1.0029
+          "unit_price": 1.0025
         }
       ],
       "product_image": "part-images/C3021082.jpg",
@@ -3700,33 +3802,33 @@
       "brand": "Espressif Systems",
       "description": "-105dBm -40\u2103~+85\u2103 2.4GHz 20.5dBm 345mA 3V~3.6V 82mA Bluetooth5.0 ESP32-C3 Chip Integrated Bluetooth function\u3001Support USB interface On-board PCB Antenna UART\u3001SPI\u3001I2C\u3001I2S\u3001JTAG\u3001USB SMD,20x18mm WiFi Modules ROHS",
       "library_type": "Extended",
-      "jlc_stock": 3084,
-      "lcsc_stock": 3084,
-      "stock": 3084,
+      "jlc_stock": 2389,
+      "lcsc_stock": 2389,
+      "stock": 2389,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 3.0396
+          "unit_price": 3.0385
         },
         {
           "min_qty": 10,
-          "unit_price": 2.6487
+          "unit_price": 2.6477
         },
         {
           "min_qty": 30,
-          "unit_price": 2.4491
+          "unit_price": 2.4481
         },
         {
           "min_qty": 100,
-          "unit_price": 2.1824
+          "unit_price": 2.1816
         },
         {
           "min_qty": 650,
-          "unit_price": 2.0859
+          "unit_price": 2.0851
         },
         {
           "min_qty": 1300,
-          "unit_price": 2.045
+          "unit_price": 2.0442
         }
       ],
       "lcsc_price_tiers": [
@@ -3758,27 +3860,27 @@
       "price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 3.0396
+          "unit_price": 3.0385
         },
         {
           "min_qty": 10,
-          "unit_price": 2.6487
+          "unit_price": 2.6477
         },
         {
           "min_qty": 30,
-          "unit_price": 2.4491
+          "unit_price": 2.4481
         },
         {
           "min_qty": 100,
-          "unit_price": 2.1824
+          "unit_price": 2.1816
         },
         {
           "min_qty": 650,
-          "unit_price": 2.0859
+          "unit_price": 2.0851
         },
         {
           "min_qty": 1300,
-          "unit_price": 2.045
+          "unit_price": 2.0442
         }
       ],
       "product_image": "part-images/C2934560.jpg",

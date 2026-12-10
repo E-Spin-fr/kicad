@@ -1,6 +1,6 @@
 ### Hardware & BOM Sanity Checks
 
-- **BOM Components:** 65 placements (35 unique lines)
+- **BOM Components:** 65 placements (36 unique lines)
 - **LCSC ↔ Value Conflicts:** ✅ 0
 - **Missing LCSC Part #:** ✅ 0
 - **Broken Local Lib Paths (`sym`/`fp-lib-table`):** ✅ 0
