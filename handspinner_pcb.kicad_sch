@@ -15709,8 +15709,8 @@
 				)
 			)
 		)
-		(property "Value" "LED"
-			(at 104.394 73.914 0)
+		(property "Value" "LED G"
+			(at 102.616 73.914 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15742,17 +15742,6 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 102.87 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "JLCPCB Part #" "C2286"
 			(at 102.87 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -19318,7 +19307,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "1k"
 			(at 88.392 71.12 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20241,8 +20230,8 @@
 				)
 			)
 		)
-		(property "Value" "LED"
-			(at 41.91 173.736 0)
+		(property "Value" "LED R"
+			(at 41.91 172.974 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20274,17 +20263,6 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 41.91 176.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "JLCPCB Part #" "C2286"
 			(at 41.91 176.53 0)
 			(hide yes)
 			(show_name no)
