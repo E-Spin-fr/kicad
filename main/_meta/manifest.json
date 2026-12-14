@@ -1,7 +1,7 @@
 {
   "version": "main",
   "version_id": "main",
-  "commit_sha": "a4a72ba",
+  "commit_sha": "ba47b22",
   "copied_3d": [
     [
       "top",
@@ -60,7 +60,7 @@
     [
       "Priced BOM Snapshot (CSV)",
       "files/e-spin-main-bom-priced.csv",
-      "9 KB"
+      "12 KB"
     ],
     [
       "Schematic PDF",
@@ -75,7 +75,7 @@
     [
       "PCB Renders Pack (ZIP)",
       "files/e-spin-main-renders.zip",
-      "759 KB"
+      "758 KB"
     ]
   ]
 }

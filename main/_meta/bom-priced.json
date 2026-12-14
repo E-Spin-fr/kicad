@@ -3,9 +3,9 @@
   "display_name": "E-Spin PCB",
   "board": "handspinner_pcb",
   "version": "main",
-  "fetched_at": "2026-12-14 10:34 UTC",
+  "fetched_at": "2026-12-14 14:04 UTC",
   "extended_part_fee_usd": 3.0,
-  "mouser_currency": "USD",
+  "mouser_currency": "EUR",
   "total_components": 65,
   "unique_parts": 36,
   "missing_lcsc_groups": 0,
@@ -13,12 +13,12 @@
   "summaries": {
     "1": {
       "boards": 1,
-      "parts_total_usd": 9.0677,
-      "parts_per_board_usd": 9.0677,
+      "parts_total_usd": 9.068,
+      "parts_per_board_usd": 9.068,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 60.0677,
-      "grand_per_board_usd": 60.0677,
+      "grand_total_usd": 60.068,
+      "grand_per_board_usd": 60.068,
       "in_stock_lines": 36,
       "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
@@ -26,12 +26,12 @@
     },
     "5": {
       "boards": 5,
-      "parts_total_usd": 45.3385,
-      "parts_per_board_usd": 9.0677,
+      "parts_total_usd": 45.34,
+      "parts_per_board_usd": 9.068,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 96.3385,
-      "grand_per_board_usd": 19.2677,
+      "grand_total_usd": 96.34,
+      "grand_per_board_usd": 19.268,
       "in_stock_lines": 36,
       "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
@@ -39,12 +39,12 @@
     },
     "10": {
       "boards": 10,
-      "parts_total_usd": 81.117,
-      "parts_per_board_usd": 8.1117,
+      "parts_total_usd": 81.12,
+      "parts_per_board_usd": 8.112,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 132.117,
-      "grand_per_board_usd": 13.2117,
+      "grand_total_usd": 132.12,
+      "grand_per_board_usd": 13.212,
       "in_stock_lines": 36,
       "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
@@ -52,12 +52,12 @@
     },
     "50": {
       "boards": 50,
-      "parts_total_usd": 357.105,
-      "parts_per_board_usd": 7.1421,
+      "parts_total_usd": 357.12,
+      "parts_per_board_usd": 7.1424,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 408.105,
-      "grand_per_board_usd": 8.1621,
+      "grand_total_usd": 408.12,
+      "grand_per_board_usd": 8.1624,
       "in_stock_lines": 36,
       "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
@@ -65,12 +65,12 @@
     },
     "100": {
       "boards": 100,
-      "parts_total_usd": 639.28,
-      "parts_per_board_usd": 6.3928,
+      "parts_total_usd": 639.31,
+      "parts_per_board_usd": 6.3931,
       "extended_parts_count": 17,
       "feeder_fees_usd": 51.0,
-      "grand_total_usd": 690.28,
-      "grand_per_board_usd": 6.9028,
+      "grand_total_usd": 690.31,
+      "grand_per_board_usd": 6.9031,
       "in_stock_lines": 36,
       "insufficient_lines": 0,
       "missing_lcsc_lines": 0,
@@ -80,53 +80,53 @@
   "mouser_summaries": {
     "1": {
       "boards": 1,
-      "currency": "USD",
-      "parts_total": 0.0,
-      "parts_per_board": 0.0,
-      "in_stock_lines": 0,
-      "insufficient_lines": 35,
+      "currency": "EUR",
+      "parts_total": 25.457,
+      "parts_per_board": 25.457,
+      "in_stock_lines": 28,
+      "insufficient_lines": 7,
       "missing_mouser_lines": 1,
-      "unpriced_lines": 36
+      "unpriced_lines": 2
     },
     "5": {
       "boards": 5,
-      "currency": "USD",
-      "parts_total": 0.0,
-      "parts_per_board": 0.0,
-      "in_stock_lines": 0,
-      "insufficient_lines": 35,
+      "currency": "EUR",
+      "parts_total": 104.925,
+      "parts_per_board": 20.985,
+      "in_stock_lines": 28,
+      "insufficient_lines": 7,
       "missing_mouser_lines": 1,
-      "unpriced_lines": 36
+      "unpriced_lines": 2
     },
     "10": {
       "boards": 10,
-      "currency": "USD",
-      "parts_total": 0.0,
-      "parts_per_board": 0.0,
-      "in_stock_lines": 0,
-      "insufficient_lines": 35,
+      "currency": "EUR",
+      "parts_total": 184.67,
+      "parts_per_board": 18.467,
+      "in_stock_lines": 28,
+      "insufficient_lines": 7,
       "missing_mouser_lines": 1,
-      "unpriced_lines": 36
+      "unpriced_lines": 2
     },
     "50": {
       "boards": 50,
-      "currency": "USD",
-      "parts_total": 0.0,
-      "parts_per_board": 0.0,
-      "in_stock_lines": 0,
-      "insufficient_lines": 35,
+      "currency": "EUR",
+      "parts_total": 807.7,
+      "parts_per_board": 16.154,
+      "in_stock_lines": 27,
+      "insufficient_lines": 8,
       "missing_mouser_lines": 1,
-      "unpriced_lines": 36
+      "unpriced_lines": 2
     },
     "100": {
       "boards": 100,
-      "currency": "USD",
-      "parts_total": 0.0,
-      "parts_per_board": 0.0,
-      "in_stock_lines": 0,
-      "insufficient_lines": 35,
+      "currency": "EUR",
+      "parts_total": 1474.9,
+      "parts_per_board": 14.749,
+      "in_stock_lines": 27,
+      "insufficient_lines": 8,
       "missing_mouser_lines": 1,
-      "unpriced_lines": 36
+      "unpriced_lines": 2
     }
   },
   "items": [
@@ -159,9 +159,9 @@
       "brand": "YAGEO",
       "description": "100nF 50V X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 35861377,
-      "lcsc_stock": 118200,
-      "stock": 35861377,
+      "jlc_stock": 35744178,
+      "lcsc_stock": 93100,
+      "stock": 35744178,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -245,20 +245,49 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2211101700_YAGEO-CC0603KRX7R9BB104_C14663.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C14663.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C14663",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=603-CC603KRX7R9BB104",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "CC0603KRX7R9BB104",
+      "mouser_brand": "YAGEO",
+      "mouser_description": "Condensateurs c\u00e9ramique multicouches MLCC - CMS 50 V 0.1uF X7R 0603 10%",
+      "mouser_stock": 45865697,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.16
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.065
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.037
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.029
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.024
+        },
+        {
+          "min_qty": 2000,
+          "unit_price": 0.021
+        },
+        {
+          "min_qty": 4000,
+          "unit_price": 0.013
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/YAGEO/CC0603KRX7R9BB104?qs=vTakOoo5QyLvVCYM2ge8LQ%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/datasheet/3/508/1/UPY_GPHC_X7R_6_3V_TO_250V.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "84 Jours"
     },
     {
       "comment": "10u",
@@ -284,9 +313,9 @@
       "brand": "Samsung Electro-Mechanics",
       "description": "10V 10uF X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 9835779,
-      "lcsc_stock": 598740,
-      "stock": 9835779,
+      "jlc_stock": 9795675,
+      "lcsc_stock": 570760,
+      "stock": 9795675,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -370,20 +399,45 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL10A106KP8NNNC_C19702.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C19702.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C19702",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=187-CL10A106KP8NNNC",
+      "mouser_mfr": "CL10A106KP8NNNC",
+      "mouser_brand": "Samsung Electro-Mechanics",
+      "mouser_description": "Condensateurs c\u00e9ramique multicouches MLCC - CMS 10uF+/-10% 10V X5R 1 0603",
+      "mouser_stock": 0,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.186
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.107
+        },
+        {
+          "min_qty": 50,
+          "unit_price": 0.076
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.067
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.051
+        },
+        {
+          "min_qty": 4000,
+          "unit_price": 0.034
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Samsung-Electro-Mechanics/CL10A106KP8NNNC?qs=X6jEic%2FHinAlyfRHj7fKwg%3D%3D",
       "mouser_datasheet_url": "",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "364 Jours"
     },
     {
       "comment": "1u",
@@ -407,9 +461,9 @@
       "brand": "Samsung Electro-Mechanics",
       "description": "1uF 50V X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 14774857,
-      "lcsc_stock": 2578500,
-      "stock": 14774857,
+      "jlc_stock": 14698523,
+      "lcsc_stock": 2521150,
+      "stock": 14698523,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -493,20 +547,49 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL10A105KB8NNNC_C15849.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C15849.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C15849",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=187-CL10A105KB8NNNC",
+      "mouser_mfr": "CL10A105KB8NNNC",
+      "mouser_brand": "Samsung Electro-Mechanics",
+      "mouser_description": "Condensateurs c\u00e9ramique multicouches MLCC - CMS 1uF+/-10% 50V X5R 16 0603",
+      "mouser_stock": 0,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.169
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.099
+        },
+        {
+          "min_qty": 50,
+          "unit_price": 0.07
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.061
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.046
+        },
+        {
+          "min_qty": 2000,
+          "unit_price": 0.032
+        },
+        {
+          "min_qty": 4000,
+          "unit_price": 0.028
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Samsung-Electro-Mechanics/CL10A105KB8NNNC?qs=ktYoCbbtCSJz4pFCLWXd5g%3D%3D",
       "mouser_datasheet_url": "",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "364 Jours"
     },
     {
       "comment": "2.2u",
@@ -587,25 +670,54 @@
           "unit_price": 0.0026
         }
       ],
-      "product_image": "",
+      "product_image": "part-images/M_187-CL05A225KP5NSNC.jpg",
       "datasheet_url": "",
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/C56151817.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C56151817.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C56151817",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=187-CL05A225KP5NSNC",
+      "mouser_mfr": "CL05A225KP5NSNC",
+      "mouser_brand": "Samsung Electro-Mechanics",
+      "mouser_description": "Condensateurs c\u00e9ramique multicouches MLCC - CMS 2.2uF+/-10% 10V X5R 0402",
+      "mouser_stock": 6217,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.151
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.093
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.056
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.044
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.04
+        },
+        {
+          "min_qty": 2500,
+          "unit_price": 0.036
+        },
+        {
+          "min_qty": 10000,
+          "unit_price": 0.036
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Samsung-Electro-Mechanics/CL05A225KP5NSNC?qs=X6jEic%2FHinAxUPrdb0PbTA%3D%3D",
       "mouser_datasheet_url": "",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "364 Jours"
     },
     {
       "comment": "4.7u",
@@ -629,9 +741,9 @@
       "brand": "Samsung Electro-Mechanics",
       "description": "16V 4.7uF X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 3628938,
-      "lcsc_stock": 890290,
-      "stock": 3628938,
+      "jlc_stock": 3571595,
+      "lcsc_stock": 838120,
+      "stock": 3571595,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -715,20 +827,49 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL10A475KO8NNNC_C19666.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C19666.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C19666",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=187-CL10A475KO8NNNC",
+      "mouser_mfr": "CL10A475KO8NNNC",
+      "mouser_brand": "Samsung Electro-Mechanics",
+      "mouser_description": "Condensateurs c\u00e9ramique multicouches MLCC - CMS 4.7uF+/-10% 16V X5R 0603",
+      "mouser_stock": 1177,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.178
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.106
+        },
+        {
+          "min_qty": 50,
+          "unit_price": 0.075
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.065
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.049
+        },
+        {
+          "min_qty": 2000,
+          "unit_price": 0.034
+        },
+        {
+          "min_qty": 4000,
+          "unit_price": 0.029
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Samsung-Electro-Mechanics/CL10A475KO8NNNC?qs=X6jEic%2FHinAbIjmLnFfqqQ%3D%3D",
       "mouser_datasheet_url": "",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "364 Jours"
     },
     {
       "comment": "10n",
@@ -751,81 +892,85 @@
       "brand": "FH (Guangdong Fenghua Advanced Tech)",
       "description": "10nF 50V X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
       "library_type": "Basic",
-      "jlc_stock": 4209231,
-      "lcsc_stock": 800,
-      "stock": 4209231,
+      "jlc_stock": 4191071,
+      "lcsc_stock": 500,
+      "stock": 4191071,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.0038
+          "unit_price": 0.0041
         },
         {
           "min_qty": 1000,
-          "unit_price": 0.0029
+          "unit_price": 0.0031
         },
         {
           "min_qty": 4000,
-          "unit_price": 0.0025
+          "unit_price": 0.0027
         },
         {
           "min_qty": 8000,
-          "unit_price": 0.0022
+          "unit_price": 0.0024
         },
         {
           "min_qty": 48000,
-          "unit_price": 0.002
+          "unit_price": 0.0023
         },
         {
-          "min_qty": 48200,
-          "unit_price": 0.002
+          "min_qty": 100000,
+          "unit_price": 0.0022
         }
       ],
       "lcsc_price_tiers": [
         {
           "min_qty": 100,
-          "unit_price": 0.0039
+          "unit_price": 0.0041
         },
         {
           "min_qty": 1000,
-          "unit_price": 0.0029
+          "unit_price": 0.0032
         },
         {
           "min_qty": 4000,
-          "unit_price": 0.0025
+          "unit_price": 0.0028
         },
         {
           "min_qty": 8000,
-          "unit_price": 0.0022
+          "unit_price": 0.0025
         },
         {
           "min_qty": 48000,
-          "unit_price": 0.002
+          "unit_price": 0.0023
+        },
+        {
+          "min_qty": 100000,
+          "unit_price": 0.0022
         }
       ],
       "price_tiers": [
         {
           "min_qty": 1,
-          "unit_price": 0.0038
+          "unit_price": 0.0041
         },
         {
           "min_qty": 1000,
-          "unit_price": 0.0029
+          "unit_price": 0.0031
         },
         {
           "min_qty": 4000,
-          "unit_price": 0.0025
+          "unit_price": 0.0027
         },
         {
           "min_qty": 8000,
-          "unit_price": 0.0022
+          "unit_price": 0.0024
         },
         {
           "min_qty": 48000,
-          "unit_price": 0.002
+          "unit_price": 0.0023
         },
         {
-          "min_qty": 48200,
-          "unit_price": 0.002
+          "min_qty": 100000,
+          "unit_price": 0.0022
         }
       ],
       "product_image": "part-images/C57112.jpg",
@@ -833,20 +978,49 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_FH--Guangdong-Fenghua-Advanced-Tech-0603B103K500NT_C57112.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C57112.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C57112",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=603-CC603KRX7R9BB103",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "CC0603KRX7R9BB103",
+      "mouser_brand": "YAGEO",
+      "mouser_description": "Condensateurs c\u00e9ramique multicouches MLCC - CMS 50V 0.01uF X7R 0603 10%",
+      "mouser_stock": 2472226,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.098
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.052
+        },
+        {
+          "min_qty": 50,
+          "unit_price": 0.036
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.03
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.022
+        },
+        {
+          "min_qty": 2000,
+          "unit_price": 0.021
+        },
+        {
+          "min_qty": 4000,
+          "unit_price": 0.012
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/YAGEO/CC0603KRX7R9BB103?qs=AgBp2OyFlx%252BeoRRspw6PJg%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/datasheet/3/508/1/UPY_GPHC_X7R_6_3V_TO_250V.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "56 Jours"
     },
     {
       "comment": "LED G",
@@ -869,9 +1043,9 @@
       "brand": "Hubei KENTO Elec",
       "description": "-40\u2103~+85\u2103 1.6mm x 0.8mm square LED 100mW 120\u00b0 3.1V 430mcd 513nm~528nm 525nm 5mA Discrete Diode Emerald Green Water Clear 0603 LED Indication - Discrete ROHS",
       "library_type": "Extended",
-      "jlc_stock": 432571,
-      "lcsc_stock": 427250,
-      "stock": 432571,
+      "jlc_stock": 431540,
+      "lcsc_stock": 427100,
+      "stock": 431540,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -955,20 +1129,49 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_1806151818_Hubei-KENTO-Elec-KT-0603G_C12624.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C12624.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C12624",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=859-LTST-C191TGKT",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "LTST-C191TGKT",
+      "mouser_brand": "LITEON",
+      "mouser_description": "DEL monochromes Green Clear 525nm",
+      "mouser_stock": 122990,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.4
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.276
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.197
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.162
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.139
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.128
+        },
+        {
+          "min_qty": 10000,
+          "unit_price": 0.118
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/LITEON/LTST-C191TGKT?qs=Gk9gycAtN1qG6rFzRuJr5w%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/datasheet/3/281/1/LTST_C191TGKT.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "98 Jours"
     },
     {
       "comment": "B5819W SL",
@@ -992,9 +1195,9 @@
       "brand": "Jiangsu Changjing Electronics Technology Co., Ltd.",
       "description": "1A 40V 600mV@1A 9A Independent SOD-123 Schottky Diodes ROHS",
       "library_type": "Basic",
-      "jlc_stock": 1667879,
-      "lcsc_stock": 1140120,
-      "stock": 1667879,
+      "jlc_stock": 1664898,
+      "lcsc_stock": 1140040,
+      "stock": 1664898,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1078,20 +1281,20 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Jiangsu-Changjing-Electronics-Technology-Co---Ltd--B5819W-SL_C8598.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C8598.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C8598",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
+      "mouser_mfr": "B5819W-TP",
+      "mouser_brand": "Micro Commercial Components (MCC)",
+      "mouser_description": "Diodes et redresseurs Schottky 1A, 40V",
       "mouser_stock": null,
       "mouser_price_tiers": [],
       "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=833-B5819W-TP",
-      "mouser_datasheet_url": "",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Micro-Commercial-Components-MCC/B5819W-TP?qs=JeAkOuORR2UynazlTTFg%252BA%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/datasheet/3/225/1/B5817W_B5819W_SOD_123.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 3000,
+      "mouser_mult_qty": 3000,
+      "mouser_lead_time": "365 Jours"
     },
     {
       "comment": "LED R",
@@ -1114,9 +1317,9 @@
       "brand": "Hubei KENTO Elec",
       "description": "-40\u2103~+85\u2103 1.6mm x 0.8mm square LED 1.8V~2.4V 120\u00b0 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS",
       "library_type": "Basic",
-      "jlc_stock": 9985577,
-      "lcsc_stock": 7460300,
-      "stock": 9985577,
+      "jlc_stock": 9975182,
+      "lcsc_stock": 7459200,
+      "stock": 9975182,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1200,20 +1403,53 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810231112_Hubei-KENTO-Elec-KT-0603R_C2286.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C2286.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C2286",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=859-LTST-C191KRKT",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "LTST-C191KRKT",
+      "mouser_brand": "LITEON",
+      "mouser_description": "DEL monochromes Red Clear 631nm",
+      "mouser_stock": 1213238,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.133
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.092
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.064
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.051
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.043
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.036
+        },
+        {
+          "min_qty": 10000,
+          "unit_price": 0.033
+        },
+        {
+          "min_qty": 25000,
+          "unit_price": 0.031
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/LITEON/LTST-C191KRKT?qs=BAIUz4Y8PJBLfOhzue0q%252BA%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/datasheet/3/281/1/LTST_C191KRKT.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "98 Jours"
     },
     {
       "comment": "X6511FRS-06-C85D30",
@@ -1323,20 +1559,45 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2208221800_XKB-Connection-X6511FRS-06-C85D30_C5142239.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C5142239.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C5142239",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=855-M20-7910642R",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "M20-7910642R",
+      "mouser_brand": "Harwin",
+      "mouser_description": "Embases et logements de c\u00e2bles M20 6 WAY SIL HORIZ SMT PIN HDR T&R",
+      "mouser_stock": 318,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 1.04
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.879
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.748
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.667
+        },
+        {
+          "min_qty": 1300,
+          "unit_price": 0.623
+        },
+        {
+          "min_qty": 2600,
+          "unit_price": 0.58
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Harwin/M20-7910642R?qs=k41KVqW3ymovSPRowkWy%2Fg%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/datasheet/3/71/1/M20_791R.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "102 Jours"
     },
     {
       "comment": "4.7uH",
@@ -1445,20 +1706,45 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/C91237.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C91237.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C91237",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=810-MLP2520S4R7MT0S1",
+      "mouser_mfr": "MLP2520S4R7MT0S1",
+      "mouser_brand": "TDK",
+      "mouser_description": "Inductances de puissance - CMS 2.5mm x 2mm x 0.85mm, -40 to +125 degC, 1000mA, 4.7?H, 169mO",
+      "mouser_stock": 8966,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.24
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.196
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.162
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.133
+        },
+        {
+          "min_qty": 3000,
+          "unit_price": 0.119
+        },
+        {
+          "min_qty": 6000,
+          "unit_price": 0.107
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/TDK/MLP2520S4R7MT0S1?qs=%2FPzWLGNeQ%252BgDk3obJem54g%3D%3D",
       "mouser_datasheet_url": "",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "70 Jours"
     },
     {
       "comment": "WS2812B-2020-V6",
@@ -1488,9 +1774,9 @@
       "brand": "Worldsemi",
       "description": "-40\u2103~+85\u2103 0.84mm 120us 160mcd 1uA 200mcd 2kHz 2mm 2mm 3.3V~5.3V 300ns 465nm~470nm 515nm~520nm 520mcd 620nm~625nm 800Kbit/s Built-in power-on reset circuit\u3001Built-in power-on reset circuit\u3001Integrated intelligent reverse connection protection function SMD2020-4P RGB LEDs(Built-in IC) ROHS",
       "library_type": "Extended",
-      "jlc_stock": 1078996,
-      "lcsc_stock": 1079025,
-      "stock": 1078996,
+      "jlc_stock": 1078266,
+      "lcsc_stock": 1078265,
+      "stock": 1078266,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1574,20 +1860,57 @@
       "datasheet_viewer_url": "https://datasheet.lcsc.com/datasheet/pdf/a29e59ba4bc7e47e236b4d50b6c26345.pdf?productCode=C52917434",
       "lcsc_url": "https://www.lcsc.com/product-detail/C52917434.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C52917434",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=743-IN-PI20TAT5R5G5B",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "IN-PI20TAT5R5G5B",
+      "mouser_brand": "Inolux",
+      "mouser_description": "DEL multicolores RGB LED",
+      "mouser_stock": 82,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.471
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.324
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.234
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.192
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.167
+        },
+        {
+          "min_qty": 2500,
+          "unit_price": 0.156
+        },
+        {
+          "min_qty": 4500,
+          "unit_price": 0.147
+        },
+        {
+          "min_qty": 9000,
+          "unit_price": 0.139
+        },
+        {
+          "min_qty": 22500,
+          "unit_price": 0.135
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Inolux/IN-PI20TAT5R5G5B?qs=stqOd1AaK78nDrJHvECLbg%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/datasheet/3/760/1/IN_PI20TAT_X_R_X_G_X_B_v1.0.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "35 Jours"
     },
     {
       "comment": "2N7002",
@@ -1610,9 +1933,9 @@
       "brand": "Jiangsu Changjing Electronics Technology Co., Ltd.",
       "description": "1 N-channel 115mA 2.5V 225mW 25pF 50pF 5pF 5\u03a9@10V 60V N-Channel \u00b120V SOT-23 MOSFETs ROHS",
       "library_type": "Basic",
-      "jlc_stock": 4890006,
-      "lcsc_stock": 4299300,
-      "stock": 4890006,
+      "jlc_stock": 4884138,
+      "lcsc_stock": 4299150,
+      "stock": 4884138,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1696,20 +2019,45 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Jiangsu-Changjing-Electronics-Technology-Co---Ltd--2N7002_C8545.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C8545.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C8545",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=621-2N7002-F",
+      "mouser_mfr": "2N7002-7-F",
+      "mouser_brand": "Diodes Incorporated",
+      "mouser_description": "MOSFET 60V 200mW",
+      "mouser_stock": 1152637,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.186
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.082
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.071
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.062
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.055
+        },
+        {
+          "min_qty": 3000,
+          "unit_price": 0.036
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Diodes-Incorporated/2N7002-7-F?qs=jMXWnm70%252BC%252BAX%252BMLzUkTZg%3D%3D",
       "mouser_datasheet_url": "",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "252 Jours"
     },
     {
       "comment": "220k",
@@ -1732,9 +2080,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 220k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 659797,
-      "lcsc_stock": 302600,
-      "stock": 659797,
+      "jlc_stock": 659379,
+      "lcsc_stock": 302400,
+      "stock": 659379,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1814,20 +2162,45 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF2203T5E_C22961.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C22961.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C22961",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=603-RC0603FR-07220KL",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "RC0603FR-07220KL",
+      "mouser_brand": "YAGEO",
+      "mouser_description": "R\u00e9sistances \u00e0 couches \u00e9paisses - CMS General Purpose Chip Resistor 0603, 220kOhms, 1%, 1/10W",
+      "mouser_stock": 159848,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.089
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.015
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.008
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.007
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.004
+        },
+        {
+          "min_qty": 25000,
+          "unit_price": 0.003
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/YAGEO/RC0603FR-07220KL?qs=nHyvTUT5UJ87BOKAmWeB9w%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/catalog/specsheets/YAGEO_PYu_RC_Group_51_RoHS_L_12.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "112 Jours"
     },
     {
       "comment": "5.1k",
@@ -1851,9 +2224,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 5.1k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 13860071,
-      "lcsc_stock": 8637600,
-      "stock": 13860071,
+      "jlc_stock": 13856634,
+      "lcsc_stock": 8629400,
+      "stock": 13856634,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -1933,20 +2306,41 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF5101T5E_C23186.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C23186.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C23186",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=603-RC0603FR-075K1L",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "RC0603FR-075K1L",
+      "mouser_brand": "YAGEO",
+      "mouser_description": "R\u00e9sistances \u00e0 couches \u00e9paisses - CMS General Purpose Chip Resistor 0603, 5.1kOhms, 1%, 1/10W",
+      "mouser_stock": 817648,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.089
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.015
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.008
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.007
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.004
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/YAGEO/RC0603FR-075K1L?qs=gt6vzsuosg2jUUwxnI2PJQ%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/catalog/specsheets/YAGEO_PYu_RC_Group_51_RoHS_L_12.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "112 Jours"
     },
     {
       "comment": "10k",
@@ -1970,9 +2364,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 10k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 44450917,
-      "lcsc_stock": 5049400,
-      "stock": 44450917,
+      "jlc_stock": 44367317,
+      "lcsc_stock": 5032700,
+      "stock": 44367317,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2052,20 +2446,49 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0603WAF1002T5E_C25804.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C25804.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C25804",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=603-RC0603FR-0710KL",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "RC0603FR-0710KL",
+      "mouser_brand": "YAGEO",
+      "mouser_description": "R\u00e9sistances \u00e0 couches \u00e9paisses - CMS General Purpose Chip Resistor 0603, 10kOhms, 1%, 1/10W",
+      "mouser_stock": 4474239,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.107
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.015
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.011
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.007
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.005
+        },
+        {
+          "min_qty": 10000,
+          "unit_price": 0.004
+        },
+        {
+          "min_qty": 25000,
+          "unit_price": 0.003
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/YAGEO/RC0603FR-0710KL?qs=grNVn54RoB%252B3GtjbJj3wJQ%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/catalog/specsheets/YAGEO_PYu_RC_Group_51_RoHS_L_12.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "112 Jours"
     },
     {
       "comment": "330k",
@@ -2088,9 +2511,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 330k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 640681,
-      "lcsc_stock": 319300,
-      "stock": 640681,
+      "jlc_stock": 640623,
+      "lcsc_stock": 319200,
+      "stock": 640623,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2170,20 +2593,45 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF3303T5E_C23137.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C23137.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C23137",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=603-RC0603FR-07330KL",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "RC0603FR-07330KL",
+      "mouser_brand": "YAGEO",
+      "mouser_description": "R\u00e9sistances \u00e0 couches \u00e9paisses - CMS General Purpose Chip Resistor 0603, 330kOhms, 1%, 1/10W",
+      "mouser_stock": 311319,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.089
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.015
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.008
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.007
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.005
+        },
+        {
+          "min_qty": 25000,
+          "unit_price": 0.004
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/YAGEO/RC0603FR-07330KL?qs=diQw95jMAeMaLbJvLSs7WA%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/catalog/specsheets/YAGEO_PYu_RC_Group_51_RoHS_L_12.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "112 Jours"
     },
     {
       "comment": "100k",
@@ -2208,9 +2656,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100k\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 18008392,
-      "lcsc_stock": 9137800,
-      "stock": 18008392,
+      "jlc_stock": 17989054,
+      "lcsc_stock": 9133900,
+      "stock": 17989054,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2290,20 +2738,49 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0603WAF1003T5E_C25803.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C25803.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C25803",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=603-RC0603FR-07100KL",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "RC0603FR-07100KL",
+      "mouser_brand": "YAGEO",
+      "mouser_description": "R\u00e9sistances \u00e0 couches \u00e9paisses - CMS General Purpose Chip Resistor 0603, 100kOhms, 1%, 1/10W",
+      "mouser_stock": 3810062,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.107
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.015
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.011
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.009
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.005
+        },
+        {
+          "min_qty": 10000,
+          "unit_price": 0.004
+        },
+        {
+          "min_qty": 25000,
+          "unit_price": 0.003
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/YAGEO/RC0603FR-07100KL?qs=e1ok2LiJcmaihem8Va5%2Fsw%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/catalog/specsheets/YAGEO_PYu_RC_Group_51_RoHS_L_12.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "112 Jours"
     },
     {
       "comment": "1k",
@@ -2326,9 +2803,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 1k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 34224549,
-      "lcsc_stock": 9389200,
-      "stock": 34224549,
+      "jlc_stock": 34188518,
+      "lcsc_stock": 9376800,
+      "stock": 34188518,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2408,20 +2885,41 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF1001T5E_C21190.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C21190.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C21190",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=603-RC0603FR-071KL",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "RC0603FR-071KL",
+      "mouser_brand": "YAGEO",
+      "mouser_description": "R\u00e9sistances \u00e0 couches \u00e9paisses - CMS General Purpose Chip Resistor 0603, 1kOhms, 1%, 1/10W",
+      "mouser_stock": 3435083,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.089
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.013
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.008
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.007
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.004
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/YAGEO/RC0603FR-071KL?qs=VU8sRB4EgwApHsk4rF%2F3zg%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/catalog/specsheets/YAGEO_PYu_RC_Group_51_RoHS_L_12.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "112 Jours"
     },
     {
       "comment": "470k",
@@ -2444,9 +2942,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 470k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 1072240,
+      "jlc_stock": 1072681,
       "lcsc_stock": 449400,
-      "stock": 1072240,
+      "stock": 1072681,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2526,20 +3024,45 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF4703T5E_C23178.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C23178.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C23178",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=603-RC0603FR-07470KL",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "RC0603FR-07470KL",
+      "mouser_brand": "YAGEO",
+      "mouser_description": "R\u00e9sistances \u00e0 couches \u00e9paisses - CMS General Purpose Chip Resistor 0603, 470kOhms, 1%, 1/10W",
+      "mouser_stock": 730607,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.089
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.015
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.008
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.007
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.004
+        },
+        {
+          "min_qty": 25000,
+          "unit_price": 0.003
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/YAGEO/RC0603FR-07470KL?qs=gt6vzsuosg0YdkYcPnlfQQ%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/catalog/specsheets/YAGEO_PYu_RC_Group_51_RoHS_L_12.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "112 Jours"
     },
     {
       "comment": "1.5M",
@@ -2562,9 +3085,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 1.5M\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Extended",
-      "jlc_stock": 136912,
+      "jlc_stock": 136892,
       "lcsc_stock": 70300,
-      "stock": 136912,
+      "stock": 136892,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2644,20 +3167,45 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010230_UNI-ROYAL-Uniroyal-Elec-0603WAF1504T5E_C4172.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C4172.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C4172",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=603-RC0603FR-071M5L",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "RC0603FR-071M5L",
+      "mouser_brand": "YAGEO",
+      "mouser_description": "R\u00e9sistances \u00e0 couches \u00e9paisses - CMS General Purpose Chip Resistor 0603, 1.5MOhms, 1%, 1/10W",
+      "mouser_stock": 41085,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.089
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.012
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.008
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.007
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.004
+        },
+        {
+          "min_qty": 25000,
+          "unit_price": 0.003
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/YAGEO/RC0603FR-071M5L?qs=VU8sRB4EgwAP38Z8qzPx9Q%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/catalog/specsheets/YAGEO_PYu_RC_Group_51_RoHS_L_12.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "112 Jours"
     },
     {
       "comment": "100",
@@ -2680,9 +3228,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 100\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 13526631,
-      "lcsc_stock": 4977400,
-      "stock": 13526631,
+      "jlc_stock": 13479966,
+      "lcsc_stock": 4949600,
+      "stock": 13479966,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2762,20 +3310,49 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF1000T5E_C22775.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C22775.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C22775",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=603-RC0603FR-07100RL",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "RC0603FR-07100RL",
+      "mouser_brand": "YAGEO",
+      "mouser_description": "R\u00e9sistances \u00e0 couches \u00e9paisses - CMS General Purpose Chip Resistor 0603, 100Ohms, 1%, 1/10W",
+      "mouser_stock": 5098967,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.107
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.012
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.011
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.009
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.005
+        },
+        {
+          "min_qty": 10000,
+          "unit_price": 0.004
+        },
+        {
+          "min_qty": 25000,
+          "unit_price": 0.003
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/YAGEO/RC0603FR-07100RL?qs=NEN%2FsE%2FLsvPIwIWKCOS4%2FA%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/catalog/specsheets/YAGEO_PYu_RC_Group_51_RoHS_L_12.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "112 Jours"
     },
     {
       "comment": "4.7k",
@@ -2799,9 +3376,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 4.7k\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 11639735,
-      "lcsc_stock": 3381400,
-      "stock": 11639735,
+      "jlc_stock": 11637576,
+      "lcsc_stock": 3375600,
+      "stock": 11637576,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2881,20 +3458,53 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF4701TCE_C25900.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C25900.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C25900",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=603-RC0402FR-074K7L",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "RC0402FR-074K7L",
+      "mouser_brand": "YAGEO",
+      "mouser_description": "R\u00e9sistances \u00e0 couches \u00e9paisses - CMS General Purpose Chip Resistor 0402, 4.7kOhms, 1%, 1/16W",
+      "mouser_stock": 3599447,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.107
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.01
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.007
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.006
+        },
+        {
+          "min_qty": 2500,
+          "unit_price": 0.004
+        },
+        {
+          "min_qty": 10000,
+          "unit_price": 0.004
+        },
+        {
+          "min_qty": 50000,
+          "unit_price": 0.003
+        },
+        {
+          "min_qty": 100000,
+          "unit_price": 0.002
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/YAGEO/RC0402FR-074K7L?qs=V1yeUXFNrkn%2FmCXC8N8TTA%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/catalog/specsheets/YAGEO_PYu_RC_Group_51_RoHS_L_12.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "112 Jours"
     },
     {
       "comment": "15k",
@@ -2917,9 +3527,9 @@
       "brand": "UNI-ROYAL(Uniroyal Elec)",
       "description": "-55\u2103~+155\u2103 100mW 15k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
       "library_type": "Basic",
-      "jlc_stock": 2669332,
-      "lcsc_stock": 1120800,
-      "stock": 2669332,
+      "jlc_stock": 2669400,
+      "lcsc_stock": 1120500,
+      "stock": 2669400,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -2999,20 +3609,53 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF1502T5E_C22809.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C22809.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C22809",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=603-RC0603FR-0715KL",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "RC0603FR-0715KL",
+      "mouser_brand": "YAGEO",
+      "mouser_description": "R\u00e9sistances \u00e0 couches \u00e9paisses - CMS General Purpose Chip Resistor 0603, 15kOhms, 1%, 1/10W",
+      "mouser_stock": 396732,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.107
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.017
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.011
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.009
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.006
+        },
+        {
+          "min_qty": 10000,
+          "unit_price": 0.005
+        },
+        {
+          "min_qty": 25000,
+          "unit_price": 0.004
+        },
+        {
+          "min_qty": 100000,
+          "unit_price": 0.003
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/YAGEO/RC0603FR-0715KL?qs=VU8sRB4EgwBhsSCK0A%252BW%252Bw%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/catalog/specsheets/YAGEO_PYu_RC_Group_51_RoHS_L_12.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "112 Jours"
     },
     {
       "comment": "SKSCLBE010",
@@ -3122,20 +3765,45 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809192028_ALPSALPINE-SKSCLBE010_C115361.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C115361.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C115361",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=688-SKSCLBE010",
+      "mouser_mfr": "SKSCLBE010",
+      "mouser_brand": "Alps Alpine",
+      "mouser_description": "Interrupteurs de contact HORIZONTL 50mA 12VDC",
+      "mouser_stock": 0,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.432
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.372
+        },
+        {
+          "min_qty": 25,
+          "unit_price": 0.361
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.353
+        },
+        {
+          "min_qty": 2500,
+          "unit_price": 0.332
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.329
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Alps-Alpine/SKSCLBE010?qs=6EGMNY9ZYDT6N%2FMswqpjmw%3D%3D",
       "mouser_datasheet_url": "",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "149 Jours"
     },
     {
       "comment": "K3-1296S-E1_C128955",
@@ -3244,20 +3912,57 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2108131530_Korean-Hroparts-Elec-K3-1296S-E1_C128955.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C128955.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C128955",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=688-SSSS811101",
+      "mouser_mfr": "SSSS811101",
+      "mouser_brand": "Alps Alpine",
+      "mouser_description": "Commutateurs \u00e0 glissi\u00e8re SPDT HORZ GRND 1.5mm",
+      "mouser_stock": 459,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 1.43
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 1.22
+        },
+        {
+          "min_qty": 25,
+          "unit_price": 1.13
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 1.01
+        },
+        {
+          "min_qty": 250,
+          "unit_price": 0.936
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.886
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.839
+        },
+        {
+          "min_qty": 2500,
+          "unit_price": 0.754
+        },
+        {
+          "min_qty": 4500,
+          "unit_price": 0.72
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Alps-Alpine/SSSS811101?qs=m0BA540hBPe%2FELmLcs%2FcCA%3D%3D",
       "mouser_datasheet_url": "",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "157 Jours"
     },
     {
       "comment": "SI2301CDS-T1-GE3",
@@ -3280,9 +3985,9 @@
       "brand": "Vishay Intertech",
       "description": "-55\u2103~+150\u2103 1 P-Channel 1.6W 10nC@4.5V 142m\u03a9@2.5V 1V 20V 3.1A 405pF 55pF 75pF P-Channel SOT-23 MOSFETs ROHS",
       "library_type": "Basic",
-      "jlc_stock": 268476,
-      "lcsc_stock": 203480,
-      "stock": 268476,
+      "jlc_stock": 263447,
+      "lcsc_stock": 200470,
+      "stock": 263447,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -3366,20 +4071,45 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_1808272021_Vishay-Intertech-SI2301CDS-T1-GE3_C10487.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C10487.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C10487",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=781-SI2301CDS-T1-GE3",
+      "mouser_mfr": "SI2301CDS-T1-GE3",
+      "mouser_brand": "Vishay Semiconductors",
+      "mouser_description": "MOSFET -20V Vds 8V Vgs SOT-23",
+      "mouser_stock": 0,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 1.11
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.767
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.486
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.3
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.222
+        },
+        {
+          "min_qty": 3000,
+          "unit_price": 0.197
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Vishay-Semiconductors/SI2301CDS-T1-GE3?qs=IRuQNBqMOcnWEzfGi6KYYw%3D%3D",
       "mouser_datasheet_url": "",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "260 Jours"
     },
     {
       "comment": "GT-USB-7010ASV",
@@ -3402,9 +4132,9 @@
       "brand": "G-Switch",
       "description": "-40\u2103~+85\u2103 1 1.68mm 10,000 Cycles 16P 24V 3A 7.35mm Black Female Surface Mount, Right Angle Type-C USB 2.0 SMD USB Connectors ROHS",
       "library_type": "Extended",
-      "jlc_stock": 151688,
-      "lcsc_stock": 146720,
-      "stock": 151688,
+      "jlc_stock": 150651,
+      "lcsc_stock": 145690,
+      "stock": 150651,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -3488,20 +4218,53 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221125_G-Switch-GT-USB-7010ASV_C2988369.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C2988369.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C2988369",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=640-USB4105-GF-A",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "USB4105-GF-A",
+      "mouser_brand": "GCT",
+      "mouser_description": "Connecteurs USB USB Type C,2.0, Rec,SMT, 0.95mmTH Shell Stakes,G/F,RA,Top Mnt,T&R",
+      "mouser_stock": 342786,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.71
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.6
+        },
+        {
+          "min_qty": 25,
+          "unit_price": 0.536
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.511
+        },
+        {
+          "min_qty": 250,
+          "unit_price": 0.44
+        },
+        {
+          "min_qty": 800,
+          "unit_price": 0.408
+        },
+        {
+          "min_qty": 2400,
+          "unit_price": 0.392
+        },
+        {
+          "min_qty": 4800,
+          "unit_price": 0.374
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/GCT/USB4105-GF-A?qs=KUoIvG%2F9IlY%2FMLlBMpStpA%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/catalog/specsheets/Global_Connector_Technology_usb4105.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "49 Jours"
     },
     {
       "comment": "MMC5603NJ",
@@ -3610,20 +4373,61 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_MEMSIC-MMC5603NJ_C404328.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C404328.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C404328",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=438-MMC5603NJ",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "MMC5603NJ",
+      "mouser_brand": "MEMSIC",
+      "mouser_description": "Effet Hall/Capteurs magn\u00e9tiques enfichables 30 G, Monolithic, High Performance, Low Cost 3-axis Magnetic Sensor",
+      "mouser_stock": 34378,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.702
+        },
+        {
+          "min_qty": 5,
+          "unit_price": 0.614
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.544
+        },
+        {
+          "min_qty": 50,
+          "unit_price": 0.519
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.495
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.448
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.43
+        },
+        {
+          "min_qty": 2000,
+          "unit_price": 0.419
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.394
+        },
+        {
+          "min_qty": 10000,
+          "unit_price": 0.394
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/MEMSIC/MMC5603NJ?qs=B6kkDfuK7%2FDOubZFFHvcXw%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/catalog/specsheets/Memsic_09102019_MMC5603NJ Datasheet Rev.B.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "28 Jours"
     },
     {
       "comment": "XB5350D0",
@@ -3768,9 +4572,9 @@
       "brand": "TECH PUBLIC",
       "description": "-40\u2103~+85\u2103@(Ta) 1 2uA 3.3V 320mV@(600mA) 5.5V 50uVrms 600mA 75dB@(1kHz) Fixed Over Temperature Protection\u3001Enable Positive SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
       "library_type": "Extended",
-      "jlc_stock": 28864,
-      "lcsc_stock": 28860,
-      "stock": 28864,
+      "jlc_stock": 28812,
+      "lcsc_stock": 28810,
+      "stock": 28812,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -3854,20 +4658,57 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/C20617299.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C20617299.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C20617299",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=835-RT9080-33GJ5",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "RT9080-33GJ5",
+      "mouser_brand": "Richtek",
+      "mouser_description": "R\u00e9gulateurs de tension LDO 2 A IQ, 600mA Low-Dropout Linear Regulator",
+      "mouser_stock": 1439,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.249
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.171
+        },
+        {
+          "min_qty": 25,
+          "unit_price": 0.152
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.131
+        },
+        {
+          "min_qty": 250,
+          "unit_price": 0.12
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 0.114
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.109
+        },
+        {
+          "min_qty": 3000,
+          "unit_price": 0.106
+        },
+        {
+          "min_qty": 6000,
+          "unit_price": 0.102
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Richtek/RT9080-33GJ5?qs=amGC7iS6iy9hJG6yuLjyPQ%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/datasheet/3/5968/1/DS9080_09.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "185 Jours"
     },
     {
       "comment": "TP4054ST25P",
@@ -3890,9 +4731,9 @@
       "brand": "TPOWER",
       "description": "-40\u2103~+85\u2103 1 2.9V 3uA 4.2V 4V~6V 600mA Charging IC Lithium Battery SOT-23-5 Battery Management ROHS",
       "library_type": "Extended",
-      "jlc_stock": 106,
-      "lcsc_stock": 40,
-      "stock": 106,
+      "jlc_stock": 116,
+      "lcsc_stock": 50,
+      "stock": 116,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -3976,20 +4817,33 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_TPOWER-TP4054_C382138.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C382138.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C382138",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=579-MCP73831T-2ACIOT",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "MCP73831T-2ACI/OT",
+      "mouser_brand": "Microchip Technology",
+      "mouser_description": "Gestion de batterie/pile Charge mgnt contr",
+      "mouser_stock": 97769,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.675
+        },
+        {
+          "min_qty": 25,
+          "unit_price": 0.666
+        },
+        {
+          "min_qty": 3000,
+          "unit_price": 0.566
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Microchip-Technology/MCP73831T-2ACI-OT?qs=yUQqVecv4qvbBQBGbHx0Mw%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/datasheet/3/282/1/MCP73831_Family_Data_Sheet_DS20001984H.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "67 Jours"
     },
     {
       "comment": "~",
@@ -4098,20 +4952,53 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/C7433483.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C7433483.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C7433483",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=306-SM02BGHSTBLFSN",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "SM02B-GHS-TB(LF)(SN)",
+      "mouser_brand": "JST Commercial",
+      "mouser_description": "Embases et logements de c\u00e2bles GH HEADER (SMT SIDE)",
+      "mouser_stock": 0,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.311
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 0.263
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 0.224
+        },
+        {
+          "min_qty": 250,
+          "unit_price": 0.2
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 0.189
+        },
+        {
+          "min_qty": 2500,
+          "unit_price": 0.176
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 0.164
+        },
+        {
+          "min_qty": 10000,
+          "unit_price": 0.158
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/JST-Commercial/SM02B-GHS-TBLFSN?qs=cdbOS8ANM9D2X2Ddb5%2Fjdw%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/datasheet/3/1070/1/eGH.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "112 Jours"
     },
     {
       "comment": "MCP1640T-I_CHY",
@@ -4220,20 +5107,33 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809142023_Microchip-Tech-MCP1640T-I-CHY_C44365.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C44365.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C44365",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=579-MCP1640TI/CHY",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "MCP1640T-I/CHY",
+      "mouser_brand": "Microchip Technology",
+      "mouser_description": "R\u00e9gulateurs de tension de commutation 500 kHz 300 mA Syn. PWM/PFM enabled",
+      "mouser_stock": 14484,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 0.684
+        },
+        {
+          "min_qty": 25,
+          "unit_price": 0.571
+        },
+        {
+          "min_qty": 3000,
+          "unit_price": 0.524
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Microchip-Technology/MCP1640T-I-CHY?qs=icxrp76fIjD46aCgJu1vFw%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/datasheet/3/282/1/MCP1640-Family-Data-Sheet-DS20002234E.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "95 Jours"
     },
     {
       "comment": "~",
@@ -4256,9 +5156,9 @@
       "brand": "QST",
       "description": "-40\u2103~+85\u2103 1.5KB 1.71V~3.6V 16bit IMU (accelerometer + gyroscope) SPI\u3001I2C\u3001I3C X,Y,Z X,Y,Z \u00b116g \u00b12048dps \u8fd0\u52a8\u4e8b\u4ef6\u68c0\u6d4b\u3001\u540c\u6b65\u4e0e\u65f6\u95f4\u6233 LGA-14 Accelerometers ROHS",
       "library_type": "Extended",
-      "jlc_stock": 2999,
-      "lcsc_stock": 2070,
-      "stock": 2999,
+      "jlc_stock": 3003,
+      "lcsc_stock": 2069,
+      "stock": 3003,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -4342,20 +5242,57 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/C3021082.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C3021082.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C3021082",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=511-LSM6DSOTR",
+      "mouser_mfr": "LSM6DSOTR",
+      "mouser_brand": "STMicroelectronics",
+      "mouser_description": "IMU\u00a0: unit\u00e9s de mesure de l'inertie 6-axis IMU (inertial measurement unit): always-on 3-axis accelerometer and 3-axi",
+      "mouser_stock": 0,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 4.06
+        },
+        {
+          "min_qty": 5,
+          "unit_price": 3.63
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 3.29
+        },
+        {
+          "min_qty": 50,
+          "unit_price": 3.16
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 3.05
+        },
+        {
+          "min_qty": 500,
+          "unit_price": 2.81
+        },
+        {
+          "min_qty": 1000,
+          "unit_price": 2.72
+        },
+        {
+          "min_qty": 2000,
+          "unit_price": 2.65
+        },
+        {
+          "min_qty": 5000,
+          "unit_price": 2.53
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/STMicroelectronics/LSM6DSOTR?qs=lc2O%252BfHJPVbD197C5c7oNw%3D%3D",
       "mouser_datasheet_url": "",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "168 Jours"
     },
     {
       "comment": "ESP32-C3-WROOM-02-N4(4MB)",
@@ -4378,9 +5315,9 @@
       "brand": "Espressif Systems",
       "description": "-105dBm -40\u2103~+85\u2103 2.4GHz 20.5dBm 345mA 3V~3.6V 82mA Bluetooth5.0 ESP32-C3 Chip Integrated Bluetooth function\u3001Support USB interface On-board PCB Antenna UART\u3001SPI\u3001I2C\u3001I2S\u3001JTAG\u3001USB SMD,20x18mm WiFi Modules ROHS",
       "library_type": "Extended",
-      "jlc_stock": 8112,
-      "lcsc_stock": 17,
-      "stock": 8112,
+      "jlc_stock": 8091,
+      "lcsc_stock": 32,
+      "stock": 8091,
       "jlc_price_tiers": [
         {
           "min_qty": 1,
@@ -4464,20 +5401,45 @@
       "datasheet_viewer_url": "https://www.lcsc.com/datasheet/C2934560.pdf",
       "lcsc_url": "https://www.lcsc.com/product-detail/C2934560.html",
       "jlc_url": "https://jlcpcb.com/partdetail/C2934560",
-      "mouser_found": false,
+      "mouser_found": true,
       "mouser_stale": false,
-      "mouser_mfr": "",
-      "mouser_brand": "",
-      "mouser_description": "",
-      "mouser_stock": null,
-      "mouser_price_tiers": [],
-      "mouser_currency": "USD",
-      "mouser_url": "https://www.mouser.com/c/?q=356-ESP32C3WROOM02N4",
-      "mouser_datasheet_url": "",
+      "mouser_mfr": "ESP32-C3-WROOM-02-N4",
+      "mouser_brand": "Espressif Systems",
+      "mouser_description": "Modules multiprotocoles SMD module, ESP32-C3, 4MB SPI flash, PCB antenna, -40 C   +85 C",
+      "mouser_stock": 9192,
+      "mouser_price_tiers": [
+        {
+          "min_qty": 1,
+          "unit_price": 3.0
+        },
+        {
+          "min_qty": 10,
+          "unit_price": 2.6
+        },
+        {
+          "min_qty": 25,
+          "unit_price": 2.45
+        },
+        {
+          "min_qty": 100,
+          "unit_price": 2.26
+        },
+        {
+          "min_qty": 250,
+          "unit_price": 2.14
+        },
+        {
+          "min_qty": 650,
+          "unit_price": 1.69
+        }
+      ],
+      "mouser_currency": "EUR",
+      "mouser_url": "https://eu.mouser.com/fr/ProductDetail/Espressif-Systems/ESP32-C3-WROOM-02-N4?qs=stqOd1AaK7%2FqjTZKEOgfUg%3D%3D",
+      "mouser_datasheet_url": "https://www.mouser.com/catalog/specsheets/Espressif Systems_04082021_ESP32-C3-WROOM-02.pdf",
       "mouser_lifecycle": "",
-      "mouser_min_qty": null,
-      "mouser_mult_qty": null,
-      "mouser_lead_time": ""
+      "mouser_min_qty": 1,
+      "mouser_mult_qty": 1,
+      "mouser_lead_time": "94 Jours"
     }
   ]
 }
