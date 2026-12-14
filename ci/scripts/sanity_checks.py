@@ -46,9 +46,11 @@ def check_bom_sanity(bom_json: Path) -> Dict[str, Any]:
     data = json.loads(bom_json.read_text(encoding="utf-8"))
     items = data.get("items", [])
 
-    # Detect same LCSC code used for different component values
+    # Detect same LCSC / Mouser code used for different component values
     by_lcsc: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    by_mouser: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
     missing_lcsc: List[Dict[str, Any]] = []
+    missing_mouser: List[Dict[str, Any]] = []
     all_refs = set()
 
     for it in items:
@@ -66,6 +68,18 @@ def check_bom_sanity(bom_json: Path) -> Dict[str, Any]:
         else:
             by_lcsc[code].append(it)
 
+        mcode = (it.get("mouser") or "").strip()
+        if not mcode:
+            missing_mouser.append(
+                {
+                    "refs": it.get("designator_str", ""),
+                    "value": it.get("comment", ""),
+                    "footprint": it.get("footprint", ""),
+                }
+            )
+        else:
+            by_mouser[mcode.upper()].append(it)
+
     conflicts: List[Dict[str, Any]] = []
     for code, entries in sorted(by_lcsc.items()):
         distinct_vals = sorted({(e.get("comment") or "").strip().lower() for e in entries})
@@ -80,11 +94,27 @@ def check_bom_sanity(bom_json: Path) -> Dict[str, Any]:
                 }
             )
 
+    mouser_conflicts: List[Dict[str, Any]] = []
+    for mcode, entries in sorted(by_mouser.items()):
+        distinct_vals = sorted({(e.get("comment") or "").strip().lower() for e in entries})
+        if len(distinct_vals) > 1:
+            mouser_conflicts.append(
+                {
+                    "mouser": entries[0].get("mouser", mcode),
+                    "entries": [
+                        {"refs": e["designator_str"], "value": e["comment"], "footprint": e["footprint"]}
+                        for e in entries
+                    ],
+                }
+            )
+
     return {
         "total_components": data.get("total_components", 0),
         "unique_parts": data.get("unique_parts", 0),
         "lcsc_value_conflicts": conflicts,
         "missing_lcsc": missing_lcsc,
+        "mouser_value_conflicts": mouser_conflicts,
+        "missing_mouser": missing_mouser,
         "all_refs": sorted(all_refs),
     }
 
@@ -122,6 +152,8 @@ def main() -> int:
 
     conflicts = bom_res["lcsc_value_conflicts"]
     missing_lcsc = bom_res["missing_lcsc"]
+    mouser_conflicts = bom_res["mouser_value_conflicts"]
+    missing_mouser = bom_res["missing_mouser"]
 
     md: List[str] = [
         "### Hardware & BOM Sanity Checks",
@@ -129,6 +161,8 @@ def main() -> int:
         f"- **BOM Components:** {bom_res['total_components']} placements ({bom_res['unique_parts']} unique lines)",
         f"- **LCSC ↔ Value Conflicts:** {'✅ 0' if not conflicts else f'⚠️ **{len(conflicts)} conflict(s)**'}",
         f"- **Missing LCSC Part #:** {'✅ 0' if not missing_lcsc else f'⚠️ **{len(missing_lcsc)} line(s)**'}",
+        f"- **Mouser ↔ Value Conflicts:** {'✅ 0' if not mouser_conflicts else f'⚠️ **{len(mouser_conflicts)} conflict(s)**'}",
+        f"- **Missing Mouser Part #:** {'✅ 0' if not missing_mouser else f'ℹ️ **{len(missing_mouser)} line(s)**'}",
         f"- **Broken Local Lib Paths (`sym`/`fp-lib-table`):** {'✅ 0' if not broken_libs else f'⚠️ **{len(broken_libs)} missing**'}",
     ]
     if args.cpl_csv:
@@ -151,6 +185,20 @@ def main() -> int:
             md.append(f"- `{m['refs']}` — `{m['value']}` (`{m['footprint']}`)")
         md.append("\n</details>\n")
 
+    if mouser_conflicts:
+        md.append("<details open><summary>⚠️ Mouser ↔ Value Conflicts (check before ordering!)</summary>\n")
+        for c in mouser_conflicts:
+            desc = " vs ".join(f"`{e['refs']}` = `{e['value']}`" for e in c["entries"])
+            md.append(f"- **`{c['mouser']}`** assigned to different values: {desc}")
+            print(f"::warning title=Mouser Value Conflict ({c['mouser']})::{desc}")
+        md.append("\n</details>\n")
+
+    if missing_mouser:
+        md.append("<details><summary>ℹ️ BOM Lines Missing Mouser Part #</summary>\n")
+        for m in missing_mouser:
+            md.append(f"- `{m['refs']}` — `{m['value']}` (`{m['footprint']}`)")
+        md.append("\n</details>\n")
+
     if broken_libs:
         md.append("<details><summary>⚠️ Broken Local Library Table Entries</summary>\n")
         for b in broken_libs:
@@ -168,6 +216,8 @@ def main() -> int:
             {
                 "lcsc_value_conflicts": conflicts,
                 "missing_lcsc": missing_lcsc,
+                "mouser_value_conflicts": mouser_conflicts,
+                "missing_mouser": missing_mouser,
                 "broken_libs": broken_libs,
                 "missing_from_cpl": missing_from_cpl,
             },

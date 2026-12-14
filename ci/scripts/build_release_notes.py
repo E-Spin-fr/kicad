@@ -123,6 +123,27 @@ def main() -> int:
                 )
         lines.append("")
 
+        msums = bom.get("mouser_summaries", {})
+        if msums and any(it.get("mouser_found") for it in bom.get("items", [])):
+            cur = bom.get("mouser_currency", "USD")
+            sym = "€" if cur == "EUR" else ("£" if cur == "GBP" else "$")
+            lines.extend(
+                [
+                    "### Estimated Mouser Component Cost",
+                    "",
+                    "| Board Qty | Components / Board | Total Components | Stock Readiness |",
+                    "| :---: | :---: | :---: | :---: |",
+                ]
+            )
+            for q in ("5", "10", "50", "100"):
+                if q in msums:
+                    ms = msums[q]
+                    lines.append(
+                        f"| **{q}** | {sym}{ms['parts_per_board']:.2f} | {sym}{ms['parts_total']:.2f} | "
+                        f"{ms['in_stock_lines']}/{bom['unique_parts']} lines |"
+                    )
+            lines.append("")
+
     prefix = f"{cfg['project']['name']}-{args.version}"
     lines.extend(
         [

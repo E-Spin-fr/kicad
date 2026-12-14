@@ -13,8 +13,11 @@ import argparse
 import csv
 import io
 import json
+import os
 import random
+import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -57,6 +60,39 @@ def _http_get_json(url: str, timeout: float = 10.0, retries: int = 3) -> Optiona
         return json.loads(raw.decode("utf-8", errors="replace"))
     except Exception:
         return None
+
+
+def _http_post_json(
+    url: str, payload: Dict[str, Any], timeout: float = 15.0, retries: int = 3
+) -> Optional[Dict[str, Any]]:
+    """HTTP POST JSON with exponential backoff + jitter (handles Mouser API 429/5xx cleanly)."""
+    body = json.dumps(payload).encode("utf-8")
+    for attempt in range(retries):
+        req = urllib.request.Request(
+            url,
+            data=body,
+            method="POST",
+            headers={
+                "User-Agent": USER_AGENT,
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read()
+                return json.loads(raw.decode("utf-8", errors="replace"))
+        except urllib.error.HTTPError as exc:
+            if exc.code in (429, 500, 502, 503, 504) and attempt + 1 < retries:
+                delay = (1.5 * (2**attempt)) + random.uniform(0.1, 0.5)
+                time.sleep(delay)
+                continue
+            return None
+        except Exception:
+            if attempt + 1 < retries:
+                delay = (0.75 * (2**attempt)) + random.uniform(0.1, 0.4)
+                time.sleep(delay)
+    return None
 
 
 def cache_part_thumbnail(
@@ -334,6 +370,239 @@ def fetch_part_data(lcsc_code: str, offline: bool = False) -> Dict[str, Any]:
     return result
 
 
+def _parse_mouser_price(raw_price: Any) -> Optional[float]:
+    """Parse Mouser price strings like '$0.10', '$1,234.56', '0,105 €', '1.234,56 €'."""
+    if raw_price is None:
+        return None
+    if isinstance(raw_price, (int, float)):
+        return float(raw_price)
+    s = str(raw_price).strip()
+    if not s:
+        return None
+    is_euro_style = "€" in s
+    # Strip currency symbols and non-numeric characters except '.', ','
+    cleaned = re.sub(r"[^\d.,]", "", s)
+    if not cleaned:
+        return None
+    if "," in cleaned and "." in cleaned:
+        # Whichever appears last is the decimal separator
+        if cleaned.rfind(",") > cleaned.rfind("."):
+            cleaned = cleaned.replace(".", "").replace(",", ".")
+        else:
+            cleaned = cleaned.replace(",", "")
+    elif "," in cleaned:
+        parts = cleaned.split(",")
+        if len(parts) == 2 and (parts[0] == "0" or is_euro_style or len(parts[1]) != 3):
+            cleaned = cleaned.replace(",", ".")
+        else:
+            cleaned = cleaned.replace(",", "")
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+
+def _parse_mouser_stock(avail_in_stock: Any, avail_str: Any) -> Optional[int]:
+    """Parse Mouser AvailabilityInStock ('2648712') or Availability ('2,648,712 In Stock')."""
+    if avail_in_stock is not None and str(avail_in_stock).strip() != "":
+        digits = re.sub(r"[^\d]", "", str(avail_in_stock))
+        if digits:
+            return int(digits)
+    s = str(avail_str or "").strip()
+    if not s:
+        return None
+    low = s.lower()
+    if "in stock" in low:
+        m = re.search(r"([\d,.\s]+)\s*in\s*stock", low)
+        if m:
+            digits = re.sub(r"[^\d]", "", m.group(1))
+            if digits:
+                return int(digits)
+    if any(k in low for k in ("none", "out of stock", "backorder", "on order", "not stocked", "factory stock")):
+        return 0
+    return None
+
+
+def _empty_mouser_entry(code: str) -> Dict[str, Any]:
+    clean = (code or "").strip()
+    search_url = (
+        f"https://www.mouser.com/c/?q={urllib.parse.quote(clean)}" if clean else ""
+    )
+    return {
+        "mouser": clean,
+        "mouser_found": False,
+        "mouser_stale": False,
+        "mouser_mfr": "",
+        "mouser_brand": "",
+        "mouser_description": "",
+        "mouser_stock": None,
+        "mouser_price_tiers": [],
+        "mouser_currency": "USD",
+        "mouser_url": search_url,
+        "mouser_datasheet_url": "",
+        "mouser_image": "",
+        "mouser_lifecycle": "",
+        "mouser_min_qty": None,
+        "mouser_mult_qty": None,
+        "mouser_lead_time": "",
+    }
+
+
+def _parse_mouser_part_obj(req_code: str, part: Dict[str, Any]) -> Dict[str, Any]:
+    entry = _empty_mouser_entry(req_code)
+    entry["mouser_found"] = True
+    mpn_mouser = str(part.get("MouserPartNumber") or req_code).strip()
+    if mpn_mouser and mpn_mouser.upper() != "N/A":
+        entry["mouser"] = mpn_mouser
+    entry["mouser_mfr"] = str(part.get("ManufacturerPartNumber") or "").strip()
+    entry["mouser_brand"] = str(part.get("Manufacturer") or "").strip()
+    entry["mouser_description"] = str(part.get("Description") or "").strip()
+    entry["mouser_stock"] = _parse_mouser_stock(
+        part.get("AvailabilityInStock"), part.get("Availability")
+    )
+    entry["mouser_lifecycle"] = str(part.get("LifecycleStatus") or "").strip()
+    entry["mouser_lead_time"] = str(part.get("FactoryLeadTime") or "").strip()
+
+    for key_src, key_dst in (("Min", "mouser_min_qty"), ("Mult", "mouser_mult_qty")):
+        raw_v = part.get(key_src)
+        if raw_v is not None and str(raw_v).strip().isdigit():
+            entry[key_dst] = int(str(raw_v).strip())
+
+    detail_url = str(part.get("ProductDetailUrl") or "").strip()
+    if detail_url.startswith("http"):
+        entry["mouser_url"] = detail_url
+
+    ds_url = str(part.get("DataSheetUrl") or "").strip()
+    if ds_url.startswith("http"):
+        entry["mouser_datasheet_url"] = ds_url
+
+    img_url = str(part.get("ImagePath") or part.get("ImageURL") or "").strip()
+    if img_url.startswith("http"):
+        entry["mouser_image"] = img_url
+
+    tiers: List[Dict[str, Any]] = []
+    currency = ""
+    for pb in part.get("PriceBreaks") or []:
+        if not isinstance(pb, dict):
+            continue
+        qty = pb.get("Quantity")
+        pr = _parse_mouser_price(pb.get("Price"))
+        cur = str(pb.get("Currency") or "").strip().upper()
+        if cur and not currency:
+            currency = cur
+        if qty is not None and pr is not None:
+            try:
+                tiers.append({"min_qty": int(qty), "unit_price": float(pr)})
+            except (TypeError, ValueError):
+                pass
+    if tiers:
+        tiers.sort(key=lambda t: t["min_qty"])
+        entry["mouser_price_tiers"] = tiers
+    if currency:
+        entry["mouser_currency"] = currency
+    return entry
+
+
+def _extract_mouser_parts_list(resp: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    if not isinstance(resp, dict):
+        return []
+    sr = resp.get("SearchResults")
+    if isinstance(sr, dict) and isinstance(sr.get("Parts"), list):
+        return [p for p in sr["Parts"] if isinstance(p, dict)]
+    if isinstance(resp.get("Parts"), list):
+        return [p for p in resp["Parts"] if isinstance(p, dict)]
+    return []
+
+
+def _select_best_mouser_match(req_code: str, parts: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """Find the best matching Mouser part for `req_code` (exact MouserPartNumber first,
+    then exact ManufacturerPartNumber, preferring Cut Tape / stocked / active items)."""
+    target = req_code.strip().upper()
+    if not target or not parts:
+        return None
+
+    exact_mouser = [
+        p for p in parts if str(p.get("MouserPartNumber") or "").strip().upper() == target
+    ]
+    candidates = exact_mouser
+    if not candidates:
+        candidates = [
+            p for p in parts if str(p.get("ManufacturerPartNumber") or "").strip().upper() == target
+        ]
+    if not candidates:
+        return None
+
+    def _score(p: Dict[str, Any]) -> tuple:
+        stock = _parse_mouser_stock(p.get("AvailabilityInStock"), p.get("Availability")) or 0
+        pkg = str(p.get("Packaging") or "").lower()
+        is_cut_tape = 1 if ("cut tape" in pkg or "mouse reel" in pkg or "bulk" in pkg or "tube" in pkg) else 0
+        is_active = 0 if str(p.get("IsDiscontinued") or "").lower() == "true" else 1
+        has_price = 1 if (p.get("PriceBreaks") or []) else 0
+        return (is_active, has_price, 1 if stock > 0 else 0, is_cut_tape, stock)
+
+    candidates.sort(key=_score, reverse=True)
+    return candidates[0]
+
+
+def fetch_mouser_parts(
+    mouser_codes: List[str], api_key: str, offline: bool = False
+) -> Dict[str, Dict[str, Any]]:
+    """Query Mouser Search API v1 (`search/partnumber`) in batches of up to 10 parts.
+    Stays well under Mouser's 30 req/min rate limit and never logs the API key."""
+    results: Dict[str, Dict[str, Any]] = {c: _empty_mouser_entry(c) for c in mouser_codes}
+    clean_key = (api_key or "").strip()
+    if offline or not mouser_codes or not clean_key:
+        return results
+
+    endpoint = (
+        "https://api.mouser.com/api/v1/search/partnumber?"
+        + urllib.parse.urlencode({"apiKey": clean_key})
+    )
+
+    # Batch up to 10 part numbers per API call (Mouser pipe-delimited batching)
+    batch_size = 10
+    unmatched: List[str] = []
+    for i in range(0, len(mouser_codes), batch_size):
+        batch = mouser_codes[i : i + batch_size]
+        if i > 0:
+            time.sleep(0.6)
+        payload = {
+            "SearchByPartRequest": {
+                "mouserPartNumber": "|".join(batch),
+                "partSearchOptions": "Exact",
+            }
+        }
+        resp = _http_post_json(endpoint, payload, timeout=15.0, retries=3)
+        parts = _extract_mouser_parts_list(resp)
+        for code in batch:
+            matched = _select_best_mouser_match(code, parts)
+            if matched:
+                results[code] = _parse_mouser_part_obj(code, matched)
+            else:
+                unmatched.append(code)
+
+    # Fallback: retry any unmatched part individually without Exact restriction
+    for idx, code in enumerate(unmatched):
+        if idx > 0 or len(mouser_codes) > 0:
+            time.sleep(0.5)
+        payload = {
+            "SearchByPartRequest": {
+                "mouserPartNumber": code,
+                "partSearchOptions": "None",
+            }
+        }
+        resp = _http_post_json(endpoint, payload, timeout=15.0, retries=2)
+        parts = _extract_mouser_parts_list(resp)
+        matched = _select_best_mouser_match(code, parts)
+        if not matched and len(parts) == 1:
+            # Accept single unambiguous Mouser result if Mouser canonicalized punctuation
+            matched = parts[0]
+        if matched:
+            results[code] = _parse_mouser_part_obj(code, matched)
+
+    return results
+
+
 def unit_price_for_qty(tiers: List[Dict[str, Any]], total_qty: int) -> Optional[float]:
     if not tiers:
         return None
@@ -393,6 +662,50 @@ def compute_board_summary(
         "in_stock_lines": in_stock_lines,
         "insufficient_lines": insufficient_lines,
         "missing_lcsc_lines": missing_lcsc_lines,
+        "unpriced_lines": unpriced_lines,
+    }
+
+
+def compute_mouser_summary(items: List[Dict[str, Any]], board_count: int) -> Dict[str, Any]:
+    parts_total = 0.0
+    in_stock_lines = 0
+    insufficient_lines = 0
+    missing_mouser_lines = 0
+    unpriced_lines = 0
+    currency = "USD"
+
+    for it in items:
+        needed = it["quantity"] * board_count
+        mcode = (it.get("mouser") or "").strip()
+        if not mcode:
+            missing_mouser_lines += 1
+            unpriced_lines += 1
+            continue
+        cur = it.get("mouser_currency")
+        if cur:
+            currency = cur
+        stock = it.get("mouser_stock")
+        if stock is None:
+            insufficient_lines += 1
+        elif stock >= needed:
+            in_stock_lines += 1
+        else:
+            insufficient_lines += 1
+
+        up = unit_price_for_qty(it.get("mouser_price_tiers") or [], needed)
+        if up is None:
+            unpriced_lines += 1
+        else:
+            parts_total += up * needed
+
+    return {
+        "boards": board_count,
+        "currency": currency,
+        "parts_total": round(parts_total, 4),
+        "parts_per_board": round(parts_total / board_count, 4),
+        "in_stock_lines": in_stock_lines,
+        "insufficient_lines": insufficient_lines,
+        "missing_mouser_lines": missing_mouser_lines,
         "unpriced_lines": unpriced_lines,
     }
 
@@ -641,6 +954,7 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
       <select id="sourceSelect" class="bom-select">
         <option value="jlc" selected>JLCPCB Parts (SMT)</option>
         <option value="lcsc">LCSC (Direct Warehouse)</option>
+        <option value="mouser">Mouser Electronics</option>
       </select>
     </div>
   </div>
@@ -687,7 +1001,7 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
 </section>
 
 <section class="bom-toolbar">
-  <input id="searchBox" class="bom-search" type="search" placeholder="Search value, MPN, designator, footprint, or LCSC code...">
+  <input id="searchBox" class="bom-search" type="search" placeholder="Search value, MPN, designator, footprint, LCSC or Mouser code...">
   <button type="button" class="bom-pill active" data-filter="all">All</button>
   <button type="button" class="bom-pill" data-filter="basic" id="pillBasic">Basic / Pref</button>
   <button type="button" class="bom-pill" data-filter="extended" id="pillExt">Extended</button>
@@ -703,7 +1017,7 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
         <tr>
           <th style="width:32px"></th>
           <th data-sort="comment">Component</th>
-          <th data-sort="lcsc">Part #</th>
+          <th data-sort="active_part" id="thPart">Part #</th>
           <th data-sort="active_stock" class="bom-num" id="thStock">JLC Stock</th>
           <th data-sort="total_qty" class="bom-num">Qty</th>
           <th data-sort="unit_price" class="bom-num">Unit</th>
@@ -726,7 +1040,7 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
   const BOM_DATA = {data_json};
 
   let boardCount = 5;
-  let partSource = "jlc"; // "jlc" | "lcsc"
+  let partSource = "jlc"; // "jlc" | "lcsc" | "mouser"
   let includeFeeder = true;
   let activeFilter = "all";
   let searchTerm = "";
@@ -753,16 +1067,24 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
     return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }}
 
-  function fmtUsd(v, digits = 2) {{
-    if (v === null || v === undefined || Number.isNaN(v)) return "—";
-    return "$" + v.toFixed(digits);
+  function curSym(cur) {{
+    const c = String(cur || "USD").toUpperCase();
+    if (c === "EUR") return "€";
+    if (c === "GBP") return "£";
+    return "$";
   }}
 
-  function fmtUnit(v) {{
+  function fmtMoney(v, digits = 2, cur = "USD") {{
+    if (v === null || v === undefined || Number.isNaN(v)) return "—";
+    return curSym(cur) + v.toFixed(digits);
+  }}
+
+  function fmtUnit(v, cur = "USD") {{
     if (v === null || v === undefined) return "—";
-    if (v < 0.01) return "$" + v.toFixed(5);
-    if (v < 1) return "$" + v.toFixed(4);
-    return "$" + v.toFixed(3);
+    const s = curSym(cur);
+    if (v < 0.01) return s + v.toFixed(5);
+    if (v < 1) return s + v.toFixed(4);
+    return s + v.toFixed(3);
   }}
 
   function getActiveTierIndex(tiers, totalQty) {{
@@ -776,22 +1098,35 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
   }}
 
   function computeRows() {{
+    const isMouser = partSource === "mouser";
     return BOM_DATA.items.map((it, idx) => {{
       const rowId = `${{it.designator_str}}__${{idx}}`;
       const totalQty = it.quantity * boardCount;
-      const activeTiers = partSource === "jlc"
-        ? ((it.jlc_price_tiers && it.jlc_price_tiers.length) ? it.jlc_price_tiers : (it.price_tiers || []))
-        : ((it.lcsc_price_tiers && it.lcsc_price_tiers.length) ? it.lcsc_price_tiers : (it.price_tiers || []));
+      let activeTiers = [];
+      let activeStock = null;
+      let activePart = it.lcsc || "";
+      let activeCurrency = "USD";
+
+      if (isMouser) {{
+        activePart = it.mouser || "";
+        activeTiers = it.mouser_price_tiers || [];
+        activeStock = it.mouser_stock;
+        activeCurrency = it.mouser_currency || BOM_DATA.mouser_currency || "USD";
+      }} else if (partSource === "jlc") {{
+        activeTiers = (it.jlc_price_tiers && it.jlc_price_tiers.length) ? it.jlc_price_tiers : (it.price_tiers || []);
+        activeStock = it.jlc_stock;
+      }} else {{
+        activeTiers = (it.lcsc_price_tiers && it.lcsc_price_tiers.length) ? it.lcsc_price_tiers : (it.price_tiers || []);
+        activeStock = it.lcsc_stock;
+      }}
+
       const tierIdx = getActiveTierIndex(activeTiers, totalQty);
       const unitPrice = tierIdx >= 0 ? activeTiers[tierIdx].unit_price : null;
       const lineTotal = unitPrice !== null ? unitPrice * totalQty : null;
-      const hasLcsc = Boolean(it.lcsc);
-
-      // Strictly use the selected supplier's stock (no silent cross-supplier fallback)
-      const activeStock = partSource === "jlc" ? it.jlc_stock : it.lcsc_stock;
+      const hasPart = Boolean(activePart);
 
       let status = "ok";
-      if (!hasLcsc) status = "missing";
+      if (!hasPart) status = "missing";
       else if (activeStock === null || activeStock === undefined) status = "unknown";
       else if (activeStock === 0) status = "out";
       else if (activeStock < totalQty) status = "short";
@@ -801,7 +1136,9 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
         ...it,
         _rowId: rowId,
         total_qty: totalQty,
+        active_part: activePart,
         active_tiers: activeTiers,
+        active_currency: activeCurrency,
         tier_idx: tierIdx,
         unit_price: unitPrice,
         line_total: lineTotal,
@@ -819,8 +1156,13 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
 
   function render() {{
     const isJlc = partSource === "jlc";
-    document.getElementById("thStock").textContent = isJlc ? "JLC Stock" : "LCSC Stock";
-    document.getElementById("kpiStockLabel").textContent = isJlc ? "JLC Stock Readiness" : "LCSC Stock Readiness";
+    const isMouser = partSource === "mouser";
+    const srcName = isJlc ? "JLC" : (isMouser ? "Mouser" : "LCSC");
+    const activeCur = isMouser ? (BOM_DATA.mouser_currency || "USD") : "USD";
+
+    document.getElementById("thPart").textContent = isMouser ? "Mouser #" : "LCSC #";
+    document.getElementById("thStock").textContent = `${{srcName}} Stock`;
+    document.getElementById("kpiStockLabel").textContent = `${{srcName}} Stock Readiness`;
     document.getElementById("kpiFeesLabel").textContent = isJlc ? "JLC Feeder Fees" : "Feeder Fees (N/A)";
     feeToggleLabel.classList.toggle("disabled", !isJlc);
     document.getElementById("pillBasic").style.display = isJlc ? "" : "none";
@@ -832,11 +1174,15 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
 
     const rows = computeRows();
     let partsTotal = 0;
+    let pricedLines = 0;
     const extCodes = new Set();
     let okLines = 0, issueLines = 0, missingLines = 0;
 
     for (const r of rows) {{
-      if (r.line_total !== null) partsTotal += r.line_total;
+      if (r.line_total !== null) {{
+        partsTotal += r.line_total;
+        pricedLines++;
+      }}
       if (r.lcsc && r.library_type !== "Basic" && r.library_type !== "Preferred") extCodes.add(r.lcsc);
       if (r.status === "ok" || r.status === "low") okLines++;
       else {{
@@ -849,14 +1195,16 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
     const fees = (isJlc && includeFeeder) ? extCount * feeUnit : 0;
     const grand = partsTotal + fees;
 
-    document.getElementById("kpiPartsPerBoard").textContent = fmtUsd(partsTotal / boardCount);
-    document.getElementById("kpiPartsTotal").textContent = `Total (${{boardCount}} bd): ${{fmtUsd(partsTotal)}}`;
-    document.getElementById("kpiFees").textContent = isJlc ? fmtUsd(fees) : "$0.00";
+    document.getElementById("kpiPartsPerBoard").textContent = pricedLines > 0 ? fmtMoney(partsTotal / boardCount, 2, activeCur) : "—";
+    document.getElementById("kpiPartsTotal").textContent = pricedLines > 0
+      ? `Total (${{boardCount}} bd): ${{fmtMoney(partsTotal, 2, activeCur)}}${{pricedLines < rows.length ? ` (${{pricedLines}}/${{rows.length}} priced)` : ""}}`
+      : (isMouser ? "No live Mouser prices fetched" : `Total (${{boardCount}} bd): —`);
+    document.getElementById("kpiFees").textContent = isJlc ? fmtMoney(fees, 2, "USD") : fmtMoney(0, 2, activeCur);
     document.getElementById("kpiExtCount").textContent = isJlc
       ? `${{extCount}} unique extended part${{extCount === 1 ? "" : "s"}}`
-      : "No SMT feeder fees on LCSC direct";
-    document.getElementById("kpiGrandTotal").textContent = fmtUsd(grand);
-    document.getElementById("kpiGrandPerBoard").textContent = `${{fmtUsd(grand / boardCount)}} / board`;
+      : (isMouser ? "No SMT feeder fees on Mouser" : "No SMT feeder fees on LCSC direct");
+    document.getElementById("kpiGrandTotal").textContent = pricedLines > 0 ? fmtMoney(grand, 2, activeCur) : "—";
+    document.getElementById("kpiGrandPerBoard").textContent = pricedLines > 0 ? `${{fmtMoney(grand / boardCount, 2, activeCur)}} / board` : "—";
     document.getElementById("exportQty").textContent = boardCount;
 
     const stockEl = document.getElementById("kpiStockHealth");
@@ -865,7 +1213,7 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
     document.getElementById("kpiStockSub").textContent =
       issueLines === 0
         ? `All parts available for ${{boardCount}} boards`
-        : `${{issueLines}} line${{issueLines === 1 ? "" : "s"}} need attention (${{missingLines}} missing LCSC)`;
+        : `${{issueLines}} line${{issueLines === 1 ? "" : "s"}} need attention (${{missingLines}} missing ${{isMouser ? "Mouser" : "LCSC"}})`;
 
     // Filter
     const q = searchTerm.trim().toLowerCase();
@@ -874,7 +1222,7 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
       if (activeFilter === "extended" && (!r.lcsc || r.library_type === "Basic" || r.library_type === "Preferred")) return false;
       if (activeFilter === "issue" && r.status === "ok") return false;
       if (!q) return true;
-      const hay = `${{r.designator_str}} ${{r.comment}} ${{r.footprint}} ${{r.lcsc}} ${{r.mfr || ""}} ${{r.brand || ""}} ${{r.description || ""}}`.toLowerCase();
+      const hay = `${{r.designator_str}} ${{r.comment}} ${{r.footprint}} ${{r.lcsc}} ${{r.mouser || ""}} ${{r.mfr || ""}} ${{r.mouser_mfr || ""}} ${{r.brand || ""}} ${{r.mouser_brand || ""}} ${{r.description || ""}} ${{r.mouser_description || ""}}`.toLowerCase();
       return hay.includes(q);
     }});
 
@@ -894,7 +1242,8 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
 
     for (const r of filtered) {{
       const isOpen = expandedSet.has(r._rowId);
-      const partUrl = isJlc ? r.jlc_url : r.lcsc_url;
+      const partUrl = isMouser ? r.mouser_url : (isJlc ? r.jlc_url : r.lcsc_url);
+      const displayMfr = isMouser ? (r.mouser_mfr || r.mfr) : r.mfr;
       const thumbHtml = r.product_image
         ? `<img class="bom-thumb" src="${{escHtml(r.product_image)}}" alt="" loading="lazy" onerror="this.style.display='none'">`
         : `<span class="bom-thumb-placeholder">${{CHIP_SVG}}</span>`;
@@ -904,22 +1253,28 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
         if (r.library_type === "Basic") typePill = '<span class="bom-badge b-basic">Basic</span>';
         else if (r.library_type === "Preferred") typePill = '<span class="bom-badge b-pref">Pref</span>';
         else typePill = '<span class="bom-badge b-ext">Extended</span>';
+      }} else if (isMouser && r.mouser_lifecycle) {{
+        const lc = r.mouser_lifecycle.toLowerCase();
+        if (lc.includes("obsolete") || lc.includes("end of life") || lc.includes("nrnd")) {{
+          typePill = `<span class="bom-badge b-warn">${{escHtml(r.mouser_lifecycle)}}</span>`;
+        }}
       }}
 
       let stockBadge = "";
-      if (r.status === "missing") stockBadge = '<span class="bom-badge b-warn"><span class="bom-dot"></span>No LCSC</span>';
-      else if (r.status === "unknown") stockBadge = `<span class="bom-badge b-neutral">N/A (${{isJlc ? "JLC" : "LCSC"}})</span>`;
+      if (r.status === "missing") stockBadge = `<span class="bom-badge b-warn"><span class="bom-dot"></span>No ${{isMouser ? "Mouser" : "LCSC"}}</span>`;
+      else if (r.status === "unknown") stockBadge = `<span class="bom-badge b-neutral">N/A (${{srcName}})</span>`;
       else if (r.status === "out") stockBadge = '<span class="bom-badge b-bad"><span class="bom-dot"></span>Out of stock</span>';
       else if (r.status === "short") stockBadge = `<span class="bom-badge b-bad"><span class="bom-dot"></span>${{r.active_stock.toLocaleString()}} / ${{r.total_qty}}</span>`;
       else if (r.status === "low") stockBadge = `<span class="bom-badge b-warn"><span class="bom-dot"></span>${{r.active_stock.toLocaleString()}}</span>`;
       else stockBadge = `<span class="bom-badge b-ok"><span class="bom-dot"></span>${{r.active_stock.toLocaleString()}}</span>`;
 
-      const lcscLink = r.lcsc
-        ? `<a class="bom-mono" href="${{escHtml(partUrl)}}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${{escHtml(r.lcsc)}}</a>`
+      const partLink = r.active_part
+        ? `<a class="bom-mono" href="${{escHtml(partUrl)}}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${{escHtml(r.active_part)}}</a>`
         : '<span class="bom-badge b-warn">Missing</span>';
 
-      const docLink = r.datasheet_viewer_url
-        ? `<a class="bom-icon-link" href="${{escHtml(r.datasheet_viewer_url)}}" target="_blank" rel="noopener noreferrer" title="Open datasheet in new tab" onclick="event.stopPropagation()">${{PDF_SVG}}</a>`
+      const activeDocUrl = isMouser ? (r.mouser_datasheet_url || r.datasheet_viewer_url) : r.datasheet_viewer_url;
+      const docLink = activeDocUrl
+        ? `<a class="bom-icon-link" href="${{escHtml(activeDocUrl)}}" target="_blank" rel="noopener noreferrer" title="Open datasheet in new tab" onclick="event.stopPropagation()">${{PDF_SVG}}</a>`
         : '<span style="color:var(--muted)">—</span>';
 
       htmlParts.push(`
@@ -932,14 +1287,14 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
                 <div class="bom-part-title">${{escHtml(r.comment)}}</div>
                 <div class="bom-part-meta">
                   <span class="bom-mono">${{escHtml(shortRefs(r.designators))}}</span>
-                  ${{r.mfr ? ` · ${{escHtml(r.mfr)}}` : ""}}
+                  ${{displayMfr ? ` · ${{escHtml(displayMfr)}}` : ""}}
                 </div>
               </div>
             </div>
           </td>
           <td>
             <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">
-              ${{lcscLink}}
+              ${{partLink}}
               ${{typePill}}
             </div>
           </td>
@@ -948,8 +1303,8 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
             <strong>${{r.total_qty}}</strong>
             <div class="bom-part-meta">${{r.quantity}}/bd</div>
           </td>
-          <td class="bom-num">${{fmtUnit(r.unit_price)}}</td>
-          <td class="bom-num"><strong>${{fmtUsd(r.line_total, 3)}}</strong></td>
+          <td class="bom-num">${{fmtUnit(r.unit_price, r.active_currency)}}</td>
+          <td class="bom-num"><strong>${{fmtMoney(r.line_total, 3, r.active_currency)}}</strong></td>
           <td style="text-align:center">${{docLink}}</td>
         </tr>
       `);
@@ -961,12 +1316,14 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
 
         const jlcStockStr = (r.jlc_stock !== null && r.jlc_stock !== undefined) ? r.jlc_stock.toLocaleString() : "N/A";
         const lcscStockStr = (r.lcsc_stock !== null && r.lcsc_stock !== undefined) ? r.lcsc_stock.toLocaleString() : "N/A";
+        const mouserStockStr = (r.mouser_stock !== null && r.mouser_stock !== undefined) ? r.mouser_stock.toLocaleString() : "N/A";
 
-        let tiersHtml = `<div class="bom-tiers-box"><div class="bom-tiers-head">${{isJlc ? "JLCPCB SMT" : "LCSC"}} Price Breaks</div>`;
+        const tiersTitle = isJlc ? "JLCPCB SMT" : (isMouser ? "Mouser" : "LCSC");
+        let tiersHtml = `<div class="bom-tiers-box"><div class="bom-tiers-head">${{tiersTitle}} Price Breaks</div>`;
         if (r.active_tiers && r.active_tiers.length) {{
           tiersHtml += '<table class="bom-tiers-tbl"><tbody>';
           r.active_tiers.forEach((t, ti) => {{
-            tiersHtml += `<tr class="${{ti === r.tier_idx ? "active-tier" : ""}}"><td>${{t.min_qty.toLocaleString()}}+</td><td class="bom-num">${{fmtUnit(t.unit_price)}}</td></tr>`;
+            tiersHtml += `<tr class="${{ti === r.tier_idx ? "active-tier" : ""}}"><td>${{t.min_qty.toLocaleString()}}+</td><td class="bom-num">${{fmtUnit(t.unit_price, r.active_currency)}}</td></tr>`;
           }});
           tiersHtml += '</tbody></table>';
         }} else {{
@@ -975,8 +1332,8 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
         tiersHtml += '</div>';
 
         const actions = [];
-        if (r.datasheet_viewer_url) {{
-          actions.push(`<a class="bom-btn primary" href="${{escHtml(r.datasheet_viewer_url)}}" target="_blank" rel="noopener noreferrer">Open Datasheet ↗</a>`);
+        if (activeDocUrl) {{
+          actions.push(`<a class="bom-btn primary" href="${{escHtml(activeDocUrl)}}" target="_blank" rel="noopener noreferrer">Open Datasheet ↗</a>`);
         }}
         if (r.jlc_url) {{
           actions.push(`<a class="bom-btn" href="${{escHtml(r.jlc_url)}}" target="_blank" rel="noopener noreferrer">JLCPCB Part ↗</a>`);
@@ -984,6 +1341,14 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
         if (r.lcsc_url) {{
           actions.push(`<a class="bom-btn" href="${{escHtml(r.lcsc_url)}}" target="_blank" rel="noopener noreferrer">LCSC Page ↗</a>`);
         }}
+        if (r.mouser_url) {{
+          actions.push(`<a class="bom-btn" href="${{escHtml(r.mouser_url)}}" target="_blank" rel="noopener noreferrer">Mouser Page ↗</a>`);
+        }}
+
+        const drawerDesc = isMouser ? (r.mouser_description || r.description) : r.description;
+        const mouserMpnLine = r.mouser
+          ? `<div class="bom-kv-k">Mouser Ref</div><div class="bom-kv-v"><span class="bom-mono">${{escHtml(r.mouser)}}</span>${{r.mouser_mfr ? " · " + escHtml(r.mouser_mfr) : ""}}${{r.mouser_brand ? " (" + escHtml(r.mouser_brand) + ")" : ""}}</div>`
+          : `<div class="bom-kv-k">Mouser Ref</div><div class="bom-kv-v" style="color:var(--muted)">None (no drop-in equivalent)</div>`;
 
         htmlParts.push(`
           <tr class="bom-detail-row">
@@ -996,10 +1361,11 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
                     <div class="bom-kv-v bom-mono">${{escHtml(r.designator_str)}}</div>
                     <div class="bom-kv-k">Footprint</div>
                     <div class="bom-kv-v bom-mono">${{escHtml(r.footprint)}}</div>
-                    ${{r.mfr ? `<div class="bom-kv-k">MPN / Brand</div><div class="bom-kv-v">${{escHtml(r.mfr)}}${{r.brand ? " · " + escHtml(r.brand) : ""}}</div>` : ""}}
-                    ${{r.description ? `<div class="bom-kv-k">Description</div><div class="bom-kv-v">${{escHtml(r.description)}}</div>` : ""}}
+                    ${{r.mfr ? `<div class="bom-kv-k">LCSC MPN</div><div class="bom-kv-v">${{escHtml(r.mfr)}}${{r.brand ? " · " + escHtml(r.brand) : ""}}</div>` : ""}}
+                    ${{mouserMpnLine}}
+                    ${{drawerDesc ? `<div class="bom-kv-k">Description</div><div class="bom-kv-v">${{escHtml(drawerDesc)}}</div>` : ""}}
                     <div class="bom-kv-k">Availability</div>
-                    <div class="bom-kv-v">JLCPCB SMT: <strong>${{jlcStockStr}}</strong> · LCSC Warehouse: <strong>${{lcscStockStr}}</strong></div>
+                    <div class="bom-kv-v">JLCPCB SMT: <strong>${{jlcStockStr}}</strong> · LCSC: <strong>${{lcscStockStr}}</strong> · Mouser: <strong>${{mouserStockStr}}</strong></div>
                   </div>
                   <div class="bom-drawer-actions">${{actions.join("")}}</div>
                 </div>
@@ -1075,17 +1441,19 @@ def render_bom_fragment(payload: Dict[str, Any]) -> str:
 
   document.getElementById("exportCsv").addEventListener("click", () => {{
     const rows = computeRows();
-    const srcLabel = partSource === "jlc" ? "JLCPCB" : "LCSC";
-    const header = ["Designators", "Value", "Footprint", "LCSC Part #", "JLC Type", `${{srcLabel}} Stock`, "Qty/Board", `Total Qty (${{boardCount}} bd)`, "Unit Price (USD)", "Line Total (USD)", "Datasheet"];
+    const srcLabel = partSource === "jlc" ? "JLCPCB" : (partSource === "mouser" ? "Mouser" : "LCSC");
+    const cur = partSource === "mouser" ? (BOM_DATA.mouser_currency || "USD") : "USD";
+    const header = ["Designators", "Value", "Footprint", "LCSC Part #", "Mouser Part #", "JLC Type", `${{srcLabel}} Stock`, "Qty/Board", `Total Qty (${{boardCount}} bd)`, `Unit Price (${{cur}})`, `Line Total (${{cur}})`, "Datasheet"];
     const esc = v => `"${{String(v ?? "").replace(/"/g, '""')}}"`;
     const lines = [header.map(esc).join(",")];
     for (const r of rows) {{
+      const ds = partSource === "mouser" ? (r.mouser_datasheet_url || r.datasheet_viewer_url || "") : (r.datasheet_viewer_url || "");
       lines.push([
-        r.designator_str, r.comment, r.footprint, r.lcsc, r.library_type,
+        r.designator_str, r.comment, r.footprint, r.lcsc, r.mouser || "", r.library_type,
         r.active_stock ?? "", r.quantity, r.total_qty,
         r.unit_price !== null ? r.unit_price.toFixed(5) : "",
         r.line_total !== null ? r.line_total.toFixed(4) : "",
-        r.datasheet_viewer_url || ""
+        ds
       ].map(esc).join(","));
     }}
     const blob = new Blob([lines.join("\\n")], {{ type: "text/csv;charset=utf-8;" }});
@@ -1139,12 +1507,17 @@ def render_bom_html(payload: Dict[str, Any], accent: str = "#10b981") -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Fetch JLC/LCSC pricing & generate interactive BOM.")
+    ap = argparse.ArgumentParser(description="Fetch JLC/LCSC/Mouser pricing & generate interactive BOM.")
     ap.add_argument("--bom-json", required=True, help="Input bom-merged.json from build_jlcpcb.py")
     ap.add_argument("--out-dir", required=True, help="Output directory")
     ap.add_argument("--version", default="dev", help="Release version or SHA")
     ap.add_argument("--config", default=None, help="Path to ci/config.yml")
     ap.add_argument("--cache-json", default=None, help="Optional previous bom-priced.json for fallback cache")
+    ap.add_argument(
+        "--mouser-api-key",
+        default=None,
+        help="Mouser Search API key (defaults to MOUSER_API_KEY env var)",
+    )
     ap.add_argument("--offline", action="store_true", help="Skip HTTP calls (offline dry-run)")
     ap.add_argument("--embedded", action="store_true", help="(Deprecated, kept for compatibility)")
     args = ap.parse_args()
@@ -1155,8 +1528,11 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     images_dir = out_dir / "part-images"
 
-    # Load optional fallback price cache keyed by LCSC code
+    mouser_api_key = (args.mouser_api_key or os.environ.get("MOUSER_API_KEY") or "").strip()
+
+    # Load optional fallback price cache keyed by LCSC and Mouser part numbers
     cached_by_lcsc: Dict[str, Dict[str, Any]] = {}
+    cached_by_mouser: Dict[str, Dict[str, Any]] = {}
     if args.cache_json and Path(args.cache_json).is_file():
         try:
             prev = json.loads(Path(args.cache_json).read_text(encoding="utf-8"))
@@ -1164,11 +1540,18 @@ def main() -> int:
                 c = (it.get("lcsc") or "").strip().upper()
                 if c and it.get("found"):
                     cached_by_lcsc[c] = it
-            print(f"[BOM-PRICE] Loaded fallback cache ({len(cached_by_lcsc)} parts).")
+                mc = (it.get("mouser") or "").strip()
+                if mc and it.get("mouser_found"):
+                    cached_by_mouser[mc.upper()] = it
+            print(
+                f"[BOM-PRICE] Loaded fallback cache "
+                f"({len(cached_by_lcsc)} LCSC, {len(cached_by_mouser)} Mouser parts)."
+            )
         except Exception as exc:
             print(f"[BOM-PRICE] Notice: could not load cache-json ({exc}).")
 
     unique_lcsc = sorted({it["lcsc"] for it in bom_data["items"] if it.get("lcsc")})
+    unique_mouser = sorted({it["mouser"].strip() for it in bom_data["items"] if (it.get("mouser") or "").strip()})
     print(f"[BOM-PRICE] Querying {len(unique_lcsc)} unique LCSC parts (offline={args.offline})...")
 
     def _fetch_one(code: str) -> Dict[str, Any]:
@@ -1210,12 +1593,64 @@ def main() -> int:
             f"Could not fetch live JLCPCB/LCSC data for {len(failed_codes)} part(s): {', '.join(sorted(failed_codes)[:10])}"
         )
 
+    # Fetch Mouser pricing & stock (batched up to 10 parts per call via Mouser Search API v1)
+    fetched_mouser: Dict[str, Dict[str, Any]] = {}
+    if unique_mouser:
+        if mouser_api_key and not args.offline:
+            print(f"[BOM-PRICE] Querying {len(unique_mouser)} unique Mouser parts via Mouser API...")
+            fetched_mouser = fetch_mouser_parts(unique_mouser, mouser_api_key, offline=False)
+            mouser_failed: List[str] = []
+            for mc in unique_mouser:
+                minfo = fetched_mouser.get(mc) or _empty_mouser_entry(mc)
+                if not minfo.get("mouser_found"):
+                    if mc.upper() in cached_by_mouser:
+                        fb = cached_by_mouser[mc.upper()]
+                        for k in list(minfo.keys()):
+                            if k in fb:
+                                minfo[k] = fb[k]
+                        minfo["mouser_stale"] = True
+                        fetched_mouser[mc] = minfo
+                    else:
+                        mouser_failed.append(mc)
+            if mouser_failed:
+                print(
+                    f"::warning title=Mouser Pricing Incomplete::"
+                    f"Could not fetch live Mouser data for {len(mouser_failed)} part(s): {', '.join(sorted(mouser_failed)[:10])}"
+                )
+        else:
+            if not args.offline and not mouser_api_key:
+                print("[BOM-PRICE] Notice: MOUSER_API_KEY not set; skipping live Mouser pricing.")
+            for mc in unique_mouser:
+                if mc.upper() in cached_by_mouser:
+                    fb = cached_by_mouser[mc.upper()]
+                    minfo = _empty_mouser_entry(mc)
+                    for k in list(minfo.keys()):
+                        if k in fb:
+                            minfo[k] = fb[k]
+                    minfo["mouser_stale"] = True
+                    fetched_mouser[mc] = minfo
+                else:
+                    fetched_mouser[mc] = _empty_mouser_entry(mc)
+
     enriched_items: List[Dict[str, Any]] = []
+    mouser_currency = "USD"
     for it in bom_data["items"]:
         code = it.get("lcsc") or ""
+        mcode = (it.get("mouser") or "").strip()
         info = fetched.get(code, {})
+        minfo = fetched_mouser.get(mcode, _empty_mouser_entry(mcode))
+        if minfo.get("mouser_found") and minfo.get("mouser_currency"):
+            mouser_currency = minfo["mouser_currency"]
+
         raw_ds = info.get("datasheet_url") or it.get("datasheet", "")
         viewer_ds = info.get("datasheet_viewer_url") or _build_inline_datasheet_url(raw_ds, code)
+        prod_img = info.get("product_image", "")
+        if not prod_img and minfo.get("mouser_image") and mcode:
+            safe_id = "M_" + re.sub(r"[^A-Za-z0-9._-]", "_", mcode)
+            local_rel = cache_part_thumbnail(safe_id, minfo["mouser_image"], images_dir, offline=args.offline)
+            if local_rel:
+                prod_img = local_rel
+
         merged = dict(it)
         merged.update(
             {
@@ -1231,11 +1666,26 @@ def main() -> int:
                 "jlc_price_tiers": info.get("jlc_price_tiers", []),
                 "lcsc_price_tiers": info.get("lcsc_price_tiers", []),
                 "price_tiers": info.get("price_tiers", []),
-                "product_image": info.get("product_image", ""),
+                "product_image": prod_img,
                 "datasheet_url": raw_ds,
                 "datasheet_viewer_url": viewer_ds,
                 "lcsc_url": info.get("lcsc_url", ""),
                 "jlc_url": info.get("jlc_url", ""),
+                "mouser": mcode,
+                "mouser_found": bool(minfo.get("mouser_found", False)),
+                "mouser_stale": bool(minfo.get("mouser_stale", False)),
+                "mouser_mfr": minfo.get("mouser_mfr", ""),
+                "mouser_brand": minfo.get("mouser_brand", ""),
+                "mouser_description": minfo.get("mouser_description", ""),
+                "mouser_stock": minfo.get("mouser_stock"),
+                "mouser_price_tiers": minfo.get("mouser_price_tiers", []),
+                "mouser_currency": minfo.get("mouser_currency", "USD"),
+                "mouser_url": minfo.get("mouser_url", ""),
+                "mouser_datasheet_url": minfo.get("mouser_datasheet_url", ""),
+                "mouser_lifecycle": minfo.get("mouser_lifecycle", ""),
+                "mouser_min_qty": minfo.get("mouser_min_qty"),
+                "mouser_mult_qty": minfo.get("mouser_mult_qty"),
+                "mouser_lead_time": minfo.get("mouser_lead_time", ""),
             }
         )
         enriched_items.append(merged)
@@ -1243,6 +1693,10 @@ def main() -> int:
     ext_fee = float(cfg["jlcpcb"].get("extended_part_fee_usd", 3.0))
     summaries = {
         str(q): compute_board_summary(enriched_items, q, ext_fee)
+        for q in (1, 5, 10, 50, 100)
+    }
+    mouser_summaries = {
+        str(q): compute_mouser_summary(enriched_items, q)
         for q in (1, 5, 10, 50, 100)
     }
 
@@ -1253,10 +1707,15 @@ def main() -> int:
         "version": args.version,
         "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "extended_part_fee_usd": ext_fee,
+        "mouser_currency": mouser_currency,
         "total_components": bom_data["total_components"],
         "unique_parts": bom_data["unique_parts"],
-        "missing_lcsc_groups": bom_data["missing_lcsc_groups"],
+        "missing_lcsc_groups": bom_data.get("missing_lcsc_groups", 0),
+        "missing_mouser_groups": bom_data.get(
+            "missing_mouser_groups", sum(1 for it in enriched_items if not it.get("mouser"))
+        ),
         "summaries": summaries,
+        "mouser_summaries": mouser_summaries,
         "items": enriched_items,
     }
 
@@ -1282,6 +1741,10 @@ def main() -> int:
                 "Unit @5bd (USD)",
                 "Unit @10bd (USD)",
                 "Unit @50bd (USD)",
+                "Mouser Part #",
+                "Mouser Stock",
+                f"Mouser Unit @5bd ({mouser_currency})",
+                "Mouser URL",
                 "MPN",
                 "Datasheet",
             ]
@@ -1293,6 +1756,7 @@ def main() -> int:
             p5 = unit_price_for_qty(tiers, q * 5)
             p10 = unit_price_for_qty(tiers, q * 10)
             p50 = unit_price_for_qty(tiers, q * 50)
+            mp5 = unit_price_for_qty(it.get("mouser_price_tiers") or [], q * 5)
             w.writerow(
                 [
                     it["designator_str"],
@@ -1307,6 +1771,10 @@ def main() -> int:
                     "" if p5 is None else f"{p5:.5f}",
                     "" if p10 is None else f"{p10:.5f}",
                     "" if p50 is None else f"{p50:.5f}",
+                    it.get("mouser", ""),
+                    "" if it.get("mouser_stock") is None else it["mouser_stock"],
+                    "" if mp5 is None else f"{mp5:.5f}",
+                    it.get("mouser_url", ""),
                     it["mfr"],
                     it["datasheet_viewer_url"],
                 ]
@@ -1317,10 +1785,17 @@ def main() -> int:
     bom_html.write_text(render_bom_html(payload, accent=accent), encoding="utf-8")
 
     s5 = summaries["5"]
+    m5 = mouser_summaries["5"]
+    mouser_msg = ""
+    if any(it.get("mouser_found") for it in enriched_items):
+        mouser_msg = (
+            f" | Mouser @5bd: {m5['parts_total']:.2f} {m5['currency']} "
+            f"({m5['in_stock_lines']}/{len(enriched_items)} in stock)"
+        )
     print(
         f"[BOM-PRICE] Done. @5 boards: parts=${s5['parts_total_usd']:.2f} "
         f"(${s5['parts_per_board_usd']:.2f}/bd) + ${s5['feeder_fees_usd']:.2f} feeder fees "
-        f"({s5['in_stock_lines']}/{len(enriched_items)} lines in stock)."
+        f"({s5['in_stock_lines']}/{len(enriched_items)} lines in stock){mouser_msg}."
     )
     return 0
 

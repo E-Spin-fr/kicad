@@ -151,7 +151,9 @@ jobs:
             --cpl-csv "build/jlcpcb/${{ steps.meta.outputs.prefix }}-jlcpcb-cpl.csv" \
             --out-dir build/reports
 
-      - name: Fetch Live JLC/LCSC Pricing, Thumbnails & Generate iBOM (parallel)
+      - name: Fetch Live JLC/LCSC/Mouser Pricing, Thumbnails & Generate iBOM (parallel)
+        env:
+          MOUSER_API_KEY: ${{ secrets.MOUSER_API_KEY }}
         run: |
           mkdir -p build/ibom build/bom build/bom-cache
           if [ -d build/bom-cache/part-images ]; then
@@ -172,7 +174,7 @@ jobs:
           INTERACTIVE_HTML_BOM_NO_DISPLAY=1 generate_interactive_bom \
             --no-browser \
             --dark-mode \
-            --extra-fields "LCSC Part,LCSC Part #" \
+            --extra-fields "LCSC Part,LCSC Part #,Mouser Part #" \
             --dest-dir build/ibom \
             --name-format "ibom" \
             "$PWD/${{ steps.meta.outputs.pcb_file }}" &

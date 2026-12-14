@@ -28,6 +28,7 @@ from config_loader import (
     kicad_env,
     load_config,
     normalize_lcsc,
+    normalize_mouser,
     parse_pcb_footprints,
     resolve_project_path,
 )
@@ -107,7 +108,7 @@ def extract_merged_bom(
     cfg: Dict[str, Any], sch_path: Path, pcb_path: Path, out_dir: Path, prefix: str
 ) -> Tuple[Path, Path, Dict[str, Any]]:
     """Extract per-reference BOM from KiCad schematic and enrich with PCB footprint
-    properties (so LCSC codes stored on either schematic or PCB are always captured)."""
+    properties (so LCSC & Mouser codes stored on either schematic or PCB are always captured)."""
     raw_bom_csv = out_dir / "_raw_sch_bom.csv"
     cmd = [
         "kicad-cli",
@@ -115,9 +116,9 @@ def extract_merged_bom(
         "export",
         "bom",
         "--fields",
-        "Reference,Value,Footprint,LCSC Part,LCSC Part #,LCSC,Datasheet,DNP",
+        "Reference,Value,Footprint,LCSC Part,LCSC Part #,LCSC,Mouser Part,Mouser Part #,Mouser,Datasheet,DNP",
         "--labels",
-        "Reference,Value,Footprint,LCSC_Part,LCSC_Part_Hash,LCSC,Datasheet,DNP",
+        "Reference,Value,Footprint,LCSC_Part,LCSC_Part_Hash,LCSC,Mouser_Part,Mouser_Part_Hash,Mouser,Datasheet,DNP",
         "--ref-delimiter",
         ",",
         "--ref-range-delimiter",
@@ -143,6 +144,11 @@ def extract_merged_bom(
                 or normalize_lcsc(row.get("LCSC_Part_Hash", ""))
                 or normalize_lcsc(row.get("LCSC", ""))
             )
+            sch_mouser = (
+                normalize_mouser(row.get("Mouser_Part", ""))
+                or normalize_mouser(row.get("Mouser_Part_Hash", ""))
+                or normalize_mouser(row.get("Mouser", ""))
+            )
             for ref in refs:
                 if ref.startswith("#"):
                     continue
@@ -153,6 +159,7 @@ def extract_merged_bom(
                     continue
 
                 lcsc = sch_lcsc or fp_info.get("lcsc", "")
+                mouser = sch_mouser or fp_info.get("mouser", "")
                 fp_full = (row.get("Footprint") or fp_info.get("footprint") or "").strip()
                 fp_short = fp_full.split(":", 1)[-1] if ":" in fp_full else fp_full
                 val = (row.get("Value") or fp_info.get("value") or "").strip()
@@ -166,18 +173,19 @@ def extract_merged_bom(
                     "footprint_full": fp_full,
                     "footprint": fp_short,
                     "lcsc": lcsc,
+                    "mouser": mouser,
                     "datasheet": datasheet,
                     "layer": fp_info.get("layer", ""),
                 }
 
-    # Group by (value, footprint, lcsc)
-    groups: Dict[Tuple[str, str, str], List[Dict[str, Any]]] = defaultdict(list)
+    # Group by (value, footprint, lcsc, mouser)
+    groups: Dict[Tuple[str, str, str, str], List[Dict[str, Any]]] = defaultdict(list)
     for ref in sorted(items_by_ref.keys(), key=_nat_sort_key):
         it = items_by_ref[ref]
-        groups[(it["value"], it["footprint"], it["lcsc"])].append(it)
+        groups[(it["value"], it["footprint"], it["lcsc"], it["mouser"])].append(it)
 
     grouped_rows: List[Dict[str, Any]] = []
-    for (val, fp_short, lcsc), members in sorted(
+    for (val, fp_short, lcsc, mouser), members in sorted(
         groups.items(), key=lambda kv: _nat_sort_key(kv[1][0]["reference"])
     ):
         refs = sorted([m["reference"] for m in members], key=_nat_sort_key)
@@ -192,6 +200,7 @@ def extract_merged_bom(
                 "footprint_full": members[0]["footprint_full"],
                 "quantity": len(refs),
                 "lcsc": lcsc,
+                "mouser": mouser,
                 "datasheet": datasheet,
                 "layers": layers,
             }
@@ -206,6 +215,7 @@ def extract_merged_bom(
             w.writerow([g["comment"], g["designator_str"], g["footprint"], g["lcsc"]])
 
     missing_lcsc = [g for g in grouped_rows if not g["lcsc"]]
+    missing_mouser = [g for g in grouped_rows if not g["mouser"]]
     merged_payload = {
         "project": cfg["project"]["name"],
         "board": cfg["project"]["board_name"],
@@ -213,6 +223,8 @@ def extract_merged_bom(
         "unique_parts": len(grouped_rows),
         "missing_lcsc_groups": len(missing_lcsc),
         "missing_lcsc_refs": [r for g in missing_lcsc for r in g["designators"]],
+        "missing_mouser_groups": len(missing_mouser),
+        "missing_mouser_refs": [r for g in missing_mouser for r in g["designators"]],
         "items": grouped_rows,
     }
     merged_json = out_dir / "bom-merged.json"
@@ -220,7 +232,8 @@ def extract_merged_bom(
 
     print(
         f"[JLCPCB] Wrote BOM ({merged_payload['total_components']} parts, "
-        f"{merged_payload['unique_parts']} unique, {len(missing_lcsc)} missing LCSC): {jlc_bom_csv}"
+        f"{merged_payload['unique_parts']} unique, {len(missing_lcsc)} missing LCSC, "
+        f"{len(missing_mouser)} missing Mouser): {jlc_bom_csv}"
     )
     return jlc_bom_csv, merged_json, merged_payload
 

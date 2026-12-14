@@ -54,6 +54,13 @@ def normalize_lcsc(raw: str) -> str:
     return ""
 
 
+def normalize_mouser(raw: str) -> str:
+    val = (raw or "").strip()
+    if not val or val in ("~", "-", "N/A", "NONE", "n/a", "none"):
+        return ""
+    return val
+
+
 def _tokenize_sexpr(text: str):
     """Fast streaming tokenizer for KiCad S-expressions."""
     i = 0
@@ -90,11 +97,11 @@ def _tokenize_sexpr(text: str):
 
 
 def parse_pcb_footprints(pcb_path: Path) -> Dict[str, Dict[str, Any]]:
-    """Extract footprint metadata (reference, value, footprint, layer, dnp, LCSC, datasheet)
+    """Extract footprint metadata (reference, value, footprint, layer, dnp, LCSC, Mouser, datasheet)
     directly from a KiCad 8/9/10 .kicad_pcb file.
 
-    This guarantees we capture LCSC part numbers even when stored on PCB footprints
-    (e.g. 'LCSC Part #', 'LCSC Part # ', 'LCSC Part', 'LCSC') rather than the schematic.
+    This guarantees we capture LCSC and Mouser part numbers even when stored on PCB footprints
+    (e.g. 'LCSC Part #', 'LCSC Part', 'Mouser Part #', 'Mouser Part') rather than the schematic.
     """
     text = pcb_path.read_text(encoding="utf-8", errors="replace")
     tokens = _tokenize_sexpr(text)
@@ -118,6 +125,7 @@ def parse_pcb_footprints(pcb_path: Path) -> Dict[str, Dict[str, Any]]:
                         "exclude_from_bom": False,
                         "exclude_from_pos": False,
                         "lcsc": "",
+                        "mouser": "",
                         "datasheet": "",
                         "properties": {},
                     }
@@ -151,6 +159,15 @@ def parse_pcb_footprints(pcb_path: Path) -> Dict[str, Dict[str, Any]]:
                                         cand = normalize_lcsc(prop_val)
                                         if cand and not fp_data["lcsc"]:
                                             fp_data["lcsc"] = cand
+                                    elif (
+                                        "mouser" in k_clean.lower()
+                                        and "name" not in k_clean.lower()
+                                        and "url" not in k_clean.lower()
+                                        and "link" not in k_clean.lower()
+                                    ):
+                                        cand = normalize_mouser(prop_val)
+                                        if cand and not fp_data["mouser"]:
+                                            fp_data["mouser"] = cand
                                 elif sub_head == "attr":
                                     # Read all attributes inside (attr ...)
                                     while sub_depth >= 3:

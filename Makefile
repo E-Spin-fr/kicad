@@ -43,7 +43,7 @@ ibom:
 	mkdir -p $(OUT_DIR)/ibom
 	INTERACTIVE_HTML_BOM_NO_DISPLAY=1 generate_interactive_bom \
 		--no-browser --dark-mode \
-		--extra-fields "LCSC Part,LCSC Part #" \
+		--extra-fields "LCSC Part,LCSC Part #,Mouser Part #" \
 		--dest-dir $(OUT_DIR)/ibom \
 		--name-format "ibom" \
 		handspinner_pcb.kicad_pcb

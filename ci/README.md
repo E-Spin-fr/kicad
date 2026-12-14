@@ -51,7 +51,7 @@ gh-pages/
 | `ci/scripts/parse_checks.py` | Runs `kicad-cli sch erc` and `kicad-cli pcb drc`, writes JSON + Markdown reports, emits `::error::` / `::warning::` annotations, and respects `fail_on_*_errors` policy. |
 | `ci/scripts/build_jlcpcb.py` | Exports Gerbers + Excellon drills ZIP, merges schematic + PCB LCSC fields into JLCPCB BOM CSV, and builds rotation-corrected CPL CSV + all-in-one ZIP. |
 | `ci/scripts/sanity_checks.py` | Deterministic checks for LCSC ↔ Value conflicts, missing LCSC codes, broken `${KIPRJMOD}` library table paths, and BOM ↔ CPL placement coverage. |
-| `ci/scripts/jlc_bom_pricing.py` | Queries live JLCPCB SMT (`cart.jlcpcb.com`) and LCSC (`wmsc.lcsc.com`) with retries/backoff, optional `--cache-json` fallback, local 160×160 thumbnail caching, and generates the foldable interactive Priced BOM widget. |
+| `ci/scripts/jlc_bom_pricing.py` | Queries live JLCPCB SMT (`cart.jlcpcb.com`), LCSC (`wmsc.lcsc.com`), and Mouser (`api.mouser.com` via `MOUSER_API_KEY`) with retries/backoff, optional `--cache-json` fallback, local 160×160 thumbnail caching, and generates the foldable interactive Priced BOM widget. |
 | `ci/scripts/visual_diff.py` | Renders base vs. PR head PCB 3D views & schematic pages, creates red/green diff overlays, computes BOM deltas, and outputs `visual-diff.html`. |
 | `ci/scripts/build_docs.py` | Runs 2D/3D/STEP exports in parallel and compiles manual `docs/*.md` + integrated Priced BOM + embedded iBOM into the Mintlify-styled site. Supports `--reuse-site` for ~15 s docs-only rebuilds without KiCad. |
 | `ci/scripts/pages_manager.py` | Manages `<pages-root>/<version-id>/`, `/latest/`, `versions.json`, root redirect, and branch pruning. |
@@ -115,7 +115,8 @@ docs:
 
 ### Step 3 — Verify KiCad Project Hygiene
 - Ensure all custom symbols, footprints, and 3D models in `sym-lib-table` and `fp-lib-table` use `${KIPRJMOD}/...` relative paths (never `/home/...` or `C:\...`) and are committed in the repo.
-- Assign LCSC codes using any of `LCSC Part`, `LCSC Part #`, or `LCSC` (in either schematic or PCB).
+- Assign LCSC codes using any of `LCSC Part`, `LCSC Part #`, or `LCSC` (in either schematic or PCB), and Mouser codes using `Mouser Part #`, `Mouser Part`, or `Mouser`.
+- To enable live Mouser stock & pricing in CI, add a repository secret named `MOUSER_API_KEY` (Mouser Search API key) under **Settings → Secrets and variables → Actions**.
 - Put board-specific CPL rotation fixes in `ci/jlcpcb-rotations.csv` (keep `ci/jlcpcb-rotations-base.csv` untouched).
 
 ### Step 4 — Configure GitHub Repository Settings (One-Time)

@@ -193,6 +193,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "603-RC0603FR-075K1L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "711c2ac2-e5e2-5ccf-8b12-e5c38bf65b85")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/93152dc5-5133-490a-a977-3f610350ac7f")
 		(sheetname "/")
@@ -386,6 +399,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "743279f8-6c4a-4e52-94cf-bd24208abfa3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "603-RC0603FR-07220KL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ea786bf-9703-5b7a-90b5-f8b22b5d6617")
 			(effects
 				(font
 					(size 1 1)
@@ -606,6 +632,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "cc1ac94f-ca91-450c-aec6-c3fa90a521de")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "835-RT9080-33GJ5"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "95a1281e-4d60-5713-a3b6-ae598743712f")
 			(effects
 				(font
 					(size 1 1)
@@ -863,6 +902,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "603-CC603KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "47a8c9a4-49dc-58f0-91bf-0bdfd590ccd8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/3579a684-d0e5-4c03-8c21-6800d704e0bd")
 		(sheetname "/")
@@ -1057,6 +1109,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6147eab9-4d0f-4888-a6da-2c2b1ff80ed7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "187-CL10A106KP8NNNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "12675985-8899-50c6-9a01-48a54134719c")
 			(effects
 				(font
 					(size 1 1)
@@ -1265,6 +1330,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "603-RC0603FR-07100KL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e4e0ab7-8950-5f07-9f54-33f4ea76dc48")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/dcab2700-f830-40f2-9fc2-70c198f46d12")
 		(sheetname "/")
@@ -1459,6 +1537,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0af99422-5a28-48bc-97fd-f0408bfd74d1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "603-RC0603FR-071M5L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8cb55c9d-f642-5ccd-9d82-c298c9234f8f")
 			(effects
 				(font
 					(size 1 1)
@@ -1820,6 +1911,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "621-2N7002-F"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3f207c59-bd7d-5da9-a46f-29cf813d3841")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/2b2f29a8-0a62-4660-909c-14770db46963")
 		(sheetname "/")
 		(sheetfile "handspinner_pcb.kicad_sch")
@@ -2092,6 +2196,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "810-MLP2520S4R7MT0S1"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c1b053b-dade-507c-aaf9-b65ecdc16076")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
 		(path "/1488fca3-4349-4830-b358-247875672ea9")
 		(sheetname "/")
@@ -2295,6 +2412,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "187-CL10A105KB8NNNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "563554c3-415b-5637-8614-24b643d6b6cb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/aa3d476e-1a44-41fc-b6cf-99c4042a0155")
 		(sheetname "/")
@@ -2489,6 +2619,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5f734f1b-5daa-45f9-a695-866be750c691")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "603-RC0603FR-07100KL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "86f81c9d-b459-5c2c-bfc0-bf138b110341")
 			(effects
 				(font
 					(size 1 1)
@@ -2775,6 +2918,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "bdd82b60-2269-4024-a153-32e8535ed32e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "511-LSM6DSOTR"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "750d4ea5-9acb-5bef-a0f7-e8626d595d1e")
 			(effects
 				(font
 					(size 1 1)
@@ -3353,6 +3509,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "603-RC0402FR-074K7L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "031086ca-2c17-5a78-8d7d-0a12e8772686")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/50cacc40-be95-4afa-81bb-a1003ecb564d")
 		(sheetname "/")
@@ -3511,6 +3680,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "33a3accb-f748-42db-8f1e-fa5433e47735")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "187-CL10A475KO8NNNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9e888f10-fc50-5f2c-a374-45ffc6062930")
 			(effects
 				(font
 					(size 1 1)
@@ -3709,6 +3891,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "759324fb-f18b-4080-af41-a7781f02ea54")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "688-SKSCLBE010"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "47b244b4-c367-521f-95bf-dfab452ff8c5")
 			(effects
 				(font
 					(size 1 1)
@@ -4078,6 +4273,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2490159f-81af-405f-91ef-07273d13ba37")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "356-ESP32C3WROOM02N4"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c99bc068-674c-5e35-b8b7-abdbd21fbe27")
 			(effects
 				(font
 					(size 1 1)
@@ -4859,6 +5067,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "781-SI2301CDS-T1-GE3"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "426eb110-d013-5c9f-b427-f9445d62f24c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/df4b9ecd-5514-49e3-9b12-8b4097d418e8")
 		(sheetname "/")
 		(sheetfile "handspinner_pcb.kicad_sch")
@@ -5066,6 +5287,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d0ab70b1-2c4a-45d1-9a5e-6399899efb7a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "579-MCP73831T-2ACIOT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "84addfce-a80c-5942-a176-1e3fd014a9ac")
 			(effects
 				(font
 					(size 1 1)
@@ -5321,6 +5555,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "603-RC0603FR-0715KL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7cf91989-6afe-53d7-9a7a-dcea47350b3c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/1dc95e15-c197-46db-91eb-1d522c456c0c")
 		(sheetname "/")
@@ -5478,6 +5725,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4060f9a0-dc49-494f-aaa7-17b00b233dc2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "603-RC0603FR-07330KL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4e85b61f-3f8d-50ee-b64a-c388da20252c")
 			(effects
 				(font
 					(size 1 1)
@@ -5686,6 +5946,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "603-RC0603FR-0710KL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a4cc3e54-e006-59c1-a729-6c480f449091")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/5c994a8f-c944-41ed-a145-20c165f96db0")
 		(sheetname "/")
@@ -5880,6 +6153,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "83cd3cb0-f377-4acd-bc6e-1a242794da1f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "187-CL10A106KP8NNNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a3e50d12-dd11-5d43-ab2e-733d09b1fe33")
 			(effects
 				(font
 					(size 1 1)
@@ -6088,6 +6374,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "603-RC0603FR-07100KL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ceec384-8fba-5114-8130-6aea85f72721")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/2cabad58-730a-48e0-82ca-db86aaff9e83")
 		(sheetname "/")
@@ -6285,7 +6584,7 @@
 				)
 			)
 		)
-		(property "Mouser Part " "855-M20-7910642R"
+		(property "Mouser Part #" "855-M20-7910642R"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6504,6 +6803,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "187-CL10A105KB8NNNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a4626655-87d8-5f24-b97e-833f7c248740")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/9faef367-220e-4580-a804-b334f19a29d7")
 		(sheetname "/")
@@ -6697,6 +7009,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0838b4a5-ffaa-40fe-be59-079179a9f186")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "859-LTST-C191TGKT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "19bde92e-8694-5556-a048-8e4e150ec4c0")
 			(effects
 				(font
 					(size 1 1)
@@ -6956,6 +7281,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "603-RC0603FR-0710KL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34938548-68ea-50ae-b0fc-c31a869da780")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/20d98258-5f44-4fd3-81fa-e1b331e2c11a")
 		(sheetname "/")
@@ -7111,6 +7449,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5146a93a-5ef1-4a05-9d11-a1b34ca15212")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "603-CC603KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c00b5dff-0303-5f6e-b0b5-d361fa5a9e61")
 			(effects
 				(font
 					(size 1 1)
@@ -7308,6 +7659,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "06ac9881-c239-4474-8a07-c88d1aae8ed4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "688-SSSS811101"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d887a0fa-e05d-5650-b5e2-0450ff7e9e4c")
 			(effects
 				(font
 					(size 1 1)
@@ -7717,6 +8081,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cdeb7a0f-a35c-5254-b1ef-8502a6a64c1e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/cd419c0d-31ac-4680-b11d-54bdf6264628")
 		(sheetname "/")
 		(sheetfile "handspinner_pcb.kicad_sch")
@@ -8024,7 +8401,7 @@
 				)
 			)
 		)
-		(property "Mouser Part " "855-M20-7910642R"
+		(property "Mouser Part #" "855-M20-7910642R"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8233,6 +8610,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "15bcacab-7e81-4958-9ed1-b0b725ef271f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "640-USB4105-GF-A"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e027463c-ea04-5eb0-9fec-07fbf2584948")
 			(effects
 				(font
 					(size 1 1)
@@ -8593,6 +8983,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "603-RC0603FR-075K1L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "18107418-e532-52ce-8f2d-ff1c9d4dc369")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/eb1b0d6d-16ff-4fe8-a5d8-e9c57a56831c")
 		(sheetname "/")
@@ -8787,6 +9190,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "22d5df27-d06b-4191-9a0c-d8aa5ad83ff8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "833-B5819W-TP"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "955a40c4-9d61-5381-b99d-ad6b73c37db2")
 			(effects
 				(font
 					(size 1 1)
@@ -9106,6 +9522,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "187-CL10A475KO8NNNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c2772f2c-41ce-5165-b3bb-be92d320c38c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/c2d2523f-7730-4028-865f-9dfc188b10b0")
 		(sheetname "/")
@@ -9264,6 +9693,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "aeff175b-9b99-4be7-8c2a-1f3c9ba335a7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "187-CL10A106KP8NNNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "585afd3f-e38f-56b1-875d-76fa51825446")
 			(effects
 				(font
 					(size 1 1)
@@ -9472,6 +9914,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "603-RC0603FR-07470KL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "95a2790c-6121-5142-9bbe-90b12ad67f64")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/37d8d352-f7df-498b-8da5-1953975c6239")
 		(sheetname "/")
@@ -9665,6 +10120,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "37ce01f9-5ee6-4254-b4cd-2bdb807f7ece")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "603-CC603KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a3d6bde7-a155-5af0-9e89-f82e5e9bf266")
 			(effects
 				(font
 					(size 1 1)
@@ -9873,6 +10341,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "603-RC0603FR-071KL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a7051d0a-b4b1-5b4f-9b1f-b1cd55e22f10")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "R_*")
 		(path "/b8f3add5-fe59-437a-8a12-b33f50cbf7f5")
 		(sheetname "/")
@@ -10063,6 +10544,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "991f9c94-bd4e-4f73-80b8-0b9b7357a482")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "688-SKSCLBE010"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3336a439-7365-5383-afa7-31ef98c31f27")
 			(effects
 				(font
 					(size 1 1)
@@ -10456,6 +10950,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f3a11c56-e5cb-47e1-ae0b-578ef9df50b7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "438-MMC5603NJ"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9a6d6abf-cac7-5337-8d94-96c056584204")
 			(effects
 				(font
 					(size 1 1)
@@ -11469,6 +11976,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "306-SM02BGHSTBLFSN"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34138971-feba-502e-a20b-6106cc956dc3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(path "/6f2a1d21-9e21-425f-b67d-5c58d6e7594c")
 		(sheetname "/")
 		(sheetfile "handspinner_pcb.kicad_sch")
@@ -11894,6 +12414,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "187-CL05A225KP5NSNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0befe031-10c3-5f50-86d6-98d9a7c394d3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/18b4695a-ad9d-4119-bebf-018494f10a1c")
 		(sheetname "/")
@@ -12061,6 +12594,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a549a0e3-fde2-4a3e-b829-a492407a793e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "603-RC0402FR-074K7L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c886880f-0393-5dad-813c-72ffaf98da92")
 			(effects
 				(font
 					(size 1 1)
@@ -12242,6 +12788,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "187-CL05A225KP5NSNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f5204785-fe1d-5a8c-b447-db07a264a9fe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/432b2b18-f14e-4b53-a6b9-ff0140852948")
 		(sheetname "/")
@@ -12398,6 +12957,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "09c09c78-abdb-4495-947c-002538ecafcf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "833-B5819W-TP"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3e8e0495-efda-5f17-9257-fef5be072570")
 			(effects
 				(font
 					(size 1 1)
@@ -12707,6 +13279,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "603-CC603KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6251917-34a0-5a4b-8c4b-68b8e8ae3336")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/b409432c-5bda-4714-9e68-76f52f907935")
 		(sheetname "/")
@@ -12917,6 +13502,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "187-CL05A225KP5NSNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2567432b-905b-5ecf-9845-eecfd8414265")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/2fec8f39-ab89-448a-8d79-94024f5f4087")
 		(sheetname "/")
@@ -13091,6 +13689,19 @@
 				)
 			)
 		)
+		(property "Mouser Part #" "187-CL10A106KP8NNNC"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "990aca17-c713-5978-8c62-ae8d04114cdd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/354b20c3-a2a9-4f88-8c28-a5b98b923345")
 		(sheetname "/")
@@ -13246,6 +13857,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4164185a-0729-4dec-85c1-b4473afd5d8e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "603-RC0603FR-07100RL"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4832f5a7-8f61-55e6-9f89-2b4d1e7e799c")
 			(effects
 				(font
 					(size 1 1)
@@ -13446,6 +14070,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "941e26da-2394-4bdb-b592-1e821b11fa4d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "603-CC603KRX7R9BB103"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d56b8dd5-590c-5e72-9593-33393d411325")
 			(effects
 				(font
 					(size 1 1)
@@ -13669,6 +14306,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9ec4156e-67e0-4034-99a7-1ed2dd2c8454")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser Part #" "859-LTST-C191KRKT"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1643e518-d2a5-5548-b490-4304d7bc3759")
 			(effects
 				(font
 					(size 1 1)
@@ -13909,6 +14559,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "642a8d51-5829-4386-8a5e-2152be64a483")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Mouser Part #" "743-IN-PI20TAT5R5G5B"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "40d7e718-e9bb-5e65-9491-ee058e3290eb")
 			(effects
 				(font
 					(size 1 1)
@@ -14227,6 +14891,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Mouser Part #" "743-IN-PI20TAT5R5G5B"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "69847fdb-5374-5d22-93ec-d3b48aae9bb2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/949acc56-c97a-45a9-919c-144849e87c90")
 		(sheetname "/")
 		(sheetfile "handspinner_pcb.kicad_sch")
@@ -14537,6 +15215,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Mouser Part #" "743-IN-PI20TAT5R5G5B"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a311772b-d798-521e-a934-84c67cb41092")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/d199df9f-73ca-4f35-bf08-364dae235b44")
 		(sheetname "/")
 		(sheetfile "handspinner_pcb.kicad_sch")
@@ -14836,6 +15528,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Mouser Part #" "603-CC603KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0808bf4d-7825-5947-bed4-cd0ae2163884")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/972f1b9e-cb39-4ff9-974b-467de222ff07")
 		(sheetname "/")
@@ -15021,6 +15727,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "feb79f3f-11c9-48bf-93a8-c2ea584bad24")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Mouser Part #" "743-IN-PI20TAT5R5G5B"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0059a2fc-87cb-5f5a-a6b3-48bea35d486e")
 			(effects
 				(font
 					(size 1 1)
@@ -15340,6 +16060,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Mouser Part #" "743-IN-PI20TAT5R5G5B"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "01c6b957-f7e0-5105-83b9-b9f952a92f5d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/658da46f-98b6-4ed0-a309-33ba3a9b5523")
 		(sheetname "/")
 		(sheetfile "handspinner_pcb.kicad_sch")
@@ -15639,6 +16373,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Mouser Part #" "603-CC603KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a19d0d88-93df-5c53-ba50-fb3e48d5f1d0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/29937e41-8b7c-484f-9475-82dc3665a44f")
 		(sheetname "/")
@@ -15812,6 +16560,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "4ef967b9-67ea-42b0-9f4b-ebe085bbcb20")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Mouser Part #" "603-CC603KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "36940e98-8b9a-59de-a536-08ba8aa2366c")
 			(effects
 				(font
 					(size 1 1)
@@ -16005,6 +16767,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "e035b938-a6fb-47b8-a901-997d4440cd7a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Mouser Part #" "743-IN-PI20TAT5R5G5B"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dc9c643b-ed98-5f5e-aa9a-1d08364e0e04")
 			(effects
 				(font
 					(size 1 1)
@@ -16312,6 +17088,20 @@
 				(justify mirror)
 			)
 		)
+		(property "Mouser Part #" "603-CC603KRX7R9BB104"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9ead56ca-22d0-5abf-87ad-403964174b88")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(property ki_fp_filters "C_*")
 		(path "/217a80ef-bcbd-4a3c-adfc-34fabaa74d10")
 		(sheetname "/")
@@ -16497,6 +17287,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "f6a2eaf5-4dc6-4b41-b837-479ebb89c83c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Mouser Part #" "743-IN-PI20TAT5R5G5B"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "97766b5b-cab3-53ec-8808-d1dd29dd2cd8")
 			(effects
 				(font
 					(size 1 1)
@@ -16807,6 +17611,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "b82675b7-9d09-4ea6-b293-871d6211d65d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Mouser Part #" "743-IN-PI20TAT5R5G5B"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ec0d9717-8f64-5a72-aab8-06f84e49845a")
 			(effects
 				(font
 					(size 1 1)
