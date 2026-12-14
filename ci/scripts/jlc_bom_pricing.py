@@ -64,35 +64,49 @@ def _http_get_json(url: str, timeout: float = 10.0, retries: int = 3) -> Optiona
 
 def _http_post_json(
     url: str, payload: Dict[str, Any], timeout: float = 15.0, retries: int = 3
-) -> Optional[Dict[str, Any]]:
-    """HTTP POST JSON with exponential backoff + jitter (handles Mouser API 429/5xx cleanly)."""
+) -> tuple[Optional[int], Optional[Dict[str, Any]], str]:
+    """HTTP POST JSON with exponential backoff + jitter (handles Mouser API 429/5xx cleanly).
+    Returns `(http_status, parsed_json, error_summary)` without ever leaking query-string secrets."""
     body = json.dumps(payload).encode("utf-8")
+    last_status: Optional[int] = None
+    last_err = ""
     for attempt in range(retries):
         req = urllib.request.Request(
             url,
             data=body,
             method="POST",
             headers={
-                "User-Agent": USER_AGENT,
+                "User-Agent": "e-spin-kicad-ci/1.0",
                 "Content-Type": "application/json",
                 "Accept": "application/json",
             },
         )
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
+                status = getattr(resp, "status", 200)
                 raw = resp.read()
-                return json.loads(raw.decode("utf-8", errors="replace"))
+                try:
+                    return status, json.loads(raw.decode("utf-8", errors="replace")), ""
+                except Exception as exc:
+                    return status, None, f"Invalid JSON response: {exc}"
         except urllib.error.HTTPError as exc:
+            last_status = exc.code
+            try:
+                err_body = exc.read().decode("utf-8", errors="replace")[:240].strip()
+            except Exception:
+                err_body = ""
+            last_err = f"HTTP {exc.code}: {err_body or exc.reason}"
             if exc.code in (429, 500, 502, 503, 504) and attempt + 1 < retries:
-                delay = (1.5 * (2**attempt)) + random.uniform(0.1, 0.5)
+                delay = (2.0 * (2**attempt)) + random.uniform(0.2, 0.7)
                 time.sleep(delay)
                 continue
-            return None
-        except Exception:
+            return last_status, None, last_err
+        except Exception as exc:
+            last_err = f"{type(exc).__name__}: {exc}"
             if attempt + 1 < retries:
-                delay = (0.75 * (2**attempt)) + random.uniform(0.1, 0.4)
+                delay = (1.0 * (2**attempt)) + random.uniform(0.1, 0.4)
                 time.sleep(delay)
-    return None
+    return last_status, None, last_err
 
 
 def cache_part_thumbnail(
@@ -403,7 +417,7 @@ def _parse_mouser_price(raw_price: Any) -> Optional[float]:
 
 
 def _parse_mouser_stock(avail_in_stock: Any, avail_str: Any) -> Optional[int]:
-    """Parse Mouser AvailabilityInStock ('2648712') or Availability ('2,648,712 In Stock')."""
+    """Parse Mouser AvailabilityInStock ('2648712') or Availability ('2,648,712 In Stock' / '97.774 En stock')."""
     if avail_in_stock is not None and str(avail_in_stock).strip() != "":
         digits = re.sub(r"[^\d]", "", str(avail_in_stock))
         if digits:
@@ -412,13 +426,24 @@ def _parse_mouser_stock(avail_in_stock: Any, avail_str: Any) -> Optional[int]:
     if not s:
         return None
     low = s.lower()
-    if "in stock" in low:
-        m = re.search(r"([\d,.\s]+)\s*in\s*stock", low)
-        if m:
-            digits = re.sub(r"[^\d]", "", m.group(1))
-            if digits:
-                return int(digits)
-    if any(k in low for k in ("none", "out of stock", "backorder", "on order", "not stocked", "factory stock")):
+    m = re.search(r"([\d,.\s]+)\s*(?:in\s*stock|en\s*stock|auf\s*lager)", low)
+    if m:
+        digits = re.sub(r"[^\d]", "", m.group(1))
+        if digits:
+            return int(digits)
+    if any(
+        k in low
+        for k in (
+            "none",
+            "out of stock",
+            "backorder",
+            "on order",
+            "not stocked",
+            "factory stock",
+            "aucun",
+            "non stock",
+        )
+    ):
         return 0
     return None
 
@@ -461,7 +486,7 @@ def _parse_mouser_part_obj(req_code: str, part: Dict[str, Any]) -> Dict[str, Any
         part.get("AvailabilityInStock"), part.get("Availability")
     )
     entry["mouser_lifecycle"] = str(part.get("LifecycleStatus") or "").strip()
-    entry["mouser_lead_time"] = str(part.get("FactoryLeadTime") or "").strip()
+    entry["mouser_lead_time"] = str(part.get("LeadTime") or part.get("FactoryLeadTime") or "").strip()
 
     for key_src, key_dst in (("Min", "mouser_min_qty"), ("Mult", "mouser_mult_qty")):
         raw_v = part.get(key_src)
@@ -514,20 +539,33 @@ def _extract_mouser_parts_list(resp: Optional[Dict[str, Any]]) -> List[Dict[str,
     return []
 
 
+def _norm_pn(s: str) -> str:
+    return re.sub(r"[^A-Z0-9]", "", (s or "").strip().upper())
+
+
 def _select_best_mouser_match(req_code: str, parts: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     """Find the best matching Mouser part for `req_code` (exact MouserPartNumber first,
-    then exact ManufacturerPartNumber, preferring Cut Tape / stocked / active items)."""
+    then punctuation-normalized MouserPartNumber, then ManufacturerPartNumber, preferring
+    active / stocked / Cut Tape items)."""
     target = req_code.strip().upper()
+    target_norm = _norm_pn(req_code)
     if not target or not parts:
         return None
 
-    exact_mouser = [
+    candidates = [
         p for p in parts if str(p.get("MouserPartNumber") or "").strip().upper() == target
     ]
-    candidates = exact_mouser
+    if not candidates and target_norm:
+        candidates = [
+            p for p in parts if _norm_pn(str(p.get("MouserPartNumber") or "")) == target_norm
+        ]
     if not candidates:
         candidates = [
             p for p in parts if str(p.get("ManufacturerPartNumber") or "").strip().upper() == target
+        ]
+    if not candidates and target_norm:
+        candidates = [
+            p for p in parts if _norm_pn(str(p.get("ManufacturerPartNumber") or "")) == target_norm
         ]
     if not candidates:
         return None
@@ -544,11 +582,49 @@ def _select_best_mouser_match(req_code: str, parts: List[Dict[str, Any]]) -> Opt
     return candidates[0]
 
 
+def _format_mouser_errors(resp: Optional[Dict[str, Any]]) -> List[str]:
+    if not isinstance(resp, dict):
+        return []
+    errs = resp.get("Errors") or []
+    out: List[str] = []
+    if isinstance(errs, list):
+        for e in errs:
+            if isinstance(e, dict):
+                code = str(e.get("Code") or "").strip()
+                prop = str(e.get("PropertyName") or "").strip()
+                msg = str(e.get("Message") or "").strip()
+                label = f"{code} ({prop}): {msg}" if prop else f"{code}: {msg}"
+                out.append(label.strip(": "))
+            elif e:
+                out.append(str(e))
+    return out
+
+
+def _is_fatal_mouser_error(http_status: Optional[int], errors: List[str]) -> bool:
+    if http_status in (401, 403):
+        return True
+    joined = " ".join(errors).lower()
+    return any(
+        tok in joined
+        for tok in (
+            "invalid unique identifier",
+            "invalididentifier",
+            "api key",
+            "authorization has been denied",
+            "unauthorized",
+            "forbidden",
+        )
+    )
+
+
 def fetch_mouser_parts(
-    mouser_codes: List[str], api_key: str, offline: bool = False
+    mouser_codes: List[str],
+    api_key: str,
+    offline: bool = False,
+    fallback_mfr_by_mouser: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Dict[str, Any]]:
     """Query Mouser Search API v1 (`search/partnumber`) in batches of up to 10 parts.
-    Stays well under Mouser's 30 req/min rate limit and never logs the API key."""
+    Respects Mouser's 30 req/min rate limit, logs sanitized API/HTTP diagnostics, and never logs the API key."""
     results: Dict[str, Dict[str, Any]] = {c: _empty_mouser_entry(c) for c in mouser_codes}
     clean_key = (api_key or "").strip()
     if offline or not mouser_codes or not clean_key:
@@ -559,46 +635,97 @@ def fetch_mouser_parts(
         + urllib.parse.urlencode({"apiKey": clean_key})
     )
 
-    # Batch up to 10 part numbers per API call (Mouser pipe-delimited batching)
-    batch_size = 10
-    unmatched: List[str] = []
-    for i in range(0, len(mouser_codes), batch_size):
-        batch = mouser_codes[i : i + batch_size]
-        if i > 0:
-            time.sleep(0.6)
+    def _call_mouser(part_expr: str, search_opt: str = "None") -> tuple[Optional[int], Optional[Dict[str, Any]], List[str], str]:
         payload = {
             "SearchByPartRequest": {
-                "mouserPartNumber": "|".join(batch),
-                "partSearchOptions": "Exact",
+                "mouserPartNumber": part_expr,
+                "partSearchOptions": search_opt,
             }
         }
-        resp = _http_post_json(endpoint, payload, timeout=15.0, retries=3)
+        status, resp, http_err = _http_post_json(endpoint, payload, timeout=15.0, retries=3)
+        api_errs = _format_mouser_errors(resp)
+        # Retry once after brief pause if Mouser returned JSON-level rate-limit error
+        if api_errs and any("rate" in e.lower() or "limit" in e.lower() or "many" in e.lower() for e in api_errs):
+            time.sleep(5.0)
+            status, resp, http_err = _http_post_json(endpoint, payload, timeout=15.0, retries=2)
+            api_errs = _format_mouser_errors(resp)
+        return status, resp, api_errs, http_err
+
+    # Batch up to 10 part numbers per API call (Mouser pipe-delimited batching; 30 req/min limit)
+    batch_size = 10
+    total_batches = (len(mouser_codes) + batch_size - 1) // batch_size
+    unmatched: List[str] = []
+    fatal_abort = False
+
+    for b_idx, i in enumerate(range(0, len(mouser_codes), batch_size), start=1):
+        batch = mouser_codes[i : i + batch_size]
+        if b_idx > 1:
+            time.sleep(2.2)
+        status, resp, api_errs, http_err = _call_mouser("|".join(batch), search_opt="None")
+        if http_err:
+            print(f"[BOM-PRICE] Mouser batch {b_idx}/{total_batches} HTTP error: {http_err}")
+            if _is_fatal_mouser_error(status, []):
+                print(
+                    f"::warning title=Mouser API Blocked/Auth Error::"
+                    f"Mouser API returned {http_err}. Verify MOUSER_API_KEY (must be a Mouser Search API key, not an Order API key)."
+                )
+                fatal_abort = True
+                break
+            unmatched.extend(batch)
+            continue
+        if api_errs:
+            err_msg = "; ".join(api_errs)
+            print(f"[BOM-PRICE] Mouser batch {b_idx}/{total_batches} API error: {err_msg}")
+            if _is_fatal_mouser_error(status, api_errs):
+                print(
+                    f"::warning title=Mouser API Key Error::"
+                    f"Mouser API rejected the request ({err_msg}). Verify MOUSER_API_KEY is a valid Mouser Search API key."
+                )
+                fatal_abort = True
+                break
+
         parts = _extract_mouser_parts_list(resp)
+        matched_in_batch = 0
         for code in batch:
             matched = _select_best_mouser_match(code, parts)
             if matched:
                 results[code] = _parse_mouser_part_obj(code, matched)
+                matched_in_batch += 1
             else:
                 unmatched.append(code)
+        print(
+            f"[BOM-PRICE] Mouser batch {b_idx}/{total_batches}: "
+            f"queried {len(batch)}, API returned {len(parts)} part(s), matched {matched_in_batch}/{len(batch)}."
+        )
 
-    # Fallback: retry any unmatched part individually without Exact restriction
-    for idx, code in enumerate(unmatched):
-        if idx > 0 or len(mouser_codes) > 0:
-            time.sleep(0.5)
-        payload = {
-            "SearchByPartRequest": {
-                "mouserPartNumber": code,
-                "partSearchOptions": "None",
-            }
-        }
-        resp = _http_post_json(endpoint, payload, timeout=15.0, retries=2)
-        parts = _extract_mouser_parts_list(resp)
-        matched = _select_best_mouser_match(code, parts)
-        if not matched and len(parts) == 1:
-            # Accept single unambiguous Mouser result if Mouser canonicalized punctuation
-            matched = parts[0]
-        if matched:
-            results[code] = _parse_mouser_part_obj(code, matched)
+    # Fallback: retry any unmatched part individually (by Mouser PN, then optional LCSC MPN)
+    if not fatal_abort and unmatched:
+        mfr_map = fallback_mfr_by_mouser or {}
+        for code in unmatched:
+            time.sleep(2.2)
+            status, resp, api_errs, http_err = _call_mouser(code, search_opt="None")
+            if http_err or _is_fatal_mouser_error(status, api_errs):
+                if http_err:
+                    print(f"[BOM-PRICE] Mouser single lookup failed for {code}: {http_err}")
+                if _is_fatal_mouser_error(status, api_errs):
+                    break
+                continue
+            parts = _extract_mouser_parts_list(resp)
+            matched = _select_best_mouser_match(code, parts)
+            if not matched and len(parts) == 1:
+                matched = parts[0]
+            if not matched:
+                alt_mfr = (mfr_map.get(code) or "").strip()
+                if alt_mfr and alt_mfr.upper() != code.upper():
+                    time.sleep(2.2)
+                    status2, resp2, api_errs2, http_err2 = _call_mouser(alt_mfr, search_opt="None")
+                    if not http_err2 and not _is_fatal_mouser_error(status2, api_errs2):
+                        parts2 = _extract_mouser_parts_list(resp2)
+                        matched = _select_best_mouser_match(alt_mfr, parts2)
+                        if not matched and len(parts2) == 1:
+                            matched = parts2[0]
+            if matched:
+                results[code] = _parse_mouser_part_obj(code, matched)
 
     return results
 
@@ -1516,7 +1643,7 @@ def main() -> int:
     ap.add_argument(
         "--mouser-api-key",
         default=None,
-        help="Mouser Search API key (defaults to MOUSER_API_KEY env var)",
+        help="Mouser Search API key (defaults to MOUSER_SEARCH_API_KEY or MOUSER_API_KEY env var)",
     )
     ap.add_argument("--offline", action="store_true", help="Skip HTTP calls (offline dry-run)")
     ap.add_argument("--embedded", action="store_true", help="(Deprecated, kept for compatibility)")
@@ -1528,7 +1655,12 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     images_dir = out_dir / "part-images"
 
-    mouser_api_key = (args.mouser_api_key or os.environ.get("MOUSER_API_KEY") or "").strip()
+    mouser_api_key = (
+        args.mouser_api_key
+        or os.environ.get("MOUSER_SEARCH_API_KEY")
+        or os.environ.get("MOUSER_API_KEY")
+        or ""
+    ).strip()
 
     # Load optional fallback price cache keyed by LCSC and Mouser part numbers
     cached_by_lcsc: Dict[str, Dict[str, Any]] = {}
@@ -1597,8 +1729,21 @@ def main() -> int:
     fetched_mouser: Dict[str, Dict[str, Any]] = {}
     if unique_mouser:
         if mouser_api_key and not args.offline:
+            fallback_mfr_by_mouser: Dict[str, str] = {}
+            for it in bom_data["items"]:
+                mc = (it.get("mouser") or "").strip()
+                lc = it.get("lcsc") or ""
+                if mc and mc not in fallback_mfr_by_mouser:
+                    mfr = (fetched.get(lc, {}).get("mfr") or it.get("mfr") or "").strip()
+                    if mfr:
+                        fallback_mfr_by_mouser[mc] = mfr
             print(f"[BOM-PRICE] Querying {len(unique_mouser)} unique Mouser parts via Mouser API...")
-            fetched_mouser = fetch_mouser_parts(unique_mouser, mouser_api_key, offline=False)
+            fetched_mouser = fetch_mouser_parts(
+                unique_mouser,
+                mouser_api_key,
+                offline=False,
+                fallback_mfr_by_mouser=fallback_mfr_by_mouser,
+            )
             mouser_failed: List[str] = []
             for mc in unique_mouser:
                 minfo = fetched_mouser.get(mc) or _empty_mouser_entry(mc)
@@ -1619,7 +1764,7 @@ def main() -> int:
                 )
         else:
             if not args.offline and not mouser_api_key:
-                print("[BOM-PRICE] Notice: MOUSER_API_KEY not set; skipping live Mouser pricing.")
+                print("[BOM-PRICE] Notice: MOUSER_SEARCH_API_KEY / MOUSER_API_KEY not set; skipping live Mouser pricing.")
             for mc in unique_mouser:
                 if mc.upper() in cached_by_mouser:
                     fb = cached_by_mouser[mc.upper()]

@@ -88,6 +88,7 @@ jobs:
       - name: Optional Live BOM Price Refresh (No KiCad)
         if: steps.store.outputs.has_existing == 'true' && inputs.refresh_bom_prices == true
         env:
+          MOUSER_SEARCH_API_KEY: ${{ secrets.MOUSER_SEARCH_API_KEY }}
           MOUSER_API_KEY: ${{ secrets.MOUSER_API_KEY }}
         run: |
           REUSE="${{ steps.store.outputs.reuse_dir }}"

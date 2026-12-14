@@ -153,6 +153,7 @@ jobs:
 
       - name: Fetch Live JLC/LCSC/Mouser Pricing, Thumbnails & Generate iBOM (parallel)
         env:
+          MOUSER_SEARCH_API_KEY: ${{ secrets.MOUSER_SEARCH_API_KEY }}
           MOUSER_API_KEY: ${{ secrets.MOUSER_API_KEY }}
         run: |
           mkdir -p build/ibom build/bom build/bom-cache
