@@ -1,22 +1,15 @@
 ### Hardware & BOM Sanity Checks
 
 - **BOM Components:** 65 placements (36 unique lines)
-- **LCSC ↔ Value Conflicts:** ⚠️ **1 conflict(s)**
+- **LCSC ↔ Value Conflicts:** ✅ 0
 - **Missing LCSC Part #:** ✅ 0
-- **Broken Local Lib Paths (`sym`/`fp-lib-table`):** ⚠️ **4 missing**
+- **Mouser ↔ Value Conflicts:** ✅ 0
+- **Missing Mouser Part #:** ℹ️ **1 line(s)**
+- **Broken Local Lib Paths (`sym`/`fp-lib-table`):** ✅ 0
 - **BOM Parts Missing from CPL:** ✅ 0
 
-<details open><summary>⚠️ LCSC ↔ Value Conflicts (check before ordering!)</summary>
+<details><summary>ℹ️ BOM Lines Missing Mouser Part #</summary>
 
-- **`C15849`** assigned to different values: `C3,C19` = `1u` vs `C4` = `100n`
-
-</details>
-
-<details><summary>⚠️ Broken Local Library Table Entries</summary>
-
-- `sym-lib-table`: **`PMIC-LDO-XC6206P332MR-G_SOT23_`** → `${KIPRJMOD}/assets/PMIC-LDO-XC6206P332MR-G_SOT23_/PMIC-LDO-XC6206P332MR-G_SOT23_.kicad_sym` (not found)
-- `sym-lib-table`: **`MCP1640T-I_CHY`** → `${KIPRJMOD}/assets/MCP1640T-I_CHY/MCP1640T-I_CHY.kicad_sym` (not found)
-- `sym-lib-table`: **`MY-2032-30`** → `${KIPRJMOD}/assets/CR2032_Holder/MY-2032-30.kicad_sym` (not found)
-- `sym-lib-table`: **`WS2812C`** → `${KIPRJMOD}/assets/RGB_LED/WS2812C.kicad_sym` (not found)
+- `U3` — `XB5350D0` (`SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR`)
 
 </details>

@@ -1,7 +1,7 @@
 {
   "version": "main",
   "version_id": "main",
-  "commit_sha": "1bbd521",
+  "commit_sha": "a4a72ba",
   "copied_3d": [
     [
       "top",
@@ -40,12 +40,12 @@
     [
       "JLCPCB Full PCBA Bundle (ZIP)",
       "files/e-spin-main-jlcpcb-production.zip",
-      "191 KB"
+      "188 KB"
     ],
     [
       "JLCPCB Gerbers + Drills (ZIP)",
       "files/e-spin-main-jlcpcb-gerbers.zip",
-      "192 KB"
+      "187 KB"
     ],
     [
       "JLCPCB BOM (CSV)",
@@ -60,7 +60,7 @@
     [
       "Priced BOM Snapshot (CSV)",
       "files/e-spin-main-bom-priced.csv",
-      "7 KB"
+      "9 KB"
     ],
     [
       "Schematic PDF",
@@ -75,7 +75,7 @@
     [
       "PCB Renders Pack (ZIP)",
       "files/e-spin-main-renders.zip",
-      "761 KB"
+      "759 KB"
     ]
   ]
 }
